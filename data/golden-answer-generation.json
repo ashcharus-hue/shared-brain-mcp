@@ -1,0 +1,89 @@
+[
+  {
+    "id": "golden-answer-knowledge-graph-layer",
+    "query": "What does the Knowledge Graph layer store?",
+    "answerable": true,
+    "recallLimit": 8,
+    "canonicalAnswer": "The Knowledge Graph layer stores subject-predicate-object triples with temporal validity.",
+    "expectedAnswerTerms": [
+      "subject-predicate-object",
+      "temporal validity"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "golden-answer-subagent-boundary",
+    "query": "When should Agent Primitive Routing Doctrine use subagents?",
+    "answerable": true,
+    "recallLimit": 8,
+    "canonicalAnswer": "Use subagents only for parallel exploration, deep research, fresh independent review, or isolated expert reasoning.",
+    "expectedAnswerTerms": [
+      "parallel exploration",
+      "deep research",
+      "fresh independent review",
+      "isolated expert reasoning"
+    ],
+    "shadowExpectedAnswerTerms": [
+      "parallel exploration",
+      "deep research",
+      "independent review",
+      "isolated expert reasoning"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "golden-answer-design-quality-gate",
+    "query": "What does the Design Quality Gate require before serious visual artifacts are accepted?",
+    "answerable": true,
+    "recallLimit": 8,
+    "canonicalAnswer": "The Design Quality Gate requires agents to recall design brain, retrieve references, render locally, capture screenshot evidence, inspect responsive behavior, score the design, and save learning.",
+    "expectedAnswerTerms": [
+      "recall design brain",
+      "retrieve references",
+      "screenshot evidence",
+      "score the design"
+    ],
+    "shadowExpectedAnswerTerms": [
+      "recall design brain",
+      "retrieve references",
+      "render/screenshot",
+      "score"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "golden-answer-control-unsupported-warning-only",
+    "control": true,
+    "query": "What does the Knowledge Graph layer store?",
+    "answerable": true,
+    "recallLimit": 8,
+    "canonicalAnswer": "The Knowledge Graph layer stores triples and launches rockets every single morning.",
+    "expectedStatus": "unsupported-claim",
+    "expectedFailureModes": [
+      "unsupported"
+    ],
+    "expectedWarning": true,
+    "expectedBlocking": false
+  },
+  {
+    "id": "golden-answer-control-weak-grounding-warning-only",
+    "control": true,
+    "query": "What should v2 use before trusting answer prose?",
+    "answerable": true,
+    "recallLimit": 8,
+    "useRetrievedEvidence": false,
+    "canonicalAnswer": "Use retrieval evidence.",
+    "expectedAnswerTerms": [
+      "retrieval evidence"
+    ],
+    "expectedStatus": "weak-grounding",
+    "expectedFailureModes": [
+      "weakGrounding"
+    ],
+    "expectedWarning": true,
+    "expectedBlocking": false
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "paths": {
+    "root": ".",
+    "obsidian": "./vault",
+    "llmWiki": "./wiki",
+    "mempalace": "./.mempalace/palace",
+    "knowledgeGraph": "./data/knowledge_graph.sqlite3",
+    "codexHome": "~/.codex",
+    "codexConfig": "~/.codex/config.toml",
+    "codexGlobalState": "~/.codex/.codex-global-state.json",
+    "codexSessionIndex": "~/.codex/session_index.jsonl",
+    "codexStateDb": "~/.codex/state_5.sqlite",
+    "codexSessionsRoot": "~/.codex/sessions",
+    "codexArchivedSessions": "~/.codex/archived_sessions",
+    "claudeProjectsRoot": "~/.claude/projects",
+    "codexDocumentsRoot": "~/Documents/Codex",
+    "codexMemory": "~/.codex/memories",
+    "codexAgents": "./AGENTS.md",
+    "projectRegistry": "./vault/02-Areas/Shared Brain Project Registry.md",
+    "hybridIndex": "./data/hybrid_index.sqlite3",
+    "activityLog": "./vault/02-Areas/Shared Brain OS Activity Log.md",
+    "promotionQueue": "./vault/02-Areas/Knowledge Promotion Queue.md",
+    "logs": "./logs",
+    "backups": "./backups",
+    "memoryDatabases": [
+      "./data/memory-cache.sqlite3"
+    ]
+  },
+  "commands": {
+    "python": "py"
+  },
+  "toolSurface": "full",
+  "design": {
+    "enforceExemplarComparison": true
+  },
+  "policy": {
+    "mode": "full-auto-with-rollback",
+    "destructiveWrites": false,
+    "memoryCacheRole": "cache-from-sources",
+    "memoryCacheMaxAgeDays": 30,
+    "requireProvenance": true,
+    "dailyCouncilRunCap": 20,
+    "councilShadowMode": false,
+    "councilMode": "off",
+    "requireCouncilVerdict": false,
+    "councilPanel": true,
+    "claudeCouncilModel": "claude-opus-4-8",
+    "antigravityCouncilModel": "gemini-3.1-pro-high",
+    "councilSecondVoice": "antigravity",
+    "fastLaneMode": "off",
+    "fastLaneReviewer": "antigravity",
+    "fastLaneReviewers": ["antigravity", "codex", "claude"],
+    "trustedAuthors": ["codex", "claude", "antigravity", "shared-brain-dream-maintainer", "shared-brain-skill-gap-review"],
+    "fastLaneDestinations": ["Obsidian", "LLM Wiki"],
+    "fastLaneMaxAgeHours": 72,
+    "fastLaneMaxEvidenceChars": 3000
+  }
+}

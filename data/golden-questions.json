@@ -1,0 +1,748 @@
+[
+  {
+    "query": "Where is the Shared Brain LLM Wiki now?",
+    "expected": [
+      "Shared Brain LLM Wiki",
+      "C:/Users/dev/AppData/Local/shared-brain-os/wiki"
+    ]
+  },
+  {
+    "query": "What is the UI verification rule before done?",
+    "expected": [
+      "rendered evidence",
+      "verification",
+      "AGENTS.md",
+      "screenshots"
+    ]
+  },
+  {
+    "query": "Where is Study-OS project?",
+    "expected": [
+      "Study-OS",
+      "D:/Study-OS 2.0",
+      "NEET-PYQ"
+    ]
+  },
+  {
+    "query": "How does Shared Brain OS route uncertain knowledge?",
+    "expected": [
+      "Knowledge Promotion Queue",
+      "proposed",
+      "proposal"
+    ]
+  },
+  {
+    "query": "What is memory cache used for?",
+    "expected": [
+      "memory cache",
+      "preferences",
+      "cache"
+    ]
+  },
+  {
+    "query": "What happens when a Shared Brain write changes indexed knowledge?",
+    "expected": [
+      "stale",
+      "rebuild",
+      "index"
+    ]
+  },
+  {
+    "query": "How do we avoid AI design slop in UI work?",
+    "expected": [
+      "product-specific",
+      "template-like output",
+      "anti-slop doctrine",
+      "generic AI"
+    ]
+  },
+  {
+    "query": "What is the Design Quality Gate for serious visual artifacts?",
+    "expected": [
+      "render",
+      "screenshot",
+      "design-quality",
+      "quality gate"
+    ]
+  },
+  {
+    "query": "Before generating visual work, what design brain items should be recalled?",
+    "expected": [
+      "ai-design-slop-avoidance",
+      "impeccable-for-ui-projects",
+      "21st-dev-community-component-patterns",
+      "design-quality-gate"
+    ]
+  },
+  {
+    "query": "Are receipts and invoices serious visual tasks in the design quality gate?",
+    "expected": [
+      "receipt",
+      "invoice",
+      "serious visual"
+    ]
+  },
+  {
+    "query": "Design quality gate default pass average >= 4.0 hard-fail",
+    "expected": [
+      "average >= 4.0",
+      "4.0",
+      "hard-fail"
+    ]
+  },
+  {
+    "query": "Benchmark Recording Template Scores Revision count Hard fails design output",
+    "expected": [
+      "Benchmark Recording Template",
+      "Scores",
+      "Revision count",
+      "Hard fails"
+    ]
+  },
+  {
+    "query": "Should design brain notes be destructively pruned?",
+    "expected": [
+      "Do not destructively prune",
+      "superseding notes",
+      "reviewed improvement proposals"
+    ]
+  },
+  {
+    "query": "21st.dev preview-first cards live previews component marketplace",
+    "expected": [
+      "preview-first cards",
+      "live previews",
+      "component-gallery"
+    ]
+  },
+  {
+    "query": "How should agents use 21st.dev component/resource sources?",
+    "expectedAll": [
+      "21st.dev",
+      "component",
+      "local"
+    ]
+  },
+  {
+    "query": "21st.dev faceted search detail pages editorial rows reusable React",
+    "expected": [
+      "faceted search",
+      "detail pages",
+      "editorial rows",
+      "reusable React"
+    ]
+  },
+  {
+    "query": "When should Impeccable be used for Codex UI projects?",
+    "expected": [
+      "Impeccable",
+      "frontend",
+      "UI",
+      "generic"
+    ]
+  },
+  {
+    "query": "What should happen when PRODUCT.md is missing for Impeccable work?",
+    "expected": [
+      "$impeccable teach",
+      "PRODUCT.md",
+      "DESIGN.md"
+    ]
+  },
+  {
+    "query": "What is the Impeccable command-combination model?",
+    "expected": [
+      "polish dashboard",
+      "critique checkout",
+      "craft new onboarding",
+      "shape"
+    ]
+  },
+  {
+    "query": "What is the plain Impeccable rule before accepting AI-generated UI?",
+    "expected": [
+      "context first",
+      "browser verification",
+      "anti-slop"
+    ]
+  },
+  {
+    "query": "AI design slop vague SaaS copy purple blue gradients nested cards fake dashboard data",
+    "expected": [
+      "vague SaaS copy",
+      "purple/blue gradients",
+      "nested cards",
+      "fake dashboard data"
+    ]
+  },
+  {
+    "query": "AI design from blank stereotype before visual implementation define user situation",
+    "expected": [
+      "blank stereotype",
+      "Before visual implementation",
+      "user and their situation"
+    ]
+  },
+  {
+    "query": "What makes vibe-coded mobile apps stand out?",
+    "expected": [
+      "motion",
+      "interaction details",
+      "custom illustration",
+      "consistent iconography"
+    ]
+  },
+  {
+    "query": "What are App Store screenshots in the mobile design craft note?",
+    "expected": [
+      "conversion asset",
+      "screenshots",
+      "first impression"
+    ]
+  },
+  {
+    "query": "Why do widgets matter for mobile app design craft?",
+    "expected": [
+      "premium",
+      "retention",
+      "home-screen",
+      "lock-screen"
+    ]
+  },
+  {
+    "query": "Design Systems Figma visual exploration style systems components stakeholder review",
+    "expected": [
+      "visual exploration",
+      "style systems",
+      "components",
+      "stakeholder review"
+    ]
+  },
+  {
+    "query": "Where should casino-like effects be avoided?",
+    "expected": [
+      "finance",
+      "health",
+      "gambling-adjacent",
+      "emotionally vulnerable"
+    ]
+  },
+  {
+    "query": "What does the Design Systems playbook say about visual polish in high-stakes categories?",
+    "expected": [
+      "trust signal",
+      "finance",
+      "health",
+      "legal"
+    ]
+  },
+  {
+    "query": "What gstack workflow principles were adopted across systems?",
+    "expected": [
+      "user sovereignty",
+      "search before building",
+      "specialist routing",
+      "lifecycle discipline"
+    ]
+  },
+  {
+    "query": "gstack search before building evidence-backed verified deployment checks",
+    "expected": [
+      "search before building",
+      "evidence-backed",
+      "verified deployment"
+    ]
+  },
+  {
+    "query": "What does the gstack review QA ship lifecycle require?",
+    "expected": [
+      "browser QA",
+      "DOM evidence",
+      "security",
+      "canary"
+    ]
+  },
+  {
+    "query": "What is the Codex Desktop app development procedure for local repos?",
+    "expected": [
+      "repo inspection",
+      "AGENTS.md",
+      "pre-acceptance verification",
+      "prompt routing"
+    ]
+  },
+  {
+    "query": "How should Codex local-state output be promoted?",
+    "expected": [
+      "codex-ledger",
+      "promotion",
+      "safe cron-auto-written",
+      "LLM Wiki"
+    ]
+  },
+  {
+    "query": "cross-memory cache recall current related MemPalace memory wings historical context",
+    "expected": [
+      "related MemPalace",
+      "current memory cache",
+      "historical context"
+    ]
+  },
+  {
+    "query": "What does decision memory preserve?",
+    "expected": [
+      "decision rationale",
+      "preventing repeated debates",
+      "Obsidian",
+      "Knowledge Graph"
+    ]
+  },
+  {
+    "query": "What is the Shared Brain operating system for?",
+    "expected": [
+      "routing memory",
+      "Obsidian",
+      "LLM Wiki",
+      "MemPalace",
+      "KG"
+    ]
+  },
+  {
+    "query": "What does the Knowledge Graph layer store?",
+    "expected": [
+      "subject-predicate-object",
+      "triples",
+      "temporal validity"
+    ]
+  },
+  {
+    "query": "What is the shared LLM Wiki?",
+    "expected": [
+      "curated wiki",
+      "Shared Brain OS",
+      "Shared Brain OS",
+      "Shared Brain OS",
+      "MemPalace"
+    ]
+  },
+  {
+    "query": "What is MemPalace used for in Shared Brain OS?",
+    "expected": [
+      "raw recall",
+      "MemPalace",
+      "Knowledge Graph",
+      "memory wing"
+    ]
+  },
+  {
+    "query": "What must automatic cron writes avoid storing?",
+    "expected": [
+      "raw transcript dumps",
+      "credentials",
+      "OAuth",
+      "admin tokens"
+    ]
+  },
+  {
+    "query": "What schedule is used for the weekly Shared Brain health check?",
+    "expected": [
+      "Monday 09:10",
+      "10 9 * * 1",
+      "weekly-shared-brain-health-check"
+    ]
+  },
+  {
+    "query": "What health dashboard fields matter for Shared Brain health?",
+    "expected": [
+      "broken links",
+      "frontmatter",
+      "secret",
+      "large pages"
+    ]
+  },
+  {
+    "query": "What should the Knowledge Promotion Queue be used for?",
+    "expected": [
+      "proposal",
+      "promote",
+      "review",
+      "confidence"
+    ]
+  },
+  {
+    "query": "What does the Project Note Template track?",
+    "expected": [
+      "Codex ledger",
+      "MemPalace wings",
+      "project",
+      "notes"
+    ]
+  },
+  {
+    "query": "What does the Brain Health Finding Template capture?",
+    "expected": [
+      "health-check",
+      "Evidence path",
+      "Routing",
+      "Severity"
+    ]
+  },
+  {
+    "query": "What does the Promotion Proposal Template route?",
+    "expected": [
+      "memory cache",
+      "Obsidian",
+      "Knowledge Graph",
+      "LLM Wiki proposal"
+    ]
+  },
+  {
+    "query": "What is the Northside Study Room project identity note about?",
+    "expected": [
+      "Northside",
+      "Study Room",
+      "renamed folder",
+      "Next.js"
+    ]
+  },
+  {
+    "query": "Northside Study Room name change existing folder check first missing path",
+    "expected": [
+      "name change",
+      "existing folder",
+      "check first"
+    ]
+  },
+  {
+    "query": "What is the current 21st.dev component source policy for Codex?",
+    "expectedAll": [
+      "Codex",
+      "locally"
+    ]
+  },
+  {
+    "query": "What is the Workspace Lab automation offer playbook about?",
+    "expected": [
+      "Workspace Lab",
+      "automation",
+      "offers",
+      "clear offer path"
+    ]
+  },
+  {
+    "query": "What public Variant intelligence was stored?",
+    "expected": [
+      "Variant",
+      "authentication",
+      "Supabase",
+      "public"
+    ]
+  },
+  {
+    "query": "What should not be stored from public Variant bundle inspection?",
+    "expected": [
+      "public key",
+      "token-like values",
+      "deliberately not stored"
+    ]
+  },
+  {
+    "query": "What should local app work verify before acceptance?",
+    "expected": [
+      "browser",
+      "screenshot",
+      "console",
+      "responsive"
+    ]
+  },
+  {
+    "query": "shared brain memory cache from durable sources source stores",
+    "expected": [
+      "cache from durable sources",
+      "cache",
+      "source stores"
+    ]
+  },
+  {
+    "query": "What does the golden retrieval suite test after upgrades?",
+    "expected": [
+      "golden",
+      "recall",
+      "questions",
+      "retrieval"
+    ]
+  },
+  {
+    "query": "What does the MD spec require for serious UI work?",
+    "expectedAll": [
+      "product/design context",
+      "rendered evidence"
+    ]
+  },
+  {
+    "query": "What is the Shared Brain OS front door policy from AGENTS.md?",
+    "expectedAll": [
+      "Shared Brain OS",
+      "front door",
+      "memory cache"
+    ]
+  },
+  {
+    "query": "qzvrom blythnar frobnicate xelphor drindle",
+    "answerable": false,
+    "minConfidence": 0.5
+  },
+  {
+    "query": "zelphor blintrax nimbledoof private axiom",
+    "answerable": false,
+    "minConfidence": 0.55
+  },
+  {
+    "query": "What Shared Brain tool checks model tool source availability without API keys?",
+    "expectedAll": [
+      "shared_brain_registry",
+      "unconfigured"
+    ]
+  },
+  {
+    "query": "What extra evidence is required by the serious UI hard gate?",
+    "expectedAll": [
+      "context packet",
+      "license evidence",
+      "benchmark"
+    ]
+  },
+  {
+    "query": "How should Codex decide whether something belongs in core prompt skill tool MCP or subagent?",
+    "expectedAll": [
+      "Agent Primitive Routing Doctrine",
+      "core prompt",
+      "subagent"
+    ]
+  },
+  {
+    "query": "What is the local primitive first rule before inventing custom tools or MCP?",
+    "expectedAll": [
+      "Local primitive first",
+      "filesystem",
+      "shell/code execution"
+    ]
+  },
+  {
+    "query": "When should MCP be used instead of one off local work?",
+    "expectedAll": [
+      "governed tool surface",
+      "MCP",
+      "one-off"
+    ]
+  },
+  {
+    "query": "subagents parallel exploration deep research fresh independent review isolated expert reasoning",
+    "expectedAll": [
+      "parallel exploration",
+      "fresh independent review",
+      "isolated expert reasoning"
+    ]
+  },
+  {
+    "query": "After changing agent prompts skills tools MCP routing model routes or subagent architecture what should be recorded?",
+    "expectedAll": [
+      "benchmark",
+      "eval",
+      "token usage"
+    ]
+  },
+  {
+    "query": "What Shared Brain tool analyzes token cost latency failures repair loops MCP overuse subagent observability and wrong primitive choices?",
+    "expectedAll": [
+      "shared_brain_optimize",
+      "token",
+      "wrong-primitive"
+    ]
+  },
+  {
+    "query": "What Shared Brain tool ingests real Codex runtime telemetry before optimization?",
+    "expectedAll": [
+      "shared_brain_telemetry",
+      "Codex"
+    ]
+  },
+  {
+    "query": "What memory types should Shared Brain use for long term memory governance?",
+    "expectedAll": [
+      "semantic facts",
+      "episodic events",
+      "procedural instructions",
+      "current state",
+      "historical state"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "How should Shared Brain handle conflicting current KG triples?",
+    "expectedAll": [
+      "same subject and predicate",
+      "different object",
+      "quarantined"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What is the source provenance rule for copied or adapted UI resources?",
+    "expectedAll": [
+      "origin",
+      "license/terms",
+      "retrieval date",
+      "allowed-use status"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "How should optimizer recommendations be applied?",
+    "expectedAll": [
+      "report-only",
+      "recommend changes",
+      "not apply them"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What eval metrics should Shared Brain use for retrieval quality when judge infrastructure is available?",
+    "expectedAll": [
+      "context precision",
+      "context recall",
+      "faithfulness",
+      "groundedness"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What Growth.exe lesson should Codex use before GTM growth automation?",
+    "expectedAll": [
+      "audience",
+      "offer",
+      "channel",
+      "message",
+      "feedback metric"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "How should Growth.exe-derived research results end for Codex?",
+    "expectedAll": [
+      "scored targets",
+      "next actions",
+      "evidence links"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "How should Growth.exe-inspired prompt libraries be stored?",
+    "expectedAll": [
+      "versioned",
+      "purpose",
+      "failure modes",
+      "expected output schema"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "Use Growth.exe lessons to plan a GTM agent workflow for a product launch",
+    "expectedAll": [
+      "Growth.exe GTM agent workflow",
+      "audience",
+      "offer",
+      "feedback metric"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "How should Shared Brain OS adopt patterns from external coding agents and UI builders?",
+    "expectedAll": [
+      "source-backed pattern",
+      "Codex-native adaptation",
+      "measurable eval",
+      "durable memory"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What is the Agent UI Ecosystem Upgrade Loop visual repair contract?",
+    "expectedAll": [
+      "rendered screenshot",
+      "repair",
+      "Design Gate score",
+      "benchmark record"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What external patterns should Shared Brain OS adapt from v0 Figma Lovable and Builder?",
+    "expectedAll": [
+      "Visual preview and repair loop",
+      "Browser/Playwright",
+      "Design Gate",
+      "source provenance"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What does the agent UI ecosystem upgrade matrix require for prompt-cache-aware context ordering?",
+    "expectedAll": [
+      "stable identity",
+      "tool schemas",
+      "task-specific files",
+      "cached tokens"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What checkpoint rollback and handoff pattern should Codex borrow from Replit and Devin?",
+    "expectedAll": [
+      "backups",
+      "restore path",
+      "handoff",
+      "test evidence"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What is the June 7 Agent UI Ecosystem Upgrade Matrix research refresh NotebookLM corpus?",
+    "expectedAll": [
+      "ccea75a5-0473-4bb5-8481-2c7c3ed3938b",
+      "NotebookLM",
+      "research refresh"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What external agent or UI patterns should Shared Brain OS not adopt without more evidence?",
+    "expectedAll": [
+      "auto-generated AGENTS.md",
+      "unbounded memory",
+      "remote UI-builder output",
+      "recursive subagent"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "How should Shared Brain OS treat v0 Figma Lovable and Builder design-to-code output?",
+    "expectedAll": [
+      "ingredient",
+      "local",
+      "rendered QA",
+      "source provenance"
+    ],
+    "limit": 10
+  },
+  {
+    "query": "What is the curated memory promotion rule from the agent UI ecosystem upgrade loop?",
+    "expectedAll": [
+      "auto memories",
+      "leads",
+      "Shared Brain",
+      "provenance"
+    ],
+    "limit": 10
+  }
+]

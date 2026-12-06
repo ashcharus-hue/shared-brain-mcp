@@ -1,0 +1,136 @@
+{
+  "schema": "shared-brain-os.ui-repair-packet.v1",
+  "purpose": "Standard evidence packet for serious UI repair loops before Design Gate acceptance.",
+  "requiredFor": [
+    "serious-ui",
+    "visual-repair-loop",
+    "design-gate-qa",
+    "benchmark-record"
+  ],
+  "payload": {
+    "prompt": "<brief or task>",
+    "artifactType": "visual-artifact",
+    "project": "<project name>",
+    "contextPacketId": "ctx:<id>",
+    "agentPlan": "<short Ask Mode or implementation plan>",
+    "renderEvidence": {
+      "screenshots": [
+        {
+          "path": "<absolute-or-project-relative-screenshot.png>",
+          "viewport": "desktop",
+          "captured": true
+        }
+      ],
+      "consoleErrors": [],
+      "responsiveChecks": [
+        {
+          "viewport": "desktop",
+          "ok": true,
+          "notes": "<layout, overflow, and interaction-state notes>"
+        }
+      ],
+      "viewportMatrix": [
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "ok": true
+        },
+        {
+          "name": "mobile",
+          "width": 390,
+          "height": 844,
+          "ok": true
+        }
+      ],
+      "interactions": [
+        {
+          "name": "<interaction>",
+          "ok": true,
+          "evidence": "<browser or Playwright observation>"
+        }
+      ],
+      "accessibility": {
+        "standard": "WCAG 2.2",
+        "contrastChecked": true,
+        "focusVisible": true,
+        "violations": []
+      }
+    },
+    "visualDiffs": [
+      {
+        "name": "<diff or defect>",
+        "status": "resolved",
+        "before": "<before screenshot path>",
+        "after": "<after screenshot path>"
+      }
+    ],
+    "repairLoop": {
+      "status": "resolved",
+      "repairCount": 1,
+      "defects": [
+        {
+          "issue": "<visual defect>",
+          "fix": "<what changed>",
+          "verifiedBy": "<screenshot, browser, or test evidence>"
+        }
+      ]
+    },
+    "scores": {
+      "productSpecificity": 5,
+      "hierarchy": 5,
+      "typography": 5,
+      "layoutSpacing": 5,
+      "colorSurface": 5,
+      "statesBehavior": 5,
+      "implementationQuality": 5,
+      "accessibility": 5,
+      "responsiveness": 5,
+      "antiSlopOriginality": 5
+    },
+    "sourceResources": [
+      {
+        "origin": "<source url or local path>",
+        "license": "<license or terms status>",
+        "retrievalDate": "2026-06-07",
+        "allowedUse": "<allowed use>",
+        "role": "ingredient"
+      }
+    ],
+    "licenseEvidence": {
+      "<source id>": {
+        "origin": "<source url or local path>",
+        "license": "<license or terms status>",
+        "allowedUse": "<allowed use>",
+        "retrievalDate": "2026-06-07"
+      }
+    },
+    "trace": {
+      "steps": [
+        "context packet compiled",
+        "screenshot captured",
+        "defects repaired",
+        "design gate rerun"
+      ],
+      "toolTimeline": []
+    },
+    "browserEvidence": [
+      {
+        "tool": "Browser/Playwright",
+        "check": "<viewport or interaction check>",
+        "ok": true
+      }
+    ],
+    "testEvidence": [
+      {
+        "command": "npm.cmd run design:qa -- \"{...}\"",
+        "ok": true
+      }
+    ],
+    "verificationCommand": "npm.cmd run design:qa -- \"{...}\"",
+    "recordBenchmark": true,
+    "benchmarkTitle": "<project/ui repair benchmark>",
+    "repairCount": 1,
+    "passReason": "Rendered UI evidence, repair loop, Design Gate score, benchmark trace, and provenance passed."
+  }
+}

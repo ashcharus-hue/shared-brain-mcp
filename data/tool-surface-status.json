@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-06-10T05:46:51.508Z",
+  "ok": true,
+  "score": 5,
+  "manifestHash": "72fd8b68ca2651597ef1e8884609567f76da606dc9ba7dbfe792a04ed44f8d26",
+  "findings": [
+    {
+      "name": "notebooklm-cli",
+      "kind": "cli",
+      "expected": "present",
+      "ok": true,
+      "path": "C:/Users/dev/AppData/Local/Python/pythoncore-3.14-64/Scripts/nlm.exe",
+      "severity": "info",
+      "message": "notebooklm-cli matches expected present."
+    },
+    {
+      "name": "codex:impeccable",
+      "kind": "skill",
+      "expected": "present",
+      "ok": true,
+      "path": "C:/Users/dev/.codex/skills/impeccable",
+      "severity": "info",
+      "message": "codex:impeccable skill path exists."
+    },
+    {
+      "name": "codex:ui-ux-pro-max",
+      "kind": "skill",
+      "expected": "present",
+      "ok": true,
+      "path": "C:/Users/dev/.codex/skills/ui-ux-pro-max",
+      "severity": "info",
+      "message": "codex:ui-ux-pro-max skill path exists."
+    },
+    {
+      "name": "codex:gstack",
+      "kind": "skill",
+      "expected": "present",
+      "ok": true,
+      "path": "C:/Users/dev/.codex/skills/gstack",
+      "severity": "info",
+      "message": "codex:gstack skill path exists."
+    },
+    {
+      "name": "shared-brain:llm-wiki",
+      "kind": "skill",
+      "expected": "present",
+      "ok": true,
+      "path": "C:/Users/dev/AppData/Local/shared-brain-os/wiki",
+      "severity": "info",
+      "message": "shared-brain:llm-wiki skill path exists."
+    }
+  ]
+}

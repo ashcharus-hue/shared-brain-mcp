@@ -1,0 +1,4 @@
+interface:
+  display_name: "Changes Since Last Run"
+  short_description: "Compare current state with prior automation or maintenance runs"
+  default_prompt: "Use this skill to summarize what changed since the last run."

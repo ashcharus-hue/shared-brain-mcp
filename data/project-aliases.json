@@ -1,0 +1,9 @@
+{
+  "about": "Other names agents use for a project, mapped to its canonical folder. Read by src/project-identity.mjs. Each folder's own basename (bistro, study-os) is an alias automatically.",
+  "projects": {
+    "D:/Workspace Lab/clients/bistro": ["bistro-three-shop", "example-org/bistro-three-shop", "Bistro"],
+    "D:/Workspace Lab/apps/study-os": ["study-os", "example-org/study-os", "Study-OS"],
+    "D:/Workspace Lab": ["workspace-lab", "example-org/workspace-lab", "Workspace Lab", "workspace-lab.example.com"],
+    "C:/Users/dev/AppData/Local/shared-brain-os": ["shared-brain-os", "example-org/shared-brain-mcp", "Shared Brain"]
+  }
+}

@@ -1,0 +1,4066 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="panel-token" content="__PANEL_TOKEN__">
+  <title>Shared Brain OS Command Deck</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #030914;
+      --bg-2: #07111f;
+      --panel: #081523;
+      --panel-2: #0c1b2d;
+      --panel-3: #0f2237;
+      --line: #1d3b5b;
+      --line-hot: #2d78cc;
+      --line-dim: #13283d;
+      --ink: #edf5ff;
+      --muted: #9caec4;
+      --quiet: #6f8197;
+      --blue: #1580ff;
+      --blue-2: #43a0ff;
+      --red: #ff4848;
+      --red-2: #ff6a55;
+      --prime-blue: #1d8dff;
+      --prime-red: #e23838;
+      --prime-silver: #c5d4e6;
+      --prime-steel: #6f849c;
+      --armor: #122032;
+      --armor-2: #1b2d46;
+      --armor-edge: #8aa2bd;
+      --shadow-red: rgb(226 56 56 / 0.18);
+      --shadow-blue: rgb(29 141 255 / 0.18);
+      --green: #4fe08f;
+      --amber: #ffb830;
+      --steel: #d7e5f4;
+      --shadow: 0 24px 48px rgb(0 0 0 / 0.48), 0 0 0 1px rgb(138 162 189 / 0.06);
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      --display: "Bahnschrift", "Arial Narrow", "Rajdhani", "Segoe UI", sans-serif;
+      --sans: "Segoe UI", "Roboto Condensed", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      height: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background:
+        linear-gradient(118deg, transparent 0 14%, rgb(226 56 56 / 0.16) 14.1% 14.8%, transparent 14.9% 100%),
+        linear-gradient(118deg, transparent 0 19%, rgb(29 141 255 / 0.144) 19.1% 20.1%, transparent 20.2% 100%),
+        linear-gradient(62deg, transparent 0 70%, rgb(226 56 56 / 0.128) 70.1% 71%, transparent 71.1% 100%),
+        linear-gradient(135deg, #071321, #020710 52%, #090e17);
+      color: var(--ink);
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      content: "";
+      background:
+        linear-gradient(90deg, rgb(70 142 225 / 0.064) 1px, transparent 1px),
+        linear-gradient(0deg, rgb(70 142 225 / 0.036) 1px, transparent 1px),
+        repeating-linear-gradient(135deg, transparent 0 27px, rgb(138 162 189 / 0.032) 27px 28px),
+        repeating-linear-gradient(45deg, transparent 0 58px, rgb(226 56 56 / 0.032) 58px 59px);
+      background-size: 52px 52px, 52px 52px, auto, auto;
+      mask-image: linear-gradient(to bottom, black, transparent 86%);
+    }
+
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+      background:
+        linear-gradient(134deg, transparent 0 8%, rgb(226 56 56 / 0.144) 8% 8.55%, transparent 8.55% 100%),
+        linear-gradient(226deg, transparent 0 13%, rgb(29 141 255 / 0.16) 13% 13.55%, transparent 13.55% 100%),
+        linear-gradient(90deg, rgb(29 141 255 / 0.096), transparent 24%, transparent 76%, rgb(226 56 56 / 0.096)),
+        repeating-linear-gradient(135deg, transparent 0 25px, rgb(255 255 255 / 0.021) 25px 26px);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      min-height: 38px;
+      border: 1px solid #254a70;
+      border-radius: 4px;
+      background:
+        linear-gradient(135deg, rgb(138 162 189 / 0.1), transparent 38%),
+        linear-gradient(180deg, #122238, #07111f);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    button:hover {
+      border-color: var(--blue-2);
+      color: white;
+      box-shadow: inset 0 0 0 1px rgb(29 141 255 / 0.28), 0 0 0 1px rgb(226 56 56 / 0.16);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.62;
+      transform: none;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #06101d;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--blue);
+      box-shadow: inset 0 0 0 1px rgb(21 128 255 / 0.32), 0 0 0 3px rgb(21 128 255 / 0.12);
+    }
+
+    .deck {
+      position: relative;
+      display: grid;
+      grid-template-rows: 84px auto;
+      height: auto;
+      min-height: 100vh;
+      padding:
+        max(8px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
+      gap: 8px;
+      overflow: visible;
+    }
+
+    .deck::before,
+    .deck::after {
+      position: fixed;
+      top: 92px;
+      bottom: 8px;
+      z-index: 0;
+      width: 44px;
+      pointer-events: none;
+      content: "";
+      opacity: 0.68;
+      filter: drop-shadow(0 0 12px rgb(0 0 0 / 0.55));
+    }
+
+    .deck::before {
+      left: 0;
+      background:
+        linear-gradient(180deg, rgb(29 141 255 / 0.72), transparent 26%, transparent 58%, rgb(226 56 56 / 0.62)),
+        repeating-linear-gradient(135deg, transparent 0 28px, rgb(197 212 230 / 0.2) 28px 30px),
+        linear-gradient(180deg, #11233a, #050b14);
+      clip-path: polygon(0 0, 72% 0, 100% 5%, 50% 16%, 100% 27%, 48% 42%, 100% 58%, 48% 74%, 100% 89%, 68% 100%, 0 100%);
+    }
+
+    .deck::after {
+      right: 0;
+      background:
+        linear-gradient(180deg, rgb(226 56 56 / 0.66), transparent 30%, transparent 60%, rgb(29 141 255 / 0.68)),
+        repeating-linear-gradient(45deg, transparent 0 28px, rgb(197 212 230 / 0.18) 28px 30px),
+        linear-gradient(180deg, #111c2e, #050b14);
+      clip-path: polygon(28% 0, 100% 0, 100% 100%, 28% 100%, 0 89%, 52% 74%, 0 58%, 52% 42%, 0 27%, 50% 16%, 0 5%);
+    }
+
+    .deck > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-command {
+      position: relative;
+      display: grid;
+      grid-template-columns: 80px minmax(360px, 1fr) repeat(6, minmax(96px, max-content)) 80px;
+      align-items: stretch;
+      gap: 0;
+      min-height: 80px;
+      border: 1px solid #3a668e;
+      background:
+        linear-gradient(118deg, rgb(226 56 56 / 0.42) 0 7%, transparent 7.2% 31%, rgb(197 212 230 / 0.12) 31.1% 31.8%, transparent 31.9% 47%, rgb(29 141 255 / 0.34) 47.2% 61%, transparent 61.2%),
+        linear-gradient(90deg, rgb(226 56 56 / 0.18), transparent 18%, transparent 72%, rgb(29 141 255 / 0.2)),
+        linear-gradient(180deg, #111d2e, #050b14);
+      box-shadow:
+        var(--shadow),
+        inset 0 0 0 1px rgb(255 255 255 / 0.08),
+        inset 0 -2px 0 rgb(226 56 56 / 0.62),
+        inset 0 2px 0 rgb(29 141 255 / 0.5);
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+    }
+
+    .top-command::before,
+    .top-command::after {
+      position: absolute;
+      pointer-events: none;
+      content: "";
+    }
+
+    .top-command::before {
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--prime-red), transparent 18%, transparent 78%, var(--prime-blue)),
+        repeating-linear-gradient(135deg, transparent 0 32px, rgb(255 255 255 / 0.04) 32px 33px);
+      opacity: 0.56;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 5px, 72% 5px, 68% 12px, 32% 12px, 28% 5px, 24px 5px, 0 24px);
+    }
+
+    .top-command::after {
+      right: 80px;
+      top: 0;
+      bottom: 0;
+      width: 156px;
+      background:
+        linear-gradient(122deg, transparent 0 34%, rgb(138 162 189 / 0.18) 34% 36%, transparent 36%),
+        linear-gradient(122deg, transparent 0 48%, rgb(226 56 56 / 0.22) 48% 51%, transparent 51%),
+        linear-gradient(122deg, transparent 0 56%, rgb(29 141 255 / 0.3) 56% 61%, transparent 61%);
+    }
+
+    .top-command > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-button,
+    .gear-button {
+      display: grid;
+      place-items: center;
+      min-height: 100%;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-radius: 0;
+      background:
+        linear-gradient(135deg, rgb(226 56 56 / 0.2), transparent 34%),
+        linear-gradient(225deg, rgb(29 141 255 / 0.18), transparent 36%),
+        linear-gradient(180deg, #16263c, #06101c);
+      color: var(--steel);
+    }
+
+    .gear-button {
+      border-right: 0;
+      border-left: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.22), transparent 34%),
+        linear-gradient(225deg, rgb(226 56 56 / 0.14), transparent 42%),
+        linear-gradient(180deg, #16263c, #06101c);
+    }
+
+    .menu-glyph,
+    .gear-glyph {
+      width: 26px;
+      height: 26px;
+      color: currentColor;
+    }
+
+    .menu-button.active {
+      background:
+        linear-gradient(180deg, rgb(21 128 255 / 0.28), rgb(5 14 27 / 0.94)),
+        #07111f;
+      color: white;
+      box-shadow: inset 0 0 0 1px rgb(67 160 255 / 0.45), inset 0 0 20px rgb(21 128 255 / 0.22);
+    }
+
+    .title-block {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      overflow: hidden;
+    }
+
+    .brand-avatar {
+      flex: 0 0 auto;
+      width: 56px;
+      height: 70px;
+      margin-right: 14px;
+      filter:
+        drop-shadow(0 0 10px rgb(29 141 255 / 0.48))
+        drop-shadow(0 0 8px rgb(226 56 56 / 0.36));
+    }
+
+    .brand-avatar .helmet-left { fill: #e23838; }
+    .brand-avatar .helmet-right { fill: #1d8dff; }
+    .brand-avatar .helmet-dark { fill: #07111f; }
+    .brand-avatar .helmet-blue { fill: url("#avatar-blue-metal"); }
+    .brand-avatar .helmet-silver { fill: url("#avatar-silver-metal"); }
+    .brand-avatar .chest-red { fill: url("#avatar-red-armor"); }
+    .brand-avatar .chest-dark { fill: #070d15; }
+    .brand-avatar .chest-metal { fill: url("#avatar-silver-metal"); }
+    .brand-avatar .chest-bolt { fill: #9ee7ff; stroke: #edfbff; stroke-width: 0.8; }
+    .brand-avatar .chest-line {
+      fill: none;
+      stroke: #cfdef0;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1;
+      opacity: 0.5;
+    }
+    .brand-avatar .neck { fill: #0a111d; }
+    .brand-avatar .gold-trim { fill: #c98b36; }
+    .brand-avatar .antenna {
+      fill: none;
+      stroke: #8fd9ff;
+      stroke-linecap: round;
+      stroke-width: 2.3;
+    }
+
+    .brand-avatar .faceplate { fill: url("#avatar-face-metal"); }
+    .brand-avatar .face-side { fill: url("#avatar-face-side-metal"); }
+    .brand-avatar .face-shadow { fill: #4f6378; }
+    .brand-avatar .face-line {
+      fill: none;
+      stroke: #d9ebf7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.15;
+      opacity: 0.58;
+    }
+    .brand-avatar .mouth-line {
+      fill: none;
+      stroke: #07111f;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.65;
+      opacity: 0.9;
+    }
+    .brand-avatar .mouth-highlight {
+      fill: none;
+      stroke: #dbeaf6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 0.85;
+      opacity: 0.62;
+    }
+    .brand-avatar .eye-socket {
+      fill: #143552;
+      stroke: #86cfff;
+      stroke-width: 1.1;
+      stroke-linejoin: round;
+    }
+
+    .brand-avatar .eye {
+      fill: #9ee7ff;
+      stroke: #edfbff;
+      stroke-width: 0.9;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px rgb(127 215 255 / 0.95));
+    }
+
+    .brand-avatar .eye-core {
+      fill: #edfbff;
+      filter: drop-shadow(0 0 4px rgb(237 251 255 / 0.9));
+    }
+
+    .brand-avatar .linework {
+      fill: none;
+      stroke: #07111f;
+      stroke-linejoin: round;
+      stroke-width: 2.4;
+    }
+
+    .title-block::after {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 150px;
+      content: "";
+      background:
+        linear-gradient(135deg, transparent 0 42%, rgb(197 212 230 / 0.2) 42% 44%, transparent 44%),
+        linear-gradient(90deg, transparent, rgb(29 141 255 / 0.24), rgb(226 56 56 / 0.08));
+      clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(25px, 2.35vw, 36px);
+      font-stretch: condensed;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0;
+      text-shadow: 0 2px 0 rgb(0 0 0 / 0.5);
+      white-space: nowrap;
+    }
+
+    .status-block {
+      display: grid;
+      align-content: center;
+      min-width: 96px;
+      gap: 2px;
+      padding: 0 14px;
+      border-left: 1px solid var(--line-dim);
+      background:
+        linear-gradient(135deg, rgb(255 255 255 / 0.06), transparent 34%),
+        linear-gradient(180deg, #0b1727, #07111f);
+    }
+
+    .status-block strong {
+      color: var(--blue-2);
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .status-block span {
+      color: var(--quiet);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .source-tag {
+      display: inline-grid;
+      place-items: center;
+      width: max-content;
+      min-height: 15px;
+      padding: 1px 5px;
+      border: 1px solid rgb(138 162 189 / 0.28);
+      background: rgb(6 16 29 / 0.54);
+      color: #8ea4bc;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-style: normal;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .source-tag.live-api {
+      border-color: rgb(79 224 143 / 0.38);
+      color: var(--green);
+    }
+
+    .source-tag.derived {
+      border-color: rgb(67 160 255 / 0.44);
+      color: var(--blue-2);
+    }
+
+    .source-tag.session {
+      border-color: rgb(255 184 48 / 0.44);
+      color: var(--amber);
+    }
+
+    .source-tag.decorative {
+      border-color: rgb(156 174 196 / 0.28);
+      color: var(--quiet);
+    }
+
+    .sync-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: #c8e45b;
+      box-shadow: 0 0 12px rgb(200 228 91 / 0.8);
+      vertical-align: 1px;
+    }
+
+    .load-bars {
+      display: inline-grid;
+      grid-template-columns: repeat(9, 4px);
+      gap: 3px;
+      align-items: end;
+      height: 18px;
+      margin-left: 8px;
+      vertical-align: -3px;
+    }
+
+    .load-bars i {
+      display: block;
+      width: 4px;
+      height: calc(4px + var(--h) * 1px);
+      background: var(--blue);
+      box-shadow: 0 0 7px rgb(21 128 255 / 0.48);
+    }
+
+    .command-body {
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr) 348px;
+      gap: 10px;
+      align-items: start;
+      min-height: calc(100vh - 100px);
+      overflow: visible;
+    }
+
+    .left-rail,
+    .right-rail,
+    .panel {
+      position: relative;
+      border: 1px solid #315b83;
+      background:
+        linear-gradient(132deg, rgb(255 255 255 / 0.1), transparent 17%),
+        linear-gradient(224deg, rgb(226 56 56 / 0.13), transparent 22%),
+        linear-gradient(44deg, transparent 0 62%, rgb(29 141 255 / 0.08) 62% 72%, transparent 72%),
+        linear-gradient(180deg, rgb(18 37 59 / 0.98), rgb(4 11 20 / 0.99));
+      box-shadow:
+        var(--shadow),
+        inset 0 0 0 1px rgb(255 255 255 / 0.06),
+        inset 0 1px 0 rgb(197 212 230 / 0.22),
+        inset 8px 0 0 rgb(29 141 255 / 0.05),
+        inset -8px 0 0 rgb(226 56 56 / 0.05);
+      clip-path: polygon(16px 0, calc(100% - 18px) 0, 100% 16px, 100% calc(100% - 18px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 8px;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-self: start;
+      max-height: calc(100vh - 108px);
+      min-height: calc(100vh - 108px);
+      overflow: hidden;
+    }
+
+    nav {
+      display: grid;
+      align-content: start;
+      padding: 0;
+    }
+
+    .nav-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: center;
+      min-height: 70px;
+      padding: 0 14px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background:
+        linear-gradient(100deg, rgb(197 212 230 / 0.08), transparent 32%),
+        linear-gradient(90deg, rgb(29 141 255 / 0.08), transparent 18%, transparent 82%, rgb(226 56 56 / 0.06)),
+        linear-gradient(180deg, #0b1828, #07111f);
+      color: var(--ink);
+      text-align: left;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+    }
+
+    .nav-item::before {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      content: "";
+      background: linear-gradient(180deg, var(--prime-blue), transparent 48%, var(--prime-red));
+      opacity: 0.42;
+    }
+
+    .nav-item::after {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 16px;
+      content: "";
+      background: linear-gradient(180deg, transparent, rgb(138 162 189 / 0.18), transparent);
+      clip-path: polygon(35% 0, 100% 50%, 35% 100%, 0 100%, 65% 50%, 0 0);
+      opacity: 0.55;
+    }
+
+    .nav-item.active {
+      border-color: var(--prime-blue);
+      background:
+        linear-gradient(100deg, rgb(226 56 56 / 0.36), transparent 15%),
+        linear-gradient(90deg, #0f4da0, #082145 72%, #07111f);
+      box-shadow: inset 4px 0 0 var(--prime-blue), inset -3px 0 0 var(--prime-red), inset 0 0 28px rgb(21 128 255 / 0.24);
+    }
+
+    .nav-item.active::before {
+      width: 7px;
+      opacity: 1;
+      box-shadow: 0 0 12px rgb(29 141 255 / 0.72);
+    }
+
+    .nav-item svg {
+      width: 27px;
+      height: 27px;
+      color: #cbd9ec;
+    }
+
+    .nav-item.active svg {
+      color: white;
+      filter: drop-shadow(0 0 9px rgb(21 128 255 / 0.65));
+    }
+
+    .nav-item span {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: 0;
+    }
+
+    .rail-status {
+      display: grid;
+      gap: 10px;
+      min-height: 104px;
+      padding: 18px 16px;
+      border-top: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgb(226 56 56 / 0.12), transparent 28%),
+        linear-gradient(180deg, rgb(21 128 255 / 0.11), transparent 40%),
+        #06101d;
+    }
+
+    .rail-status h2,
+    .panel h2 {
+      margin: 0;
+      color: var(--blue-2);
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .operational {
+      display: grid;
+      gap: 6px;
+      color: var(--green);
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    body.rail-collapsed .command-body {
+      grid-template-columns: 72px minmax(0, 1fr) 348px;
+    }
+
+    body.rail-collapsed .left-rail {
+      min-width: 72px;
+    }
+
+    body.rail-collapsed .nav-item {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      min-height: 66px;
+      padding: 0;
+      clip-path: none;
+    }
+
+    body.rail-collapsed .nav-item span {
+      display: none;
+    }
+
+    body.rail-collapsed .rail-status {
+      display: none;
+    }
+
+    .main-stage {
+      min-width: 0;
+      min-height: 0;
+      overflow: visible;
+    }
+
+    .system-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.98fr);
+      grid-auto-rows: min-content;
+      gap: 10px;
+      min-height: 100%;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .panel::before,
+    .right-rail::before,
+    .left-rail::before {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      content: "";
+      background:
+        linear-gradient(135deg, var(--prime-silver) 0 1px, transparent 1px 100%),
+        linear-gradient(315deg, rgb(29 141 255 / 0.72) 0 1px, transparent 1px 100%),
+        linear-gradient(45deg, transparent 0 87%, rgb(226 56 56 / 0.18) 87% 88%, transparent 88%);
+      opacity: 0.58;
+      mask-image: linear-gradient(black, transparent 74%);
+    }
+
+    .panel::after,
+    .right-rail::after,
+    .left-rail::after {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 0;
+      z-index: 0;
+      height: 3px;
+      pointer-events: none;
+      content: "";
+      background:
+        linear-gradient(90deg, var(--prime-red), var(--prime-silver) 16%, transparent 26%, transparent 62%, var(--prime-blue));
+      opacity: 0.92;
+    }
+
+    .panel > *,
+    .right-rail > *,
+    .left-rail > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 28px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1c3a59;
+    }
+
+    .panel-head h2::before,
+    .rail-status h2::before {
+      content: "";
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      margin-right: 8px;
+      vertical-align: -1px;
+      background:
+        linear-gradient(135deg, var(--prime-red) 0 48%, var(--prime-silver) 48% 55%, var(--prime-blue) 55% 100%);
+      clip-path: polygon(50% 0, 100% 28%, 82% 100%, 18% 100%, 0 28%);
+      box-shadow: 0 0 9px rgb(29 141 255 / 0.4);
+    }
+
+    .panel-head .mini-action {
+      min-height: 26px;
+      padding: 0 9px;
+      color: var(--quiet);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .readiness-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(220px, 1fr);
+      gap: 20px;
+      align-items: center;
+      min-height: 258px;
+    }
+
+    .readiness-gauge-stack {
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      min-width: 0;
+    }
+
+    .readiness-basis,
+    .optimizer-basis {
+      width: min(260px, 100%);
+      padding: 9px 10px;
+      border: 1px solid #244b70;
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.1), transparent 42%),
+        linear-gradient(225deg, rgb(226 56 56 / 0.06), transparent 52%),
+        #06101d;
+      clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+    }
+
+    .optimizer-basis {
+      width: min(176px, 100%);
+    }
+
+    .readiness-basis strong,
+    .optimizer-basis strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .readiness-basis span,
+    .optimizer-basis span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .readiness-basis em,
+    .optimizer-basis em {
+      display: block;
+      margin-top: 6px;
+      color: var(--quiet);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-style: normal;
+      text-transform: uppercase;
+    }
+
+    .gauge {
+      --value: 0;
+      --accent: var(--blue);
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 225px;
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #07111f 0 47%, transparent 48%),
+        repeating-conic-gradient(from -90deg, rgb(255 255 255 / 0.14) 0deg 3deg, transparent 3deg 9deg),
+        conic-gradient(from -90deg, var(--prime-blue) 0 calc(var(--value) * 0.72%), var(--prime-red) calc(var(--value) * 0.72%) calc(var(--value) * 1%), #203752 calc(var(--value) * 1%) 100%);
+      box-shadow:
+        inset 0 0 0 2px #263f5d,
+        inset 0 0 0 7px rgb(6 16 29 / 0.58),
+        inset 0 0 32px var(--shadow-blue),
+        0 0 28px var(--shadow-blue),
+        0 0 18px var(--shadow-red);
+    }
+
+    .gauge.small {
+      width: 158px;
+    }
+
+    .gauge::before {
+      position: absolute;
+      inset: 28px;
+      content: "";
+      border-radius: 50%;
+      border: 1px solid #16314d;
+      background:
+        radial-gradient(circle at center, #0a1625 0 62%, #06101d 63% 100%);
+      box-shadow: inset 0 0 36px rgb(0 0 0 / 0.42);
+    }
+
+    .gauge::after {
+      position: absolute;
+      inset: -7px;
+      content: "";
+      border-radius: 50%;
+      background:
+        conic-gradient(from -90deg, transparent 0 8%, rgb(197 212 230 / 0.28) 8% 9%, transparent 9% 18%, rgb(29 141 255 / 0.38) 18% 19%, transparent 19% 31%, rgb(226 56 56 / 0.42) 31% 32%, transparent 32% 100%);
+      opacity: 0.9;
+      mask-image: radial-gradient(circle, transparent 0 72%, black 73% 82%, transparent 83%);
+      pointer-events: none;
+    }
+
+    .gauge-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .gauge-value {
+      font-family: var(--display);
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 0.9;
+      text-shadow: 0 3px 0 rgb(0 0 0 / 0.55);
+    }
+
+    .gauge.small .gauge-value {
+      font-size: 44px;
+    }
+
+    .gauge-label {
+      color: var(--blue-2);
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .gauge .source-tag {
+      justify-self: center;
+      margin-top: 7px;
+    }
+
+    .subsystems {
+      display: grid;
+      border-left: 1px solid #244666;
+      border-right: 1px solid #244666;
+      background:
+        linear-gradient(90deg, rgb(29 141 255 / 0.07), transparent 28%, transparent 72%, rgb(226 56 56 / 0.05));
+    }
+
+    .subsystem-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px 0 6px;
+      border-bottom: 1px solid #193653;
+      color: #cfd9e8;
+      font-size: 14px;
+      background: linear-gradient(90deg, rgb(197 212 230 / 0.035), transparent 44%);
+    }
+
+    .subsystem-row:last-child { border-bottom: 0; }
+
+    .subsystem-icon {
+      display: grid;
+      place-items: center;
+      color: #c4d3e7;
+    }
+
+    .ok-text { color: var(--green); font-family: var(--mono); font-weight: 800; }
+    .warn-text { color: var(--amber); font-family: var(--mono); font-weight: 800; }
+    .bad-text { color: var(--red); font-family: var(--mono); font-weight: 800; }
+
+    .diagnostics-grid {
+      display: grid;
+      grid-template-columns: minmax(168px, 0.58fr) minmax(300px, 1.42fr);
+      gap: 12px;
+      min-height: 334px;
+    }
+
+    .metric-list {
+      display: grid;
+      align-content: start;
+      gap: 11px;
+      padding: 12px;
+      border: 1px solid #244e76;
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.12), transparent 26%),
+        linear-gradient(225deg, rgb(226 56 56 / 0.08), transparent 32%),
+        #06101d;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: baseline;
+      min-height: 25px;
+      padding-left: 7px;
+      border-left: 2px solid rgb(29 141 255 / 0.42);
+      color: #d7dfeb;
+      font-size: 13px;
+    }
+
+    .metric-row strong {
+      color: var(--blue-2);
+      font-family: var(--mono);
+      font-size: 16px;
+    }
+
+    .metric-row .source-tag {
+      grid-column: 1 / -1;
+      margin-left: auto;
+    }
+
+    .chart-box {
+      display: grid;
+      grid-template-rows: auto minmax(184px, 1fr) auto auto;
+      gap: 8px;
+      min-height: 292px;
+      padding: 10px;
+      border: 1px solid #25527a;
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.16), transparent 22%),
+        linear-gradient(225deg, rgb(226 56 56 / 0.12), transparent 28%),
+        linear-gradient(90deg, rgb(255 255 255 / 0.038) 1px, transparent 1px),
+        linear-gradient(0deg, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+        #06101d;
+      background-size: auto, auto, 44px 34px, 44px 34px, auto;
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 0 28px rgb(29 141 255 / 0.08);
+      clip-path: polygon(8px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: 100%;
+      min-height: 184px;
+    }
+
+    .chart-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .chart-title {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .chart-title strong,
+    .chart-status strong {
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .chart-title span,
+    .chart-status span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .chart-status {
+      display: grid;
+      justify-items: end;
+      gap: 1px;
+      min-width: 86px;
+      padding-left: 10px;
+      border-left: 1px solid var(--line-dim);
+    }
+
+    .chart-status.good strong { color: var(--green); }
+    .chart-status.warn strong { color: var(--amber); }
+    .chart-status.bad strong { color: var(--red-2); }
+
+    .trend-svg {
+      overflow: visible;
+    }
+
+    .axis-label {
+      fill: #8fa5bd;
+      font-family: var(--mono);
+      font-size: 9px;
+      dominant-baseline: middle;
+    }
+
+    .axis-caption {
+      fill: #7f92aa;
+      font-family: var(--mono);
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+
+    .contract-band {
+      fill: rgb(79 224 143 / 0.07);
+      stroke: rgb(79 224 143 / 0.28);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .chart-node {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .chart-node .node-core {
+      transition: r 160ms ease, stroke-width 160ms ease, filter 160ms ease;
+    }
+
+    .chart-node:hover .node-core,
+    .chart-node:focus .node-core,
+    .chart-node.active .node-core {
+      r: 4.7;
+      stroke-width: 2.4;
+      filter: drop-shadow(0 0 6px rgb(29 141 255 / 0.72));
+    }
+
+    .chart-node.active .node-halo {
+      opacity: 0.92;
+    }
+
+    .node-halo {
+      fill: none;
+      stroke: rgb(237 245 255 / 0.55);
+      stroke-width: 1.2;
+      opacity: 0;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .node-hit {
+      fill: transparent;
+      stroke: transparent;
+      pointer-events: all;
+    }
+
+    .chart-readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .chart-chip {
+      min-width: 0;
+      padding: 7px 8px;
+      border: 1px solid rgb(61 103 144 / 0.72);
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.1), transparent),
+        #071421;
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+    }
+
+    .chart-chip span {
+      display: block;
+      color: #879bb4;
+      font-family: var(--mono);
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+
+    .chart-chip strong {
+      display: block;
+      overflow: hidden;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 850;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chart-chip.warn strong { color: var(--amber); }
+    .chart-chip.bad strong { color: var(--red-2); }
+    .chart-chip.good strong { color: var(--green); }
+
+    .chart-empty {
+      display: grid;
+      place-items: center;
+      min-height: 210px;
+      border: 1px solid var(--line-dim);
+      color: var(--muted);
+      background: #06101d;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      color: #c6d2e4;
+      font-size: 11px;
+    }
+
+    .legend span:last-child {
+      margin-left: auto;
+      color: var(--quiet);
+      font-family: var(--mono);
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 14px;
+      height: 4px;
+      margin-right: 5px;
+      border-radius: 8px;
+      background: var(--blue);
+      vertical-align: 2px;
+    }
+
+    .legend i.red { background: var(--red); }
+    .legend i.dash { background: repeating-linear-gradient(90deg, var(--blue-2) 0 4px, transparent 4px 7px); }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-dim);
+    }
+
+    .bar-metric {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      gap: 10px;
+      align-items: center;
+      min-height: 30px;
+      color: #cbd6e6;
+      font-size: 13px;
+    }
+
+    .bar {
+      position: relative;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #17283c;
+    }
+
+    .bar i {
+      display: block;
+      width: calc(var(--value) * 1%);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--blue-2));
+    }
+
+    .bar-metric .source-tag {
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+
+    .checks {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      color: #cbd6e6;
+      font-size: 12px;
+    }
+
+    .check-dot {
+      display: grid;
+      place-items: center;
+      width: 17px;
+      height: 17px;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      color: var(--green);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .check-dot.warn {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .optimizer-layout {
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .optimizer-gauge-stack {
+      display: grid;
+      gap: 9px;
+      justify-items: center;
+      min-width: 0;
+    }
+
+    .optimizer-stats {
+      display: grid;
+      gap: 12px;
+      border-left: 1px solid var(--line-dim);
+      padding-left: 18px;
+    }
+
+    .stat-line {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5px 10px;
+      color: #cbd6e6;
+      font-size: 13px;
+    }
+
+    .stat-line strong {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 16px;
+    }
+
+    .stat-line .source-tag {
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+
+    .optimization-list {
+      display: grid;
+      border: 1px solid #254b70;
+      background:
+        linear-gradient(90deg, rgb(29 141 255 / 0.08), transparent 38%),
+        #06101d;
+      clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+    }
+
+    .optimization-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      min-height: 32px;
+      padding: 7px 10px;
+      border-bottom: 1px solid #193653;
+      color: #cbd6e6;
+      font-size: 12px;
+      background:
+        linear-gradient(90deg, rgb(197 212 230 / 0.04), transparent 54%),
+        linear-gradient(135deg, transparent 0 92%, rgb(29 141 255 / 0.12) 92% 100%);
+    }
+
+    .optimization-row:last-child { border-bottom: 0; }
+
+    .optimization-row .pill {
+      justify-self: end;
+      min-width: 62px;
+      text-align: center;
+    }
+
+    .primary-command,
+    .danger-command,
+    .secondary-command {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 0;
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 850;
+      text-transform: none;
+      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+    }
+
+    .primary-command {
+      border-color: #925f10;
+      background:
+        linear-gradient(90deg, rgb(226 56 56 / 0.16), transparent 18%, rgb(255 184 48 / 0.18), transparent 72%, rgb(29 141 255 / 0.12)),
+        linear-gradient(180deg, #4b3208, #17120a);
+      color: var(--amber);
+      box-shadow: inset 0 0 0 1px rgb(255 184 48 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.34);
+    }
+
+    .danger-command {
+      border-color: rgb(255 72 72 / 0.72);
+      background:
+        linear-gradient(90deg, rgb(226 56 56 / 0.42), transparent 48%, rgb(29 141 255 / 0.1)),
+        linear-gradient(180deg, #3a1518, #160b10);
+      color: #ff6a55;
+      box-shadow: inset 0 0 0 1px rgb(255 106 85 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.38);
+    }
+
+    .secondary-command {
+      background:
+        linear-gradient(90deg, rgb(29 141 255 / 0.16), transparent 58%, rgb(226 56 56 / 0.08)),
+        linear-gradient(180deg, #101f31, #07111f);
+      color: #cbd6e6;
+    }
+
+    .queue-panel {
+      min-height: 182px;
+    }
+
+    .queue-scroll {
+      overflow-x: auto;
+      scrollbar-gutter: stable;
+    }
+
+    .queue-table {
+      width: max(1040px, 100%);
+      border-collapse: collapse;
+      border: 1px solid #244b70;
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.06), transparent 32%),
+        #06101d;
+      table-layout: fixed;
+    }
+
+    .queue-table th,
+    .queue-table td {
+      padding: 8px 9px;
+      border-right: 1px solid #193653;
+      border-bottom: 1px solid #193653;
+      overflow: hidden;
+      color: #cbd6e6;
+      font-size: 12px;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .queue-table th {
+      color: #8c9eb4;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      background:
+        linear-gradient(90deg, rgb(226 56 56 / 0.12), transparent 22%, rgb(29 141 255 / 0.1)),
+        #0b1727;
+    }
+
+    .queue-table td:last-child,
+    .queue-table th:last-child { border-right: 0; }
+
+    .queue-review-card {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 12px;
+      border: 1px solid #244b70;
+      background: linear-gradient(135deg, rgb(29 141 255 / 0.05), transparent 36%), #06101d;
+    }
+
+    .queue-review-card h3 {
+      margin: 0;
+      color: #dbe6f4;
+      font-size: 13px;
+    }
+
+    .queue-review-card .muted {
+      font-size: 12px;
+    }
+
+    .queue-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .queue-controls select {
+      min-height: 30px;
+      padding: 4px 8px;
+      border: 1px solid #244b70;
+      background: #0b1727;
+      color: #cbd6e6;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .queue-controls .queue-approve,
+    .queue-controls .queue-reject {
+      min-height: 30px;
+      padding: 4px 14px;
+      border: 1px solid #2c5f3a;
+      background: rgb(56 226 122 / 0.08);
+      color: #9fe2b8;
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .queue-controls .queue-reject {
+      border-color: #6f3030;
+      background: rgb(226 56 56 / 0.08);
+      color: #e2a0a0;
+    }
+
+    .queue-controls .queue-approve:disabled,
+    .queue-controls .queue-reject:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .channel-warning {
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border: 1px solid #6f5a23;
+      background: rgb(226 168 56 / 0.08);
+      color: #e2c98f;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 8px;
+      border: 1px solid #295072;
+      border-radius: 4px;
+      color: #cbd6e6;
+      font-family: var(--mono);
+      font-size: 11px;
+      white-space: nowrap;
+      background:
+        linear-gradient(135deg, rgb(197 212 230 / 0.06), transparent),
+        #071421;
+      clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+    }
+
+    .pill.good { border-color: rgb(79 224 143 / 0.48); color: var(--green); }
+    .pill.warn { border-color: rgb(255 184 48 / 0.52); color: var(--amber); }
+    .pill.bad { border-color: rgb(255 72 72 / 0.58); color: var(--red-2); }
+    .pill.blue { border-color: rgb(21 128 255 / 0.58); color: var(--blue-2); }
+
+    .right-rail {
+      display: grid;
+      grid-template-rows: auto auto auto;
+      gap: 14px;
+      align-content: start;
+      min-width: 0;
+      min-height: 0;
+      padding: 14px;
+      overflow: visible;
+    }
+
+    .right-rail section {
+      position: relative;
+      min-height: 0;
+    }
+
+    .right-rail section::before {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -4px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, var(--prime-red), transparent 26%, var(--prime-blue));
+      opacity: 0.58;
+    }
+
+    .recall-console {
+      display: grid;
+      gap: 12px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #264d72;
+      background:
+        linear-gradient(90deg, rgb(226 56 56 / 0.08), transparent 42%, rgb(29 141 255 / 0.1)),
+        #06101d;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    }
+
+    .segmented button {
+      min-height: 38px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: var(--display);
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .segmented button.active {
+      background:
+        linear-gradient(90deg, rgb(226 56 56 / 0.22), transparent 24%),
+        linear-gradient(180deg, #0f59bb, #073579);
+      color: white;
+      box-shadow: inset 0 0 0 1px rgb(70 160 255 / 0.58), inset -2px 0 0 rgb(226 56 56 / 0.38);
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box svg {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      color: #9caec4;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      padding-right: 42px;
+    }
+
+    .recall-results {
+      display: grid;
+      gap: 8px;
+      max-height: 150px;
+      overflow: auto;
+    }
+
+    .result-card {
+      padding: 8px;
+      border: 1px solid #244b70;
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.08), transparent 38%),
+        #06101d;
+      color: #cbd6e6;
+      font-size: 12px;
+    }
+
+    .result-card strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .mission-log {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      min-height: 0;
+      overflow: visible;
+      padding: 6px 8px 6px 2px;
+    }
+
+    .right-rail section:has(.mission-log) {
+      display: grid;
+      grid-template-rows: auto auto;
+      min-height: 0;
+    }
+
+    .log-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 14px 64px minmax(0, 1fr);
+      column-gap: 8px;
+      row-gap: 3px;
+      align-items: baseline;
+      min-height: 44px;
+      padding: 7px 8px;
+      border: 1px solid rgb(36 75 112 / 0.32);
+      border-radius: 0;
+      background:
+        linear-gradient(90deg, rgb(29 141 255 / 0.05), transparent 46%, rgb(226 56 56 / 0.035)),
+        rgb(6 16 29 / 0.42);
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+      color: #cbd6e6;
+      font-size: 12px;
+    }
+
+    .log-item::before {
+      position: static;
+      display: block;
+      grid-column: 1;
+      grid-row: 1;
+      width: 9px;
+      height: 9px;
+      content: "";
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgb(79 224 143 / 0.6);
+    }
+
+    .log-item.blue::before {
+      background: var(--blue);
+      box-shadow: 0 0 10px rgb(21 128 255 / 0.6);
+    }
+
+    .log-item.warn::before {
+      background: var(--amber);
+      box-shadow: 0 0 10px rgb(255 184 48 / 0.55);
+    }
+
+    .log-time {
+      grid-column: 2;
+      grid-row: 1;
+      color: #8b9aae;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .log-copy {
+      display: grid;
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .log-item strong {
+      display: block;
+      color: #dce7f7;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .log-item span {
+      display: block;
+      color: #b5c7dc;
+      line-height: 1.35;
+    }
+
+    .log-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      margin-top: 1px;
+    }
+
+    .rail-actions {
+      display: grid;
+      gap: 12px;
+      align-self: end;
+    }
+
+    .focus-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
+      gap: 10px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rows {
+      display: grid;
+      gap: 8px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 50px;
+      padding: 9px 11px;
+      border: 1px solid #244b70;
+      background:
+        linear-gradient(90deg, rgb(29 141 255 / 0.06), transparent 60%, rgb(226 56 56 / 0.04)),
+        #06101d;
+      color: #cbd6e6;
+      overflow: hidden;
+    }
+
+    .row strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .command-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    pre {
+      max-height: 42vh;
+      margin: 0;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid var(--line-dim);
+      background: #06101d;
+      color: #dce7f7;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .empty {
+      display: grid;
+      place-items: center;
+      min-height: 116px;
+      padding: 18px;
+      border: 1px dashed var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .mini-card {
+      min-height: 84px;
+      padding: 12px;
+      border: 1px solid #244b70;
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.14), transparent),
+        linear-gradient(225deg, rgb(226 56 56 / 0.08), transparent 40%),
+        #06101d;
+      clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+    }
+
+    .mini-card strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 850;
+      line-height: 1;
+    }
+
+    .mini-card span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mini-card .source-tag {
+      margin-top: 8px;
+    }
+
+    .settings-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      background: rgb(0 0 0 / 0.2);
+    }
+
+    .settings-overlay.open {
+      display: block;
+    }
+
+    .settings-panel {
+      position: absolute;
+      top: 86px;
+      right: 14px;
+      width: min(430px, calc(100vw - 28px));
+      max-height: calc(100vh - 104px);
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid #3a79b5;
+      background:
+        linear-gradient(135deg, rgb(29 141 255 / 0.24), transparent 24%),
+        linear-gradient(225deg, rgb(226 56 56 / 0.16), transparent 34%),
+        linear-gradient(180deg, #0c1b2d, #050b14);
+      box-shadow: 0 28px 80px rgb(0 0 0 / 0.58), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+    }
+
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-dim);
+    }
+
+    .settings-head h2 {
+      margin: 0;
+      color: var(--blue-2);
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .settings-close {
+      width: 36px;
+      min-height: 32px;
+      font-family: var(--mono);
+    }
+
+    .settings-section {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .settings-section h3 {
+      margin: 0 0 2px;
+      color: #cbd6e6;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .settings-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid #244b70;
+      background:
+        linear-gradient(90deg, rgb(29 141 255 / 0.08), transparent 54%, rgb(226 56 56 / 0.05)),
+        #06101d;
+      color: #dce7f7;
+      font-size: 12px;
+    }
+
+    .settings-row strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .settings-row span {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .settings-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toggle-row {
+      cursor: pointer;
+    }
+
+    .toggle-row input {
+      width: 20px;
+      min-height: 20px;
+      accent-color: var(--blue);
+    }
+
+    body.compact-log .log-item {
+      min-height: 34px;
+      padding-block: 4px;
+    }
+
+    body.reduce-motion *,
+    body.reduce-motion *::before,
+    body.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    @media (max-width: 1320px) {
+      .top-command {
+        grid-template-columns: 64px minmax(260px, 1fr) repeat(4, minmax(92px, max-content));
+      }
+      .status-block.optional { display: none; }
+      .command-body {
+        grid-template-columns: 164px minmax(0, 1fr) 292px;
+      }
+      .system-grid {
+        grid-template-columns: 1fr;
+      }
+      .focus-layout {
+        grid-template-columns: 1fr;
+      }
+      .span-2 {
+        grid-column: auto;
+      }
+      .right-rail {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+      }
+      .rail-actions { align-content: end; }
+      .readiness-grid {
+        grid-template-columns: 240px minmax(220px, 1fr);
+      }
+      body.rail-collapsed .command-body {
+        grid-template-columns: 72px minmax(0, 1fr) 292px;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .command-body {
+        grid-template-columns: 164px minmax(0, 1fr);
+      }
+      .right-rail {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(260px, 0.8fr) minmax(260px, 1fr) minmax(220px, 0.5fr);
+        grid-template-rows: auto;
+      }
+      body.rail-collapsed .command-body {
+        grid-template-columns: 72px minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .deck {
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      .top-command {
+        grid-template-columns: 58px 1fr 58px;
+      }
+      .top-command .status-block { display: none; }
+      .gear-button { display: grid; }
+      .command-body,
+      .system-grid,
+      .focus-layout,
+      .right-rail {
+        grid-template-columns: 1fr;
+      }
+      .left-rail {
+        position: relative;
+        top: auto;
+        grid-template-rows: auto;
+        max-height: none;
+        min-height: 0;
+        overflow: visible;
+      }
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rail-status { display: none; }
+      .readiness-grid,
+      .diagnostics-grid,
+      .answer-grid,
+      .optimizer-layout,
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+      .span-2 { grid-column: auto; }
+      .queue-table {
+        min-width: 1040px;
+      }
+      .queue-scroll {
+        overflow-x: auto;
+      }
+      body.rail-collapsed .command-body {
+        grid-template-columns: 1fr;
+      }
+      body.rail-collapsed .left-rail {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .deck {
+        padding:
+          max(0px, env(safe-area-inset-top))
+          max(0px, env(safe-area-inset-right))
+          max(0px, env(safe-area-inset-bottom))
+          max(0px, env(safe-area-inset-left));
+      }
+      h1 { font-size: 22px; white-space: normal; }
+      .brand-avatar {
+        width: 38px;
+        height: 44px;
+        margin-right: 10px;
+      }
+      nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .nav-item {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 4px;
+        min-height: 64px;
+        padding: 6px 4px;
+        text-align: center;
+      }
+      .nav-item svg {
+        width: 23px;
+        height: 23px;
+      }
+      .nav-item span {
+        font-size: 13px;
+        line-height: 1.1;
+      }
+      .right-rail { padding: 10px; }
+      /* Absorb sub-pixel grid-track rounding in the log copy column so the
+         page never reports a 1px horizontal overflow at the compact viewport. */
+      .mission-log { padding-right: 12px; }
+      .log-copy { overflow-wrap: anywhere; }
+      .command-line { grid-template-columns: 1fr; }
+      .gauge { width: 190px; }
+      .gauge-value { font-size: 48px; }
+      .chart-readout { grid-template-columns: 1fr 1fr; }
+      .chart-box { min-height: 280px; }
+      .queue-scroll {
+        overflow: visible;
+      }
+      .queue-table,
+      .queue-table thead,
+      .queue-table tbody,
+      .queue-table tr,
+      .queue-table th,
+      .queue-table td {
+        display: block;
+        width: 100% !important;
+        min-width: 0;
+      }
+      .queue-table {
+        border: 0;
+        background: transparent;
+      }
+      .queue-table thead {
+        display: none;
+      }
+      .queue-table tr {
+        margin-bottom: 10px;
+        border: 1px solid #244b70;
+        background:
+          linear-gradient(90deg, rgb(29 141 255 / 0.08), transparent 60%, rgb(226 56 56 / 0.05)),
+          #06101d;
+      }
+      .queue-table td {
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr);
+        gap: 10px;
+        min-height: 38px;
+        padding: 8px 10px;
+        border-right: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-overflow: clip;
+      }
+      .queue-table td::before {
+        content: attr(data-label);
+        color: #8c9eb4;
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+      }
+    }
+
+    @media (pointer: coarse), (max-width: 980px) {
+      button,
+      input,
+      select,
+      .segmented button,
+      .panel-head .mini-action,
+      .primary-command,
+      .danger-command,
+      .secondary-command {
+        min-height: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="top-command">
+      <button class="menu-button" id="menu-button" aria-label="Menu" aria-expanded="true" aria-controls="left-rail">
+        <svg class="menu-glyph" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+        </svg>
+      </button>
+      <div class="title-block">
+        <svg class="brand-avatar" viewBox="0 0 80 102" role="img" aria-label="Shared Brain OS commander avatar">
+          <defs>
+            <linearGradient id="avatar-blue-metal" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#9ee7ff"/>
+              <stop offset="0.42" stop-color="#1d8dff"/>
+              <stop offset="1" stop-color="#0a315f"/>
+            </linearGradient>
+            <linearGradient id="avatar-silver-metal" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#f0f7ff"/>
+              <stop offset="0.62" stop-color="#a8bacd"/>
+              <stop offset="1" stop-color="#526478"/>
+            </linearGradient>
+            <linearGradient id="avatar-red-armor" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ff5b57"/>
+              <stop offset="0.58" stop-color="#9f1d28"/>
+              <stop offset="1" stop-color="#3a1017"/>
+            </linearGradient>
+            <linearGradient id="avatar-face-metal" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#dceaf6"/>
+              <stop offset="0.45" stop-color="#92a8bd"/>
+              <stop offset="1" stop-color="#485c70"/>
+            </linearGradient>
+            <linearGradient id="avatar-face-side-metal" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#b8cbe0"/>
+              <stop offset="0.5" stop-color="#74889e"/>
+              <stop offset="1" stop-color="#35485b"/>
+            </linearGradient>
+          </defs>
+          <path class="chest-dark" d="M15 66 28 59l12 13 12-13 13 7-8 16H23l-8-16Z"/>
+          <path class="chest-red chest-left" d="M0 76 25 66l14 18-9 18-26-4-4-10V76Z"/>
+          <path class="chest-red chest-right" d="M80 76 55 66 41 84l9 18 26-4 4-10V76Z"/>
+          <path class="neck" d="M25 53h30l-7 26H32l-7-26Z"/>
+          <path class="chest-dark" d="M26 76h28l-6 22H32l-6-22Z"/>
+          <path class="chest-metal" d="M32 82h16l-3 11H35l-3-11Z"/>
+          <path class="antenna" d="M12 11v38M68 11v38"/>
+          <path class="helmet-dark" d="M40 4 18 12 10 39l9 24 21 17 21-17 9-24-8-27L40 4Z"/>
+          <path class="helmet-blue" d="M40 7 20 15 15 38l9 10 8-21 8-6V7Z"/>
+          <path class="helmet-blue" d="M40 7v14l8 6 8 21 9-10-5-23L40 7Z"/>
+          <path class="helmet-silver" d="M31 8h18l6 26-15 9-15-9 6-26Z"/>
+          <path class="helmet-dark" d="M34 15h12l4 19-10 7-10-7 4-19Z"/>
+          <path class="face-side face-left" d="M25 43 34 50 31 68 26 75 20 58l5-15Z"/>
+          <path class="face-side face-right" d="M55 43 46 50 49 68 54 75 60 58l-5-15Z"/>
+          <path class="faceplate" d="M33 50h14l3 14-10 13-10-13 3-14Z"/>
+          <path class="face-shadow" d="M35 58h10l-2 8-3 4-3-4-2-8Z"/>
+          <path class="gold-trim" d="M25 74 40 84l15-10-2 7-13 8-13-8-2-7Z"/>
+          <path class="chest-line" d="M8 86 30 92M72 86 50 92M33 98h14"/>
+          <circle class="chest-bolt" cx="13" cy="94" r="2.4"/>
+          <circle class="chest-bolt" cx="67" cy="94" r="2.4"/>
+          <path class="face-line" d="M32 53 24 46M48 53l8-7"/>
+          <path class="mouth-line" d="M33 56 38 62 40 70 42 62 47 56M32 64l8 9 8-9M34 70h12"/>
+          <path class="mouth-highlight" d="M35 54h10M36 60h8M37 66h6"/>
+          <path class="linework" d="M40 7v35M25 43l-10-25M55 43l10-25M14 49l-8 13M66 49l8 13"/>
+          <path class="eye-socket eye-left" d="M16 38h21l-4 12H16l0-12Z"/>
+          <path class="eye-socket eye-right" d="M43 38h21v12H47l-4-12Z"/>
+          <polygon class="eye eye-left" points="21,41 35,41 32,46 21,46"/>
+          <polygon class="eye eye-right" points="45,41 59,41 59,46 48,46"/>
+          <polygon class="eye-core eye-left" points="24,42 32,42 30,45 24,45"/>
+          <polygon class="eye-core eye-right" points="48,42 56,42 56,45 50,45"/>
+        </svg>
+        <h1>Shared Brain OS Command Deck</h1>
+      </div>
+      <div class="status-block" data-major-value data-provenance="Decorative" title="Decorative deck identifier, not a live node id"><span>Deck ID</span><strong>SB-01</strong><small class="source-tag decorative">Decorative</small></div>
+      <div class="status-block" data-major-value data-provenance="Derived" title="Derived from the current readiness model"><span>Mode</span><strong id="mode-readout">Active</strong><small class="source-tag derived">Derived</small></div>
+      <div class="status-block optional" data-major-value data-provenance="Live API" title="Set after the deck loads the live local API endpoints"><span>Sync</span><strong><i class="sync-dot"></i>Online</strong><small class="source-tag live-api">Live API</small></div>
+      <div class="status-block optional" data-major-value data-provenance="Session" title="Elapsed time since this browser session loaded the deck"><span>Session Uptime</span><strong id="uptime">00:00:00</strong><small class="source-tag session">Session</small></div>
+      <div class="status-block optional" data-major-value data-provenance="Derived" title="Derived from readiness deductions; not host CPU or memory load"><span>Posture Load</span><strong><span id="load-pct">0%</span><span class="load-bars" aria-hidden="true"><i style="--h:5"></i><i style="--h:8"></i><i style="--h:11"></i><i style="--h:13"></i><i style="--h:16"></i><i style="--h:13"></i><i style="--h:10"></i><i style="--h:7"></i><i style="--h:4"></i></span></strong><small class="source-tag derived">Derived</small></div>
+      <div class="status-block" data-major-value data-provenance="Session" title="Local browser clock rendered in Asia/Kolkata time"><span>IST</span><strong id="clock">00:00:00</strong><small class="source-tag session">Session</small></div>
+      <button class="gear-button" id="settings-button" aria-label="Settings" aria-expanded="false" aria-controls="settings-overlay">
+        <svg class="gear-glyph" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm7.5 3.8c0-.5-.1-1-.2-1.5l2-1.5-2-3.4-2.3.9c-.7-.6-1.4-1-2.2-1.3L14.5 2h-4l-.4 3.2c-.8.3-1.6.7-2.2 1.3l-2.3-.9-2 3.4 2 1.5c-.1.5-.2 1-.2 1.5s.1 1 .2 1.5l-2 1.5 2 3.4 2.3-.9c.7.6 1.4 1 2.2 1.3l.4 3.2h4l.4-3.2c.8-.3 1.6-.7 2.2-1.3l2.3.9 2-3.4-2-1.5c.1-.5.2-1 .2-1.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="command-body">
+      <aside class="left-rail" id="left-rail">
+        <nav aria-label="Command sections">
+          <button class="nav-item active" data-tab="system">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.8 7.6 7 10 4.2-2.4 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>System</span>
+          </button>
+          <button class="nav-item" data-tab="diagnostics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4 2.6 6.8 7 9 4.4-2.2 7-5 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 15h8M8 11h8M8 7h8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Diagnostics</span>
+          </button>
+          <button class="nav-item" data-tab="optimizer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0-9-9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 12 18 6M3 12h4M12 3v4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 18h8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>Optimizer</span>
+          </button>
+          <button class="nav-item" data-tab="health">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c0-3 2-5 4.5-5 1.8 0 3 1 3.5 2 .5-1 1.7-2 3.5-2C18 7 20 9 20 12c0 4-5.4 7-8 8-2.6-1-8-4-8-8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 13h3l1-2 2 5 1-3h3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Health</span>
+          </button>
+          <button class="nav-item" data-tab="dream">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 16h2M9 16h2M13 16h2M17 16h2M12 4v3M6.5 7.5l2 2M17.5 7.5l-2 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Dream</span>
+          </button>
+          <button class="nav-item" data-tab="recall">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 12-4.9L19 9M19 5v4h-4M19 12a7 7 0 0 1-12 4.9L5 15M5 19v-4h4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Recall</span>
+          </button>
+          <button class="nav-item" data-tab="queue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 8 12 12l7.5-4M12 12v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Queue</span>
+          </button>
+        </nav>
+        <div class="rail-status">
+          <h2>System Status</h2>
+          <div class="operational">
+            <span id="rail-posture">Operational</span>
+            <span class="muted" id="rail-note">All core systems nominal</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-stage" id="main-stage" aria-live="polite">
+        <div class="empty">Loading Shared Brain OS command deck...</div>
+      </main>
+
+      <aside class="right-rail">
+        <section class="recall-console">
+          <div class="panel-head"><h2>Recall Console</h2></div>
+          <div class="segmented">
+            <button id="mode-search" class="active" type="button">Search</button>
+            <button id="mode-recall" type="button">Recall</button>
+          </div>
+          <div class="search-box">
+            <input id="recall-query" placeholder="Search memory...">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.5-4.5M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <button id="recall-submit" class="secondary-command" type="button">Recall</button>
+          <div id="recall-results" class="recall-results"></div>
+        </section>
+
+        <section>
+          <div class="panel-head"><h2>Mission Log</h2></div>
+          <div id="mission-log" class="mission-log"></div>
+        </section>
+
+        <section class="rail-actions">
+          <button id="run-gate" class="secondary-command" type="button">Refresh Gates</button>
+          <button id="quick-repair" class="secondary-command" type="button">Repair</button>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div class="settings-overlay" id="settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="settings-panel">
+      <div class="settings-head">
+        <h2 id="settings-title">Deck Settings</h2>
+        <button class="settings-close" id="settings-close" type="button" aria-label="Close settings">&times;</button>
+      </div>
+      <div id="settings-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const mainStage = document.querySelector("#main-stage");
+    const menuButton = document.querySelector("#menu-button");
+    const leftRail = document.querySelector("#left-rail");
+    const navButtons = [...document.querySelectorAll(".nav-item")];
+    const missionLog = document.querySelector("#mission-log");
+    const recallResults = document.querySelector("#recall-results");
+    const settingsButton = document.querySelector("#settings-button");
+    const settingsOverlay = document.querySelector("#settings-overlay");
+    const settingsContent = document.querySelector("#settings-content");
+    const bootTime = Date.now();
+    let autoRefreshTimer = null;
+
+    function readPreference(key) {
+      try {
+        return window.localStorage?.getItem(key) ?? null;
+      } catch {
+        return null;
+      }
+    }
+
+    function writePreference(key, value) {
+      try {
+        window.localStorage?.setItem(key, value);
+      } catch {
+        // Storage can be unavailable in embedded browser sandboxes.
+      }
+    }
+
+    let railPreference = readPreference("sharedBrainDeckRailCollapsed");
+    const compactAtBoot = window.matchMedia("(max-width: 980px)").matches;
+
+    const state = {
+      tab: "system",
+      recallMode: "search",
+      navCollapsed: railPreference === null ? compactAtBoot : railPreference === "true",
+      selectedRetrievalRunId: null,
+      lastLoadedAt: null,
+      settings: {
+        autoRefresh: readPreference("sharedBrainDeckAutoRefresh") === "true",
+        compactLog: readPreference("sharedBrainDeckCompactLog") === "true",
+        reducedMotion: readPreference("sharedBrainDeckReducedMotion") === "true"
+      },
+      status: null,
+      health: null,
+      queue: null,
+      automations: null,
+      dreamRuns: [],
+      diagnostics: null,
+      optimization: null,
+      events: [],
+      localLog: []
+    };
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    const PANEL_TOKEN = (document.querySelector('meta[name="panel-token"]') || {}).content || "";
+    async function api(path, body) {
+      const options = body
+        ? { method: "POST", headers: { "x-panel-token": PANEL_TOKEN, "content-type": "application/json" }, body: JSON.stringify(body) }
+        : { headers: { "x-panel-token": PANEL_TOKEN } };
+      const response = await fetch(path, options);
+      const text = await response.text();
+      let payload = {};
+      if (text) {
+        try {
+          payload = JSON.parse(text);
+        } catch {
+          payload = { error: text };
+        }
+      }
+      if (!response.ok) throw new Error(payload.error || text || response.statusText);
+      return payload;
+    }
+
+    async function safeApi(path) {
+      try {
+        return await api(path);
+      } catch (error) {
+        return { ok: false, error: error.message };
+      }
+    }
+
+    async function loadDeck() {
+      const snapshot = await safeApi("/api/snapshot?diagnosticLimit=500&optimizeLimit=80&queueLimit=24&dreamLimit=8&eventLimit=24");
+      if (snapshot.ok) {
+        state.status = snapshot.status;
+        state.health = snapshot.health;
+        state.queue = snapshot.queue;
+        state.automations = snapshot.automations;
+        state.dreamRuns = snapshot.dreamRuns?.runs || [];
+        state.diagnostics = snapshot.diagnostics;
+        state.optimization = snapshot.optimization;
+        state.events = snapshot.events?.events || [];
+        state.lastLoadedAt = snapshot.generatedAt || new Date().toISOString();
+        updatePosture();
+        applySettingsState();
+        render();
+        renderMissionLog();
+        renderSettings();
+        return;
+      }
+      // Every request is safeApi so a single failed endpoint degrades to a
+      // sane empty/partial deck instead of a permanent blank screen with no retry.
+      const [status, health, queue, automations, dreamRuns, diagnostics, optimization, events] = await Promise.all([
+        safeApi("/api/status"),
+        safeApi("/api/health"),
+        safeApi("/api/queue?limit=24"),
+        safeApi("/api/automations"),
+        safeApi("/api/dream-runs?limit=8"),
+        safeApi("/api/diagnostics?limit=500"),
+        safeApi("/api/optimize?limit=80"),
+        safeApi("/api/events?limit=24")
+      ]);
+      state.status = status;
+      state.health = health;
+      state.queue = queue;
+      state.automations = automations;
+      state.dreamRuns = dreamRuns?.runs || [];
+      state.diagnostics = diagnostics;
+      state.optimization = optimization;
+      state.events = events?.events || [];
+      state.lastLoadedAt = new Date().toISOString();
+      updatePosture();
+      applySettingsState();
+      render();
+      renderMissionLog();
+      renderSettings();
+    }
+
+    function count(object, key) {
+      return Number(object?.[key] || 0);
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, Number(value) || 0));
+    }
+
+    function readinessModel() {
+      const h = state.health?.analysis?.counts || {};
+      const retrieval = state.diagnostics?.retrieval?.summary || {};
+      const answer = state.diagnostics?.answer?.summary || {};
+      const shadow = state.diagnostics?.answerBuilderShadow?.summary || {};
+      const opt = state.optimization?.summary || {};
+      const latestChart = (state.diagnostics?.retrieval?.chart || []).at(-1) || {};
+      const latestDream = state.dreamRuns?.[0];
+      const queueItems = state.queue?.proposals || [];
+      const retrievalPrecision = Number(latestChart.precision || 1);
+      // Shadow answer diagnostics: use the trailing calibration window so fresh clean
+      // scans heal the score, instead of whole-file counts that never age out.
+      const shadowWarningRuns = Number(shadow.calibration?.warningRuns ?? shadow.warningRuns ?? 0);
+      const shadowBlockingRuns = Number(shadow.calibration?.blockingRuns ?? shadow.blockingRuns ?? 0);
+
+      const components = [
+        {
+          key: "memory",
+          label: "Memory",
+          weight: 20,
+          score: clamp(
+            100
+              - (state.status?.hybridIndex?.stale ? 12 : 0)
+              - Math.min(18, count(h, "knowledgeGraphContradictions") * 6)
+              - Math.min(8, count(h, "actionableDuplicateTitles") * 2),
+            0,
+            100
+          ),
+          reason: state.status?.hybridIndex?.stale
+            ? "Hybrid index stale"
+            : count(h, "knowledgeGraphContradictions")
+              ? `${count(h, "knowledgeGraphContradictions")} contradiction checks`
+              : "Health checks clean"
+        },
+        {
+          key: "retrieval",
+          label: "Retrieval",
+          weight: 20,
+          score: clamp(
+            100
+              - Math.min(30, Number(retrieval.blockingQuestionRuns || 0) * 10)
+              - Math.min(12, Number(retrieval.warningQuestionRuns || 0) * 3)
+              - (retrieval.stability?.frozen !== true && retrieval.stability?.readyToFreeze === false ? 4 : 0)
+              - (retrievalPrecision < 0.7 ? 4 : retrievalPrecision < 0.85 ? 2 : 0),
+            0,
+            100
+          ),
+          reason: Number(retrieval.blockingQuestionRuns || 0)
+            ? `${retrieval.blockingQuestionRuns} blocking retrieval runs`
+            : retrievalPrecision < 0.85
+              ? `Precision watch ${formatMetric(retrievalPrecision)}`
+              : "No blocking retrieval failures"
+        },
+        {
+          key: "answer",
+          label: "Answer",
+          weight: 25,
+          score: clamp(
+            100
+              - Math.min(30, Number(answer.blockingAnswerRuns || 0) * 12)
+              - Math.min(14, Number(answer.warningAnswerRuns || 0) * 4)
+              - Math.min(16, shadowBlockingRuns * 8)
+              - Math.min(8, shadowWarningRuns * 2)
+              - (answer.calibration?.readyForLimitedEnforcement === false ? 4 : 0),
+            0,
+            100
+          ),
+          reason: Number(answer.blockingAnswerRuns || shadowBlockingRuns || 0)
+            ? "Blocking answer diagnostics"
+            : shadowWarningRuns
+              ? `${shadowWarningRuns} shadow warning runs`
+              : "Answer diagnostics passed"
+        },
+        {
+          key: "optimizer",
+          label: "Optimizer",
+          weight: 20,
+          score: clamp(
+            100
+              - Math.min(24, Number(opt.failureCases || 0) * 8)
+              - Math.min(12, Number(opt.repairLoops || 0) * 4)
+              - Math.min(8, Number(opt.traceGaps || 0) * 3)
+              - Math.min(8, Number(opt.contextAuditIssues || 0) * 3)
+              - (state.optimization?.severity === "watch" ? 2 : 0),
+            0,
+            100
+          ),
+          reason: Number(opt.contextAuditIssues || 0)
+            ? `${opt.contextAuditIssues} context audit issue`
+            : state.optimization?.severity === "watch"
+              ? "Optimizer in watch posture"
+              : "No optimizer failures"
+        },
+        {
+          key: "dream",
+          label: "Dream",
+          weight: 10,
+          score: latestDream?.ok === false ? 82 : latestDream ? 100 : 96,
+          reason: latestDream ? `${latestDream.phases?.length || 0} phases recorded` : "No recent dream run"
+        },
+        {
+          key: "queue",
+          label: "Queue",
+          weight: 5,
+          score: clamp(100 - Math.min(12, queueItems.length * 2), 0, 100),
+          reason: queueItems.length ? `${queueItems.length} queue items` : "Queue empty"
+        }
+      ];
+
+      const weighted = components.reduce((sum, item) => sum + item.score * item.weight, 0)
+        / components.reduce((sum, item) => sum + item.weight, 0);
+      return {
+        score: clamp(Math.round(weighted), 0, 100),
+        components,
+        deductions: components.filter((item) => item.score < 100),
+        sourceCount: 5
+      };
+    }
+
+    function readinessScore() {
+      return readinessModel().score;
+    }
+
+    function optimizerScore() {
+      return optimizerModel().score;
+    }
+
+    function optimizerModel() {
+      const opt = state.optimization || {};
+      const summary = opt.summary || {};
+      const recs = opt.recommendations || [];
+      const severity = String(opt.severity || "ok").toLowerCase();
+
+      const components = [
+        {
+          key: "efficiency",
+          label: "Efficiency",
+          weight: 25,
+          score: optimizerComponentScore([
+            ["highTokenTasks", 6],
+            ["highCostTasks", 8],
+            ["slowTasks", 5],
+            ["cacheMissedOpportunities", 4]
+          ], 28),
+          reason: optimizerReason([
+            ["highTokenTasks", "High-token tasks"],
+            ["highCostTasks", "High-cost tasks"],
+            ["slowTasks", "Slow tasks"],
+            ["cacheMissedOpportunities", "Cache opportunities"]
+          ], "No efficiency deductions")
+        },
+        {
+          key: "reliability",
+          label: "Reliability",
+          weight: 25,
+          score: optimizerComponentScore([
+            ["failureCases", 12],
+            ["repairLoops", 8],
+            ["lowQuality", 8],
+            ["weakVerification", 5]
+          ], 34),
+          reason: optimizerReason([
+            ["failureCases", "Failure cases"],
+            ["repairLoops", "Repair loops"],
+            ["lowQuality", "Low-quality runs"],
+            ["weakVerification", "Weak verification"]
+          ], "No reliability deductions")
+        },
+        {
+          key: "context",
+          label: "Context Hygiene",
+          weight: 20,
+          score: optimizerComponentScore([
+            ["contextAuditIssues", 6],
+            ["contextWaste", 5],
+            ["promptBloat", 4],
+            ["promptFootprint", 3],
+            ["traceGaps", 5]
+          ], 30),
+          reason: optimizerReason([
+            ["contextAuditIssues", "Context audit issues"],
+            ["contextWaste", "Context waste"],
+            ["promptBloat", "Prompt bloat"],
+            ["promptFootprint", "Prompt footprint"],
+            ["traceGaps", "Trace gaps"]
+          ], "Context surface clean")
+        },
+        {
+          key: "tools",
+          label: "Tool Surface",
+          weight: 15,
+          score: optimizerComponentScore([
+            ["toolSurfaceOverload", 6],
+            ["mcpOveruse", 5],
+            ["wrongPrimitiveCases", 6],
+            ["subagentObservabilityIssues", 4]
+          ], 26),
+          reason: optimizerReason([
+            ["toolSurfaceOverload", "Tool surface overload"],
+            ["mcpOveruse", "MCP overuse"],
+            ["wrongPrimitiveCases", "Wrong primitive cases"],
+            ["subagentObservabilityIssues", "Subagent observability issues"]
+          ], "Tool surface clean")
+        },
+        {
+          key: "diagnostics",
+          label: "Diagnostics",
+          weight: 15,
+          score: optimizerComponentScore([
+            ["retrievalDiagnosticFailures", 10],
+            ["retrievalDiagnosticWarnings", 4],
+            ["answerDiagnosticWarnings", 4],
+            ["answerBuilderShadowWarningRuns", 2]
+          ], 32),
+          reason: optimizerReason([
+            ["retrievalDiagnosticFailures", "Retrieval diagnostic failures"],
+            ["retrievalDiagnosticWarnings", "Retrieval diagnostic warnings"],
+            ["answerDiagnosticWarnings", "Answer diagnostic warnings"],
+            ["answerBuilderShadowWarningRuns", "Shadow answer warning runs"]
+          ], "Diagnostics clean")
+        }
+      ];
+
+      const weighted = components.reduce((sum, item) => sum + item.score * item.weight, 0)
+        / components.reduce((sum, item) => sum + item.weight, 0);
+      const cap = optimizerSeverityCap(severity);
+      const postureDeduction = cap < 99
+        ? { key: "posture", label: "Posture Cap", score: cap, reason: `Optimizer posture ${severity || "ok"} caps the index at ${cap}%` }
+        : null;
+      const deductions = components
+        .filter((item) => item.score < 100)
+        .concat(postureDeduction ? [postureDeduction] : []);
+
+      return {
+        score: clamp(Math.round(Math.min(weighted, cap)), 0, 100),
+        components,
+        deductions,
+        severity,
+        cap,
+        recommendationCount: recs.length,
+        analyzedRecords: Number(summary.analyzedRecords || 0)
+      };
+    }
+
+    function optimizerComponentScore(entries, maxPenalty) {
+      const summary = state.optimization?.summary || {};
+      const penalty = entries.reduce((total, [key, weight]) => total + Number(summary[key] || 0) * weight, 0);
+      return clamp(100 - Math.min(maxPenalty, penalty), 0, 100);
+    }
+
+    function optimizerReason(entries, fallback) {
+      const summary = state.optimization?.summary || {};
+      const hit = entries.find(([key]) => Number(summary[key] || 0) > 0);
+      if (!hit) return fallback;
+      const value = Number(summary[hit[0]] || 0);
+      return `${value} ${optimizerCountLabel(value, hit[1])}`;
+    }
+
+    function optimizerCountLabel(value, label) {
+      const text = String(label || "").toLowerCase();
+      if (Number(value) !== 1) return text;
+      return text.replace(/ies$/, "y").replace(/s$/, "");
+    }
+
+    function optimizerSeverityCap(severity) {
+      if (severity.includes("critical") || severity.includes("fail") || severity.includes("bad")) return 68;
+      if (severity.includes("warn") || severity.includes("medium")) return 88;
+      if (severity.includes("watch")) return 94;
+      return 99;
+    }
+
+    function badge(label, kind = "") {
+      return `<span class="pill ${kind}">${esc(label)}</span>`;
+    }
+
+    function provenanceTag(label, detail = "") {
+      const clean = String(label || "Derived");
+      return `<small class="source-tag ${provenanceClass(clean)}" title="${esc(detail || provenanceDetail(clean))}">${esc(clean)}</small>`;
+    }
+
+    function provenanceClass(label) {
+      return String(label || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function provenanceDetail(label) {
+      const details = {
+        "Live API": "Read from a local API endpoint or JSONL-backed API response.",
+        Derived: "Calculated in the browser from live or session data.",
+        Session: "Created by this browser session.",
+        Decorative: "Intentional visual/display detail, not operational telemetry."
+      };
+      return details[label] || details.Derived;
+    }
+
+    function statusKind(label) {
+      const text = String(label || "").toLowerCase();
+      if (text.includes("ok") || text.includes("ready") || text.includes("fresh") || text.includes("passed") || text.includes("completed") || text.includes("clean") || text.includes("online") || text.includes("operational")) return "good";
+      if (text.includes("warn") || text.includes("weak") || text.includes("queued") || text.includes("watch") || text.includes("calibrat") || text.includes("stale") || text.includes("processing")) return "warn";
+      if (text.includes("fail") || text.includes("error") || text.includes("blocking") || text.includes("missing")) return "bad";
+      return "blue";
+    }
+
+    function gauge(value, label, small = false, provenance = "Derived") {
+      const cleanValue = clamp(Math.round(value), 0, 100);
+      return `
+        <div class="gauge ${small ? "small" : ""}" style="--value:${cleanValue}" data-major-value data-provenance="${esc(provenance)}">
+          <div class="gauge-content">
+            <div class="gauge-value">${cleanValue}<small>%</small></div>
+            <div class="gauge-label">${esc(label)}</div>
+            ${provenanceTag(provenance)}
+          </div>
+        </div>
+      `;
+    }
+
+    function panel(title, body, options = {}) {
+      return `
+        <section class="panel ${options.className || ""}">
+          <div class="panel-head">
+            <h2>${esc(title)}</h2>
+            ${options.action || ""}
+          </div>
+          ${body}
+        </section>
+      `;
+    }
+
+    function componentStatus(score) {
+      if (score >= 96) return "OK";
+      if (score >= 88) return "WATCH";
+      return "CHECK";
+    }
+
+    function subsystemRows(model = readinessModel()) {
+      const labels = {
+        memory: "Memory Subsystem",
+        retrieval: "Retrieval Engine",
+        answer: "Answer Engine",
+        optimizer: "Optimizer",
+        dream: "Dream Engine",
+        queue: "Queue Processor"
+      };
+      return model.components.map((component) => {
+        const status = componentStatus(component.score);
+        return `
+        <div class="subsystem-row" title="${esc(component.reason)}">
+          <span class="subsystem-icon">${miniShield()}</span>
+          <span>${esc(labels[component.key] || component.label)}</span>
+          <strong class="${status === "OK" ? "ok-text" : status === "WATCH" ? "warn-text" : "bad-text"}">${esc(status)}</strong>
+        </div>
+      `;
+      }).join("");
+    }
+
+    function miniShield() {
+      return `<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4 2.7 7.2 7 9 4.3-1.8 7-5 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+    }
+
+    function readinessPanel() {
+      const model = readinessModel();
+      return panel("System Readiness", `
+        <div class="readiness-grid">
+          <div class="readiness-gauge-stack">
+            ${gauge(model.score, "Ready")}
+            ${readinessBasis(model)}
+          </div>
+          <div class="subsystems">${subsystemRows(model)}</div>
+        </div>
+      `, { className: "span-2" });
+    }
+
+    function readinessBasis(model) {
+      const reasons = model.deductions.length
+        ? model.deductions.slice(0, 3).map((item) => `${item.label}: ${item.reason}`).join(" · ")
+        : "No configured deductions fired";
+      return `
+        <div class="readiness-basis">
+          <strong>Readiness index</strong>
+          <span>${esc(reasons)}</span>
+          <em>Weighted live gates, not uptime</em>
+        </div>
+      `;
+    }
+
+    function diagnosticPanel() {
+      const chartPoints = state.diagnostics?.retrieval?.chart || [];
+      const retrieval = state.diagnostics?.retrieval?.summary || {};
+      const answer = state.diagnostics?.answer?.summary || {};
+      const sourceReports = answer.sourceReports || {};
+      const golden = sourceReports["golden-answer-generation"] || {};
+      const shadow = state.diagnostics?.answerBuilderShadow?.summary || {};
+      const retrievalPass = Number(retrieval.byStatus?.passed || 0);
+      const retrievalTotal = Math.max(1, Number(retrieval.questionRuns || retrieval.records || 0));
+      const latestChartPoint = chartPoints.at(-1) || null;
+      const precision = latestChartPoint ? Math.round(latestChartPoint.precision * 100) : clamp(Math.round((retrievalPass / retrievalTotal) * 100), 0, 100);
+      const recall = latestChartPoint ? Math.round(latestChartPoint.recall * 100) : Math.max(72, precision - 4);
+      const coverage = latestChartPoint ? Math.round(latestChartPoint.coverage * 100) : clamp(precision + 2, 0, 100);
+      const answerPass = Number(answer.byStatus?.passed || 0);
+      const answerTotal = Math.max(1, Number(answer.answerRuns || answer.records || 0));
+      const grounded = clamp(Math.round((answerPass / answerTotal) * 100), 0, 100);
+      return panel("Diagnostics", `
+        <div class="diagnostics-grid">
+          <div class="metric-list">
+            <h2>Retrieval Diagnostics</h2>
+            ${metricRow("Precision@K", `${(precision / 100).toFixed(2)}`, latestChartPoint ? "Live API" : "Derived")}
+            ${metricRow("Recall@K", `${(recall / 100).toFixed(2)}`, latestChartPoint ? "Live API" : "Derived")}
+            ${metricRow("Weak Runs", retrieval.warningQuestionRuns || 0, "Live API")}
+            ${metricRow("Coverage", `${coverage}%`, latestChartPoint ? "Live API" : "Derived")}
+          </div>
+          <div class="chart-box">
+            ${trendChart(chartPoints)}
+          </div>
+        </div>
+        <div class="answer-grid">
+          <div>
+            <h2>Answer Diagnostics</h2>
+            ${barMetric("Groundedness", grounded, "", "Derived")}
+            ${metricRow("Blocking Runs", Number(answer.blockingAnswerRuns || 0), "Derived")}
+            ${metricRow("Warning Runs", Number(answer.warningAnswerRuns || 0), "Derived")}
+          </div>
+          <div>
+            <h2>Shadow Answers</h2>
+            <div class="checks">
+              ${checkRow("Contradiction Scan", Number(shadow.blockingRuns || 0) ? "Review" : "Clean", Number(shadow.blockingRuns || 0) ? "warn" : "good")}
+              ${checkRow("Coverage Gaps", `${esc(shadow.warningRuns || 0)} Minor`, Number(shadow.warningRuns || 0) ? "warn" : "good")}
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function metricRow(label, value, provenance = "Live API") {
+      return `<div class="metric-row" data-major-value data-provenance="${esc(provenance)}"><span>${esc(label)}</span><strong>${esc(value)}</strong>${provenanceTag(provenance)}</div>`;
+    }
+
+    function barMetric(label, value, kind = "", provenance = "Derived") {
+      const clean = clamp(Math.round(value), 0, 100);
+      return `
+        <div class="bar-metric" data-major-value data-provenance="${esc(provenance)}">
+          <span>${esc(label)}</span>
+          <span class="bar" style="--value:${clean}"><i style="${kind === "bad" ? "background:linear-gradient(90deg,var(--green),var(--amber));" : ""}"></i></span>
+          ${provenanceTag(provenance)}
+        </div>
+      `;
+    }
+
+    function checkRow(label, result, kind) {
+      return `
+        <div class="check-row">
+          <span class="check-dot ${kind === "warn" ? "warn" : ""}">${kind === "warn" ? "!" : "✓"}</span>
+          <span>${esc(label)}</span>
+          <strong class="${kind === "warn" ? "warn-text" : "ok-text"}">${esc(result)}</strong>
+        </div>
+      `;
+    }
+
+    function trendChart(points = []) {
+      if (!points.length) {
+        return `<div class="chart-empty">No retrieval diagnostic chart history yet.</div>`;
+      }
+      const foundIndex = points.findIndex((point) => point.runId === state.selectedRetrievalRunId);
+      const selectedIndex = foundIndex >= 0 ? foundIndex : points.length - 1;
+      const selected = points[selectedIndex] || points.at(-1);
+      const latest = points.at(-1) || selected;
+      const activeIndex = points.indexOf(selected);
+      const previous = points[Math.max(0, activeIndex - 1)] || null;
+      const chartValues = points.flatMap((point) => [point.precision, point.recall, point.coverage].map((value) => Number(value || 0)));
+      let yMin = Math.max(0, Math.min(...chartValues, 0.9) - 0.07);
+      let yMax = Math.min(1, Math.max(...chartValues, 0.9) + 0.035);
+      if (yMax - yMin < 0.18) yMin = Math.max(0, yMax - 0.18);
+      const width = 420;
+      const height = 210;
+      const plot = { left: 38, right: 12, top: 20, bottom: 174 };
+      const plotWidth = width - plot.left - plot.right;
+      const plotHeight = plot.bottom - plot.top;
+      const rightX = plot.left + plotWidth;
+      const xFor = (index) => points.length === 1 ? plot.left + plotWidth / 2 : plot.left + (index / (points.length - 1)) * plotWidth;
+      const yFor = (value) => plot.bottom - ((clamp(Number(value || 0), yMin, yMax) - yMin) / Math.max(0.001, yMax - yMin)) * plotHeight;
+      const line = (field) => points.map((point, index) => `${xFor(index).toFixed(1)},${yFor(point[field]).toFixed(1)}`).join(" ");
+      const area = (field) => `${plot.left},${plot.bottom} ${line(field)} ${rightX},${plot.bottom}`;
+      const gridValues = [yMax, (yMax + yMin) / 2, yMin];
+      const selectedX = xFor(activeIndex).toFixed(1);
+      const selectedY = yFor(selected.precision).toFixed(1);
+      const contractY = yFor(0.9);
+      const selectedStatus = Number(selected.blocking || 0) ? "blocking" : Number(selected.weak || 0) ? "weak" : "clean";
+      const selectedKind = selectedStatus === "blocking" ? "bad" : selectedStatus === "weak" ? "warn" : "good";
+      const latestStatus = Number(latest.blocking || 0) ? "blocking" : Number(latest.weak || 0) ? "weak" : "clean";
+      const latestKind = latestStatus === "blocking" ? "bad" : latestStatus === "weak" ? "warn" : "good";
+      const precisionDelta = previous ? selected.precision - previous.precision : 0;
+      const hitRadius = isCompactViewport() ? 30 : 12;
+      return `
+        <div class="chart-top">
+          <div class="chart-title">
+            <strong>Retrieval Evidence Trend</strong>
+            <span>Latest JSONL golden run · select a node to inspect history</span>
+          </div>
+          <div class="chart-status ${latestKind}">
+            <strong>${esc(titleCase(latestStatus))}</strong>
+            <span>${esc(latest.total || 0)} checks · ${esc(latest.passed || 0)} passed</span>
+          </div>
+        </div>
+        <svg class="trend-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Retrieval diagnostic trend from recent JSONL runs">
+          <title>Retrieval diagnostic trend from recent JSONL runs</title>
+          <defs>
+            <linearGradient id="precision-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#1d8dff" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#1d8dff" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="recall-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#e23838" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#e23838" stop-opacity="0.01"/>
+            </linearGradient>
+            <filter id="line-pop" x="-20%" y="-30%" width="140%" height="160%">
+              <feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#1d8dff" flood-opacity="0.36"/>
+            </filter>
+          </defs>
+          <rect class="contract-band" x="${plot.left}" y="${plot.top}" width="${plotWidth}" height="${Math.max(0, contractY - plot.top).toFixed(1)}"/>
+          ${gridValues.map((value) => {
+            const y = yFor(value).toFixed(1);
+            return `<g><path d="M${plot.left} ${y}H${rightX}" stroke="rgb(132 163 198 / 0.24)" stroke-width="1" vector-effect="non-scaling-stroke"/><text class="axis-label" x="4" y="${y}">${formatMetric(value, 0)}</text></g>`;
+          }).join("")}
+          <path d="M${plot.left} ${plot.top}V${plot.bottom}H${rightX}" fill="none" stroke="rgb(132 163 198 / 0.34)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <polygon points="${area("precision")}" fill="url(#precision-fill)"/>
+          <polygon points="${area("recall")}" fill="url(#recall-fill)"/>
+          <polyline class="chart-line" points="${line("coverage")}" stroke="#7fc2ff" stroke-width="2" stroke-dasharray="5 7"/>
+          <polyline class="chart-line" points="${line("recall")}" stroke="#e23838" stroke-width="3"/>
+          <polyline class="chart-line" points="${line("precision")}" stroke="#1d8dff" stroke-width="3.4" filter="url(#line-pop)"/>
+          <path d="M${selectedX} ${plot.top}V${plot.bottom}" stroke="rgb(237 245 255 / 0.28)" stroke-width="1" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>
+          ${points.map((point, index) => {
+            const cx = xFor(index).toFixed(1);
+            const cy = yFor(point.precision).toFixed(1);
+            const isActive = point === selected;
+            return `
+              <g class="chart-node ${isActive ? "active" : ""}" data-chart-run="${esc(point.runId)}" tabindex="0" role="button" aria-label="Inspect retrieval run ${esc(runLabel(point.runId))}">
+                <circle class="node-halo" cx="${cx}" cy="${cy}" r="8"/>
+                <circle class="node-core" cx="${cx}" cy="${cy}" r="${isActive ? "4.7" : "3.4"}" fill="${point.blocking ? "#ff6a55" : point.weak ? "#ffb830" : "#edf5ff"}" stroke="#1d8dff" stroke-width="${isActive ? "2.4" : "1.6"}"/>
+                <circle class="node-hit" cx="${cx}" cy="${cy}" r="${hitRadius}"/>
+                <title>${esc(runLabel(point.runId))}: precision ${formatMetric(point.precision)}, recall ${formatMetric(point.recall)}, coverage ${formatMetric(point.coverage)}</title>
+              </g>
+            `;
+          }).join("")}
+          <circle cx="${selectedX}" cy="${selectedY}" r="2.2" fill="#ffffff"/>
+          <text class="axis-caption" x="${plot.left}" y="202">oldest</text>
+          <text class="axis-caption" x="${rightX}" y="202" text-anchor="end">latest</text>
+          <text class="axis-caption" x="${rightX}" y="${Math.max(plot.top + 10, contractY - 6).toFixed(1)}" text-anchor="end">contract floor 90%</text>
+        </svg>
+        <div class="chart-readout" id="retrieval-chart-readout" aria-live="polite">
+          ${chartChip("Run", runLabel(selected.runId))}
+          ${chartChip("Selected", titleCase(selectedStatus), selectedKind)}
+          ${chartChip("Precision", `${formatMetric(selected.precision)} ${deltaLabel(precisionDelta)}`, selected.precision >= 0.9 ? "good" : selected.precision >= 0.7 ? "warn" : "bad")}
+          ${chartChip("Recall", formatMetric(selected.recall), selected.recall >= 0.9 ? "good" : "warn")}
+          ${chartChip("Coverage", formatMetric(selected.coverage), selected.coverage >= 0.9 ? "good" : "warn")}
+        </div>
+        <div class="legend"><span><i></i>Precision@K</span><span><i class="red"></i>Recall@K</span><span><i class="dash"></i>Coverage</span><span>${esc(points.length)} recent run${points.length === 1 ? "" : "s"}</span></div>
+      `;
+    }
+
+    function chartChip(label, value, kind = "") {
+      return `<div class="chart-chip ${kind}"><span>${esc(label)}</span><strong title="${esc(value)}">${esc(value)}</strong></div>`;
+    }
+
+    function formatMetric(value, digits = 1) {
+      return `${(clamp(Number(value || 0), 0, 1) * 100).toFixed(digits)}%`;
+    }
+
+    function deltaLabel(delta) {
+      if (!delta) return "";
+      const signed = delta > 0 ? "+" : "";
+      return `(${signed}${formatMetric(delta, 1)})`;
+    }
+
+    function runLabel(runId) {
+      const raw = String(runId || "run");
+      const match = raw.match(/^(golden-retrieval:)?(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      if (match) return `${match[3]}-${match[4]} ${match[5]}:${match[6]}`;
+      return raw.replace(/^golden-retrieval:/, "golden ").replace("T", " ").slice(0, 22);
+    }
+
+    function optimizerPanel() {
+      const opt = state.optimization || {};
+      const summary = opt.summary || {};
+      const recs = (opt.recommendations || []).slice(0, 5);
+      const model = optimizerModel();
+      const basis = model.deductions.slice(0, 2).map((item) => item.reason).join(" | ") || "No active optimizer deductions";
+      return panel("Optimizer", `
+        <div class="optimizer-layout">
+          <div class="optimizer-gauge-stack">
+            ${gauge(model.score, "Optimizing", true)}
+            <div class="optimizer-basis">
+              <strong>Optimizer index</strong>
+              <span>${esc(basis)}</span>
+              <em>Weighted eval signals, capped by posture</em>
+            </div>
+          </div>
+          <div class="optimizer-stats">
+            ${statLine("Analyzed", summary.analyzedRecords || 0, "Live API")}
+            ${statLine("Open Recs", model.recommendationCount, "Live API")}
+            ${statLine("Watch Items", model.deductions.length, "Derived")}
+            ${statLine("Last Analysis", shortTime(opt.generatedAt || state.lastLoadedAt), "Live API")}
+          </div>
+        </div>
+        <div class="optimization-list">
+          ${recs.length ? recs.map((item) => `
+            <div class="optimization-row">
+              <span title="${esc(item.message || "")}">${esc(titleCase(item.category || item.message || "Optimization"))}</span>
+              ${badge(titleCase(item.severity || "low"), statusKind(item.severity || "low"))}
+            </div>
+          `).join("") : `<div class="optimization-row"><span>No optimizer findings in the current window.</span></div>`}
+        </div>
+        <button id="optimize-now" class="primary-command" type="button">Optimize</button>
+      `);
+    }
+
+    function statLine(label, value, provenance = "Live API") {
+      return `<div class="stat-line" data-major-value data-provenance="${esc(provenance)}"><span>${esc(label)}</span><strong>${esc(value)}</strong>${provenanceTag(provenance)}</div>`;
+    }
+
+    function titleCase(value) {
+      return String(value || "").replace(/[-_]/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+    }
+
+    function errorCard(title, error) {
+      return `<div class="result-card warn"><strong>${esc(title)}</strong><div>${esc(error?.message || error || "Unknown error")}</div></div>`;
+    }
+
+    function queueTable(limit = 6) {
+      const proposals = (state.queue?.proposals || []).slice(0, limit);
+      if (!proposals.length) {
+        return `<div class="empty" data-major-value data-provenance="Live API">No active queue proposals returned by the local API. ${provenanceTag("Live API")}</div>`;
+      }
+      return `
+        <div class="queue-scroll">
+          <table class="queue-table">
+            <thead>
+              <tr>
+                <th style="width:82px">ID</th>
+                <th style="width:120px">Type</th>
+                <th>Source</th>
+                <th style="width:112px">Status</th>
+                <th style="width:94px">Priority</th>
+                <th style="width:104px">Added</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${proposals.map((item) => {
+                const id = item.id || "No ID";
+                const status = item.status || "queued";
+                const priority = item.priority || "unspecified";
+                return `
+                  <tr>
+                    <td data-label="ID">${esc(id)}</td>
+                    <td data-label="Type">${esc(item.type || item.kind || "Document")}</td>
+                    <td data-label="Source">${esc(item.destination || item.source || item.path || "internal://memory")}</td>
+                    <td data-label="Status">${badge(titleCase(status), statusKind(status))}</td>
+                    <td data-label="Priority">${badge(titleCase(priority), priority === "high" ? "bad" : priority === "medium" ? "warn" : "blue")}</td>
+                    <td data-label="Added">${esc(optionalTime(item.createdAt || item.addedAt || item.generatedAt))}</td>
+                    <td data-label="Details">${esc(item.nextAction || item.details || item.title || "Awaiting review")}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function shortTime(value) {
+      const date = new Date(value || Date.now());
+      if (Number.isNaN(date.getTime())) return "--:--:--";
+      return date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    }
+
+    function optionalTime(value) {
+      if (!value) return "No timestamp";
+      const label = shortTime(value);
+      return label === "--:--:--" ? "No timestamp" : label;
+    }
+
+    // System-overview summaries: the full diagnostic/optimizer panels (trend chart,
+    // stat block, recommendation list, Optimize button) live ONLY on their dedicated
+    // screens; the System screen shows a gauge/metric summary + a jump button, so it
+    // no longer re-renders the whole deep panel (audit consolidation 2026-06-16).
+    function optimizerSummaryPanel() {
+      const model = optimizerModel();
+      const basis = model.deductions.slice(0, 2).map((item) => item.reason).join(" | ") || "No active optimizer deductions";
+      return panel("Optimizer", `
+        <div class="optimizer-gauge-stack">
+          ${gauge(model.score, "Optimizing", true)}
+          <div class="optimizer-basis">
+            <strong>Optimizer index</strong>
+            <span>${esc(basis)}</span>
+            <em>Weighted eval signals, capped by posture</em>
+          </div>
+        </div>
+        <button class="mini-action" type="button" data-jump="optimizer">Open Optimizer</button>
+      `);
+    }
+
+    function diagnosticSummaryPanel() {
+      const chartPoints = state.diagnostics?.retrieval?.chart || [];
+      const retrieval = state.diagnostics?.retrieval?.summary || {};
+      const answer = state.diagnostics?.answer?.summary || {};
+      const retrievalPass = Number(retrieval.byStatus?.passed || 0);
+      const retrievalTotal = Math.max(1, Number(retrieval.questionRuns || retrieval.records || 0));
+      const latestChartPoint = chartPoints.at(-1) || null;
+      const precision = latestChartPoint ? Math.round(latestChartPoint.precision * 100) : clamp(Math.round((retrievalPass / retrievalTotal) * 100), 0, 100);
+      const answerPass = Number(answer.byStatus?.passed || 0);
+      const answerTotal = Math.max(1, Number(answer.answerRuns || answer.records || 0));
+      const grounded = clamp(Math.round((answerPass / answerTotal) * 100), 0, 100);
+      return panel("Diagnostics", `
+        <div class="metric-list">
+          ${metricRow("Retrieval Precision", `${precision}%`, latestChartPoint ? "Live API" : "Derived")}
+          ${metricRow("Answer Groundedness", `${grounded}%`, "Derived")}
+          ${metricRow("Weak Runs", retrieval.warningQuestionRuns || 0, "Live API")}
+        </div>
+        <button class="mini-action" type="button" data-jump="diagnostics">Open Diagnostics</button>
+      `);
+    }
+
+    function systemView() {
+      mainStage.innerHTML = `
+        <div class="system-grid">
+          ${readinessPanel()}
+          ${diagnosticSummaryPanel()}
+          ${optimizerSummaryPanel()}
+          ${panel("Queue Review", queueTable(4), { className: "span-2 queue-panel", action: `<button class="mini-action" type="button" data-jump="queue">Open Queue</button>` })}
+        </div>
+      `;
+      bindMainActions();
+    }
+
+    function diagnosticsView() {
+      const retrieval = state.diagnostics?.retrieval || {};
+      const answer = state.diagnostics?.answer || {};
+      const shadow = state.diagnostics?.answerBuilderShadow || {};
+      mainStage.innerHTML = `
+        <div class="focus-layout">
+          <div class="stack">
+            ${diagnosticPanel()}
+            ${panel("Retrieval Trend Buckets", trendRows(retrieval.trends, "retrieval diagnostics"))}
+          </div>
+          <div class="stack">
+            ${panel("Answer Source Split", sourceRows(answer.summary?.sourceReports || {}))}
+            ${panel("Shadow Answer Calibration", shadowRows(shadow.summary || {}))}
+            ${panel("V2 Calibration", `<pre>${esc(JSON.stringify(answer.summary?.calibration || {}, null, 2))}</pre>`)}
+          </div>
+        </div>
+      `;
+      bindMainActions();
+    }
+
+    function trendRows(trends, fallback) {
+      const entries = Object.entries(trends || {});
+      if (!entries.length) return `<div class="empty">No ${esc(fallback)} trends found.</div>`;
+      return `<div class="rows">${entries.map(([key, items]) => `
+        <div class="row">
+          <div><strong>${esc(titleCase(key))}</strong><span>${esc((items || []).slice(0, 2).map((item) => item.query || item.fixtureId || item.reason).join(" · ") || "No active items")}</span></div>
+          ${badge((items || []).length, (items || []).length ? "warn" : "good")}
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function sourceRows(sourceReports) {
+      const entries = Object.entries(sourceReports);
+      if (!entries.length) return `<div class="empty">No source reports recorded yet.</div>`;
+      return `<div class="rows">${entries.map(([source, report]) => `
+        <div class="row">
+          <div><strong>${esc(source)}</strong><span>${esc(Number(report.records || 0))} records · ${esc(Number(report.warningAnswerRuns || 0))} warnings · ${esc(Number(report.blockingAnswerRuns || 0))} blocking</span></div>
+          ${badge(report.blockingAnswerRuns ? "blocking" : report.warningAnswerRuns ? "watch" : "clean", report.blockingAnswerRuns ? "bad" : report.warningAnswerRuns ? "warn" : "good")}
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function shadowRows(summary) {
+      return `<div class="mini-grid">
+        ${miniCard(summary.records || 0, "Shadow runs", "Live API")}
+        ${miniCard(summary.warningRuns || 0, "Warning runs", "Live API")}
+        ${miniCard(summary.blockingRuns || 0, "Blocking runs", "Live API")}
+        ${miniCard(summary.liveDiagnosticsRecorded || 0, "Live diagnostics", "Live API")}
+      </div>`;
+    }
+
+    function miniCard(value, label, provenance = "Live API") {
+      return `
+        <div class="mini-card" data-major-value data-provenance="${esc(provenance)}">
+          <strong>${esc(value)}</strong>
+          <span>${esc(label)}</span>
+          ${provenanceTag(provenance)}
+        </div>
+      `;
+    }
+
+    function optimizerView() {
+      const opt = state.optimization || {};
+      mainStage.innerHTML = `
+        <div class="focus-layout">
+          <div class="stack">
+            ${optimizerPanel()}
+            ${panel("Top Optimizer Recommendations", recommendationRows(opt.recommendations || []))}
+          </div>
+          <div class="stack">
+            ${panel("Optimizer Summary", `<pre>${esc(JSON.stringify(opt.summary || {}, null, 2))}</pre>`)}
+            ${panel("Findings", `<pre>${esc(JSON.stringify(compactFindings(opt.findings || {}), null, 2))}</pre>`)}
+          </div>
+        </div>
+      `;
+      bindMainActions();
+    }
+
+    function recommendationRows(recommendations) {
+      if (!recommendations.length) return `<div class="empty">No optimizer recommendations in this window.</div>`;
+      return `<div class="rows">${recommendations.slice(0, 10).map((item) => `
+        <div class="row">
+          <div><strong>${esc(titleCase(item.category || "Recommendation"))}</strong><span>${esc(item.message || item.nextAction || "")}</span></div>
+          ${badge(item.severity || "watch", statusKind(item.severity))}
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function compactFindings(findings) {
+      return Object.fromEntries(Object.entries(findings).map(([key, value]) => [
+        key,
+        Array.isArray(value) ? value.slice(0, 4) : value
+      ]));
+    }
+
+    function healthView() {
+      const summary = state.status?.latestHealthCheck || {};
+      const counts = state.health?.analysis?.counts || {};
+      mainStage.innerHTML = `
+        <div class="focus-layout">
+          <div class="stack">
+            ${panel("Health Overview", `
+              <div class="mini-grid">
+                ${miniCard(summary.obsidian?.brokenWikilinks || 0, "Broken wikilinks", "Live API")}
+                ${miniCard(summary.obsidian?.missingIndex || 0, "Missing index entries", "Live API")}
+                ${miniCard(counts.duplicateTitles || 0, "Duplicate titles", "Live API")}
+                ${miniCard(counts.knowledgeGraphContradictions || 0, "KG contradictions", "Live API")}
+              </div>
+            `)}
+            ${panel("Safe Repair", `
+              <div class="command-line">
+                <button id="health-dry" type="button">Dry Run</button>
+                <button id="health-apply" class="danger-command" type="button">Apply Safe Repairs</button>
+              </div>
+              <pre id="health-output">Mechanical repairs only: frontmatter, source fields, index entries, dashboard refresh.</pre>
+            `)}
+          </div>
+          <div class="stack">
+            ${panel("Automations", automationRows())}
+            ${panel("Health Analysis", `<pre>${esc(JSON.stringify(state.health?.analysis || {}, null, 2))}</pre>`)}
+          </div>
+        </div>
+      `;
+      document.querySelector("#health-dry").onclick = async (event) => {
+        const output = document.querySelector("#health-output");
+        event.currentTarget.disabled = true;
+        output.textContent = "Running dry repair scan...";
+        try {
+          output.textContent = JSON.stringify(await api("/api/repair", { dryRun: true }), null, 2);
+        } catch (error) {
+          console.error(error);
+          output.textContent = `Error: ${error.message}`;
+        } finally {
+          event.currentTarget.disabled = false;
+        }
+      };
+      document.querySelector("#health-apply").onclick = async (event) => {
+        const output = document.querySelector("#health-output");
+        event.currentTarget.disabled = true;
+        output.textContent = "Applying safe repairs...";
+        try {
+          output.textContent = JSON.stringify(await api("/api/repair", { dryRun: false }), null, 2);
+          await loadDeck();
+        } catch (error) {
+          console.error(error);
+          output.textContent = `Error: ${error.message}`;
+        } finally {
+          event.currentTarget.disabled = false;
+        }
+      };
+    }
+
+    function automationRows() {
+      const codex = state.automations?.codexAutomations || [];
+      const retiredJobs = state.automations?.retiredCronJobs || [];
+      const rows = [
+        ...codex.map((item) => ({ name: item.name, detail: `${item.id || ""} ${item.schedule || "manual"}`, status: item.status })),
+        ...retiredJobs.map((item) => ({ name: item.name, detail: item.nextRunAt || item.pausedReason || "no next run", status: item.enabled ? item.state : "retired" }))
+      ];
+      if (!rows.length) return `<div class="empty">No automation records found.</div>`;
+      return `<div class="rows">${rows.map((item) => `
+        <div class="row">
+          <div><strong>${esc(item.name)}</strong><span>${esc(item.detail)}</span></div>
+          ${badge(item.status || "unknown", statusKind(item.status))}
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function dreamView() {
+      const latest = state.dreamRuns?.[0];
+      mainStage.innerHTML = `
+        <div class="focus-layout">
+          <div class="stack">
+            ${panel("Dream Maintenance", `
+              <div class="command-line">
+                <button id="safe-dream" class="secondary-command" type="button">Run Safe Dream</button>
+                <button id="sync-dream" class="primary-command" type="button">Run With Project Sync</button>
+              </div>
+              <div class="rows">${phaseRows(latest?.phases)}</div>
+            `)}
+            ${panel("Dream Recommendations", recommendationRows(latest?.recommendations || []))}
+          </div>
+          <div class="stack">
+            ${panel("Latest Dream Summary", `<pre id="dream-output">${esc(latest ? JSON.stringify(latest.summary || latest, null, 2) : "No recorded dream run yet.")}</pre>`)}
+          </div>
+        </div>
+      `;
+      document.querySelector("#safe-dream").onclick = () => runDream({ mode: "safe" });
+      document.querySelector("#sync-dream").onclick = () => runDream({ mode: "auto", includeProjectSync: true });
+    }
+
+    function phaseRows(phases) {
+      if (!phases?.length) return `<div class="empty">No phases recorded yet.</div>`;
+      return phases.map((phase) => `
+        <div class="row">
+          <div><strong>${esc(phase.name)}</strong><span>${esc(phase.error || JSON.stringify(phase.result?.summary || phase.result || {}).slice(0, 150))}</span></div>
+          ${badge(phase.ok ? "ok" : "error", phase.ok ? "good" : "bad")}
+        </div>
+      `).join("");
+    }
+
+    function recallView() {
+      mainStage.innerHTML = `
+        <div class="focus-layout">
+          <div class="stack">
+            ${panel("Search and Recall", `
+              <div class="command-line">
+                <input id="focus-query" placeholder="Search the brain">
+                <button id="focus-search" type="button">Search</button>
+                <button id="focus-recall" class="secondary-command" type="button">Recall</button>
+              </div>
+              <div id="focus-results" class="rows"><div class="empty">Enter a query to inspect local memory.</div></div>
+            `)}
+          </div>
+          <div class="stack">
+            ${panel("Prep Brief", `
+              <div class="command-line">
+                <input id="prep-query" placeholder="Project or task">
+                <button id="prep-go" class="secondary-command" type="button">Prepare</button>
+              </div>
+              <pre id="prep-output">Awaiting task.</pre>
+            `)}
+          </div>
+        </div>
+      `;
+      document.querySelector("#focus-search").onclick = () => runFocusSearch("search");
+      document.querySelector("#focus-recall").onclick = () => runFocusSearch("recall");
+      document.querySelector("#focus-query").addEventListener("keydown", (event) => { if (event.key === "Enter") runFocusSearch("search"); });
+      document.querySelector("#prep-go").onclick = async (event) => {
+        const output = document.querySelector("#prep-output");
+        event.currentTarget.disabled = true;
+        output.textContent = "Preparing...";
+        try {
+          const data = await api("/api/prep", { query: document.querySelector("#prep-query").value, limit: 8 });
+          output.textContent = data.brief || JSON.stringify(data, null, 2);
+        } catch (error) {
+          console.error(error);
+          output.textContent = `Error: ${error.message}`;
+        } finally {
+          event.currentTarget.disabled = false;
+        }
+      };
+      document.querySelector("#prep-query").addEventListener("keydown", (event) => { if (event.key === "Enter") document.querySelector("#prep-go").click(); });
+    }
+
+    async function runFocusSearch(mode) {
+      const query = document.querySelector("#focus-query").value;
+      const target = document.querySelector("#focus-results");
+      target.innerHTML = `<div class="result-card">Searching...</div>`;
+      try {
+        const data = mode === "recall"
+          ? await api("/api/recall", { query, limit: 12, minConfidence: 0.2 })
+          : await api("/api/search", { query, limit: 12 });
+        target.innerHTML = channelErrorsNotice(data) + resultCards(data.results || []);
+      } catch (error) {
+        console.error(error);
+        target.innerHTML = errorCard("Search failed", error);
+      }
+    }
+
+    function queueReviewCards() {
+      const proposals = state.queue?.proposals || [];
+      if (!proposals.length) {
+        return `<div class="empty" data-major-value data-provenance="Live API">No active queue proposals awaiting review. ${provenanceTag("Live API")}</div>`;
+      }
+      const memoryTypes = ["semantic_fact", "episodic_event", "procedural_instruction", "current_state", "state_historical"];
+      const destinations = ["Knowledge Graph", "Obsidian", "LLM Wiki", "Memory Cache"];
+      return proposals.map((item, index) => `
+        <div class="queue-review-card" data-proposal-id="${esc(item.id)}">
+          <h3>${esc(item.title || item.id)}</h3>
+          <div class="muted">${esc(item.reason || item.nextAction || "No reason recorded.")}</div>
+          <div class="muted">Source: ${esc(item.source || "unknown")} &middot; Confidence: ${esc(item.confidence || "unset")} &middot; Status: ${badge(titleCase(item.approvalStatus || item.status || "queued"), statusKind(item.approvalStatus || item.status || "queued"))}</div>
+          <div class="queue-controls">
+            <label class="muted" for="queue-type-${index}">Memory type</label>
+            <select id="queue-type-${index}" class="queue-type" aria-label="Memory type for ${esc(item.id)}">
+              ${memoryTypes.map((type) => `<option value="${type}">${type}</option>`).join("")}
+            </select>
+            <label class="muted" for="queue-dest-${index}">Destination</label>
+            <select id="queue-dest-${index}" class="queue-dest" aria-label="Destination for ${esc(item.id)}">
+              ${destinations.map((dest) => `<option value="${dest}"${dest === (item.destination || "") ? " selected" : ""}>${dest}</option>`).join("")}
+            </select>
+            <button class="queue-approve" type="button" data-action="approve">Approve</button>
+            <button class="queue-reject" type="button" data-action="reject">Reject</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function reviewQueueProposal(card, action) {
+      const proposalId = card.dataset.proposalId;
+      const memoryType = card.querySelector(".queue-type")?.value || "current_state";
+      const destination = card.querySelector(".queue-dest")?.value || "Knowledge Graph";
+      const buttons = card.querySelectorAll("button");
+      buttons.forEach((button) => { button.disabled = true; });
+      try {
+        const result = await api("/api/queue", {
+          action,
+          proposalId,
+          destination,
+          nextAction: action === "approve"
+            ? `Promote as ${memoryType} to ${destination}.`
+            : "Rejected from command deck review.",
+          reason: `Command deck review: ${action} ${proposalId} as ${memoryType} -> ${destination}.`
+        });
+        recordSessionEvent(
+          `Queue proposal ${result.status}`,
+          `${result.proposalId} marked ${result.status} (${memoryType} -> ${destination})`,
+          action === "approve" ? "" : "warn"
+        );
+        await loadDeck();
+        render();
+      } catch (error) {
+        console.error(error);
+        recordSessionEvent("Queue review failed", error.message, "warn");
+        buttons.forEach((button) => { button.disabled = false; });
+        renderMissionLog();
+      }
+    }
+
+    function queueView() {
+      mainStage.innerHTML = `
+        <div class="stack">
+          ${panel("Queue Review", queueReviewCards(), { className: "queue-panel" })}
+          ${panel("Queue Snapshot", queueTable(24), { className: "queue-panel" })}
+          ${panel("Raw Queue", `<pre>${esc(JSON.stringify(state.queue?.proposals || [], null, 2))}</pre>`)}
+        </div>
+      `;
+      mainStage.querySelectorAll(".queue-review-card").forEach((card) => {
+        card.querySelector(".queue-approve").onclick = () => reviewQueueProposal(card, "approve");
+        card.querySelector(".queue-reject").onclick = () => reviewQueueProposal(card, "reject");
+      });
+    }
+
+    function resultCards(items) {
+      if (!items.length) return `<div class="empty">No results.</div>`;
+      return items.map((item) => `
+        <div class="result-card">
+          <strong>${esc(item.title || item.name || item.path || "Result")}</strong>
+          <div>${esc(item.store || "store")}:${esc(item.path || item.absolutePath || "")}</div>
+          <div class="muted">${esc(item.snippet || item.output || item.reason || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function channelErrorsNotice(data) {
+      const channelErrors = data?.retrieval?.channelErrors || [];
+      if (!channelErrors.length) return "";
+      const channels = channelErrors.map((item) => `${item.channel}: ${item.error}`).join("; ");
+      return `<div class="channel-warning" role="alert">Retrieval channels degraded &mdash; ${esc(channels)}. Results may be incomplete.</div>`;
+    }
+
+    function render() {
+      const views = {
+        system: systemView,
+        diagnostics: diagnosticsView,
+        optimizer: optimizerView,
+        health: healthView,
+        dream: dreamView,
+        recall: recallView,
+        queue: queueView
+      };
+      (views[state.tab] || systemView)();
+      renderMissionLog();
+      updatePosture();
+    }
+
+    function renderMissionLog() {
+      const entries = buildMissionLog();
+      missionLog.innerHTML = entries.map((item) => `
+        <div class="log-item ${esc(item.kind || "")}" data-timestamp="${esc(item.timestamp)}" data-provenance="${esc(item.provenance)}" data-source="${esc(item.source)}">
+          <div class="log-time" title="${esc(item.timestamp)}">${esc(shortTime(item.timestamp))}</div>
+          <div class="log-copy">
+            <strong>${esc(item.title)}</strong>
+            <span>${esc(item.detail)}</span>
+            <div class="log-meta">
+              ${provenanceTag(item.provenance, item.sourcePath || item.source)}
+              ${item.source ? `<small class="source-tag" title="${esc(item.sourcePath || item.source)}">${esc(item.source)}</small>` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildMissionLog() {
+      const entries = [
+        ...state.localLog,
+        ...(state.events || []).map((event) => ({
+          timestamp: event.timestamp,
+          title: event.title,
+          detail: event.detail,
+          kind: event.kind,
+          provenance: event.provenance || "Live API",
+          source: event.source || "local API history",
+          sourcePath: event.sourcePath || ""
+        }))
+      ].map(normalizeMissionEntry).filter(Boolean);
+
+      if (!entries.length && state.lastLoadedAt) {
+        entries.push(normalizeMissionEntry({
+          timestamp: state.lastLoadedAt,
+          title: "Deck sources loaded",
+          detail: "No event history was returned; this is the current session load timestamp.",
+          kind: "blue",
+          provenance: "Session",
+          source: "browser-session"
+        }));
+      }
+
+      return entries
+        .sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))
+        .slice(0, 9);
+    }
+
+    function normalizeMissionEntry(entry) {
+      const date = new Date(entry.timestamp || entry.generatedAt || entry.recordedAt || entry.startedAt);
+      if (Number.isNaN(date.getTime())) return null;
+      return {
+        timestamp: date.toISOString(),
+        title: entry.title || "System event",
+        detail: entry.detail || entry.source || "",
+        kind: entry.kind || "",
+        provenance: entry.provenance || "Live API",
+        source: entry.source || "",
+        sourcePath: entry.sourcePath || ""
+      };
+    }
+
+    function recordSessionEvent(title, detail, kind = "blue") {
+      state.localLog.unshift({
+        timestamp: new Date().toISOString(),
+        title,
+        detail,
+        kind,
+        provenance: "Session",
+        source: "browser-session"
+      });
+      state.localLog = state.localLog.slice(0, 20);
+    }
+
+    async function runRightRailSearch() {
+      const query = document.querySelector("#recall-query").value.trim();
+      if (!query) {
+        recallResults.innerHTML = `<div class="result-card">Enter a query first.</div>`;
+        return;
+      }
+      recallResults.innerHTML = `<div class="result-card">Scanning memory...</div>`;
+      try {
+        const data = state.recallMode === "recall"
+          ? await api("/api/recall", { query, limit: 8, minConfidence: 0.2 })
+          : await api("/api/search", { query, limit: 8 });
+        recallResults.innerHTML = channelErrorsNotice(data) + resultCards(data.results || []);
+        recordSessionEvent(
+          `${titleCase(state.recallMode)} executed`,
+          `${(data.results || []).length} results returned for "${query}"`,
+          "blue"
+        );
+      } catch (error) {
+        console.error(error);
+        recallResults.innerHTML = errorCard("Recall failed", error);
+        recordSessionEvent(
+          `${titleCase(state.recallMode)} failed`,
+          error.message,
+          "warn"
+        );
+      } finally {
+        renderMissionLog();
+      }
+    }
+
+    async function runDream(payload) {
+      setBusy(true);
+      const output = document.querySelector("#dream-output");
+      if (output) output.textContent = "Dream pass running...";
+      try {
+        const result = await api("/api/dream", payload);
+        recordSessionEvent(
+          "Dream maintenance completed",
+          `${result.phases?.length || 0} phases completed`,
+          result.ok ? "" : "warn"
+        );
+        await loadDeck();
+      } catch (error) {
+        if (output) output.textContent = error.message;
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function refreshOptimizer() {
+      setBusy(true);
+      try {
+        state.optimization = await safeApi("/api/optimize?limit=80");
+        recordSessionEvent(
+          "Optimizer cycle completed",
+          `${(state.optimization.recommendations || []).length} recommendations inspected`,
+          state.optimization.ok === false ? "warn" : ""
+        );
+        render();
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function runGateRefresh() {
+      setBusy(true);
+      try {
+        const [diagnostics, optimization] = await Promise.all([
+          safeApi("/api/diagnostics?limit=500"),
+          safeApi("/api/optimize?limit=80")
+        ]);
+        state.diagnostics = diagnostics;
+        state.optimization = optimization;
+        recordSessionEvent(
+          "Gates refreshed",
+          "Diagnostics and optimizer gates reloaded",
+          optimization.ok === false ? "warn" : ""
+        );
+        render();
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function quickRepairDryRun() {
+      setBusy(true);
+      try {
+        const result = await api("/api/repair", { dryRun: true });
+        recallResults.innerHTML = `<div class="result-card"><strong>Repair dry run</strong><div>${esc(JSON.stringify(result.summary || result.reviewStillRequired || result, null, 2).slice(0, 500))}</div></div>`;
+        recordSessionEvent(
+          "Repair dry run completed",
+          `${result.reviewStillRequired?.length || 0} review categories remain`,
+          "blue"
+        );
+      } catch (error) {
+        console.error(error);
+        recallResults.innerHTML = errorCard("Repair dry run failed", error);
+        recordSessionEvent("Repair dry run failed", error.message, "warn");
+      } finally {
+        setBusy(false);
+        renderMissionLog();
+      }
+    }
+
+    function openSettings() {
+      renderSettings();
+      settingsOverlay.classList.add("open");
+      settingsButton.setAttribute("aria-expanded", "true");
+    }
+
+    function closeSettings() {
+      settingsOverlay.classList.remove("open");
+      settingsButton.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleSettings() {
+      if (settingsOverlay.classList.contains("open")) closeSettings();
+      else openSettings();
+    }
+
+    function renderSettings() {
+      const chartPoints = state.diagnostics?.retrieval?.chart || [];
+      const answerSources = state.diagnostics?.answer?.summary?.bySource || {};
+      const readiness = readinessModel();
+      const endpoints = [
+        ["Status", "/api/status", state.status ? state.status.ok !== false : false],
+        ["Health", "/api/health", Boolean(state.health?.ok)],
+        ["Diagnostics", "/api/diagnostics", Boolean(state.diagnostics?.ok)],
+        ["Optimizer", "/api/optimize", state.optimization ? state.optimization.ok !== false : false],
+        ["Queue", "/api/queue", Boolean(state.queue?.ok)]
+      ];
+      settingsContent.innerHTML = `
+        <div class="settings-section">
+          <h3>Deck State</h3>
+          ${settingsRow("Last refresh", state.lastLoadedAt ? new Date(state.lastLoadedAt).toLocaleTimeString() : "not loaded", badge("live", "good"))}
+          ${settingsRow("Readiness index", `${readiness.score}% from ${readiness.components.length} weighted live gates`, badge(readiness.deductions.length ? `${readiness.deductions.length} watch` : "clean", readiness.deductions.length ? "warn" : "good"))}
+          ${settingsRow("Active station", titleCase(state.tab), badge(readiness.score >= 86 ? "operational" : "watch", readiness.score >= 86 ? "good" : "warn"))}
+          ${settingsRow("Navigation rail", state.navCollapsed ? "collapsed" : "expanded", badge(state.navCollapsed ? "compact" : "open", "blue"))}
+          ${settingsRow("Retrieval chart", `${chartPoints.length} recent run${chartPoints.length === 1 ? "" : "s"}`, badge(chartPoints.length ? "functional" : "empty", chartPoints.length ? "good" : "warn"))}
+          ${settingsRow("Answer source split", Object.entries(answerSources).map(([key, value]) => `${key}:${value}`).join(" · ") || "no records", badge("v2", "blue"))}
+        </div>
+        <div class="settings-section">
+          <h3>Data Endpoints</h3>
+          ${endpoints.map(([name, endpoint, ok]) => settingsRow(name, endpoint, badge(ok ? "online" : "check", ok ? "good" : "warn"))).join("")}
+        </div>
+        <div class="settings-section">
+          <h3>Display</h3>
+          ${toggleRow("Auto refresh", "Refresh status, diagnostics, and optimizer every 60 seconds.", "setting-auto-refresh", state.settings.autoRefresh)}
+          ${toggleRow("Compact mission log", "Reduce row padding in the mission log.", "setting-compact-log", state.settings.compactLog)}
+          ${toggleRow("Reduced motion", "Disable animated transitions in the deck.", "setting-reduced-motion", state.settings.reducedMotion)}
+        </div>
+        <div class="settings-section">
+          <h3>Commands</h3>
+          <div class="settings-actions">
+            <button id="settings-refresh" type="button">Refresh Deck</button>
+            <button id="settings-diagnostics" type="button">Re-run Diagnostics</button>
+            <button id="settings-optimize" type="button">Re-run Optimize</button>
+            <button id="settings-close-action" type="button">Close</button>
+          </div>
+        </div>
+      `;
+      bindSettingsControls();
+    }
+
+    function settingsRow(title, detail, right) {
+      return `
+        <div class="settings-row">
+          <div><strong>${esc(title)}</strong><span>${esc(detail)}</span></div>
+          ${right}
+        </div>
+      `;
+    }
+
+    function toggleRow(title, detail, id, checked) {
+      return `
+        <label class="settings-row toggle-row" for="${id}">
+          <div><strong>${esc(title)}</strong><span>${esc(detail)}</span></div>
+          <input id="${id}" type="checkbox" ${checked ? "checked" : ""}>
+        </label>
+      `;
+    }
+
+    function bindSettingsControls() {
+      const autoRefresh = document.querySelector("#setting-auto-refresh");
+      const compactLog = document.querySelector("#setting-compact-log");
+      const reducedMotion = document.querySelector("#setting-reduced-motion");
+      if (autoRefresh) {
+        autoRefresh.onchange = () => {
+          state.settings.autoRefresh = autoRefresh.checked;
+          writePreference("sharedBrainDeckAutoRefresh", String(state.settings.autoRefresh));
+          applySettingsState();
+          renderSettings();
+        };
+      }
+      if (compactLog) {
+        compactLog.onchange = () => {
+          state.settings.compactLog = compactLog.checked;
+          writePreference("sharedBrainDeckCompactLog", String(state.settings.compactLog));
+          applySettingsState();
+        };
+      }
+      if (reducedMotion) {
+        reducedMotion.onchange = () => {
+          state.settings.reducedMotion = reducedMotion.checked;
+          writePreference("sharedBrainDeckReducedMotion", String(state.settings.reducedMotion));
+          applySettingsState();
+        };
+      }
+      const refresh = document.querySelector("#settings-refresh");
+      if (refresh) refresh.onclick = async () => {
+        await loadDeck();
+        recordSessionEvent("Deck settings refresh completed", "All command deck sources reloaded", "blue");
+        renderMissionLog();
+      };
+      const diagnostics = document.querySelector("#settings-diagnostics");
+      if (diagnostics) diagnostics.onclick = runGateRefresh;
+      const optimize = document.querySelector("#settings-optimize");
+      if (optimize) optimize.onclick = refreshOptimizer;
+      const close = document.querySelector("#settings-close-action");
+      if (close) close.onclick = closeSettings;
+    }
+
+    function applySettingsState() {
+      document.body.classList.toggle("compact-log", state.settings.compactLog);
+      document.body.classList.toggle("reduce-motion", state.settings.reducedMotion);
+      configureAutoRefresh();
+    }
+
+    function isCompactViewport() {
+      return window.matchMedia("(max-width: 980px)").matches;
+    }
+
+    function applyNavigationState() {
+      if (railPreference === null) {
+        state.navCollapsed = isCompactViewport();
+      }
+      document.body.classList.toggle("rail-collapsed", state.navCollapsed);
+      const expanded = !state.navCollapsed;
+      menuButton.classList.toggle("active", expanded);
+      menuButton.setAttribute("aria-expanded", String(expanded));
+      menuButton.setAttribute("aria-label", expanded ? "Collapse navigation" : "Open navigation");
+      leftRail.setAttribute("aria-hidden", String(state.navCollapsed && isCompactViewport()));
+      renderSettings();
+    }
+
+    function setNavigationCollapsed(collapsed) {
+      state.navCollapsed = Boolean(collapsed);
+      railPreference = String(state.navCollapsed);
+      writePreference("sharedBrainDeckRailCollapsed", railPreference);
+      applyNavigationState();
+    }
+
+    function toggleNavigation() {
+      setNavigationCollapsed(!state.navCollapsed);
+      recordSessionEvent(
+        state.navCollapsed ? "Navigation rail collapsed" : "Navigation rail expanded",
+        state.navCollapsed ? "Station labels hidden for command focus" : "Station labels restored",
+        "blue"
+      );
+      renderMissionLog();
+    }
+
+    function configureAutoRefresh() {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+      if (state.settings.autoRefresh) {
+        autoRefreshTimer = setInterval(() => {
+          loadDeck().catch((error) => {
+            recordSessionEvent("Auto refresh failed", error.message, "warn");
+            renderMissionLog();
+          });
+        }, 60000);
+      }
+    }
+
+    function bindMainActions() {
+      const optimizeNow = document.querySelector("#optimize-now");
+      if (optimizeNow) optimizeNow.onclick = refreshOptimizer;
+      document.querySelectorAll("[data-jump]").forEach((button) => {
+        button.onclick = () => {
+          setTab(button.dataset.jump);
+        };
+      });
+      document.querySelectorAll("[data-chart-run]").forEach((node) => {
+        node.addEventListener("click", () => selectRetrievalRun(node.dataset.chartRun));
+        node.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectRetrievalRun(node.dataset.chartRun);
+          }
+        });
+      });
+    }
+
+    function selectRetrievalRun(runId) {
+      if (!runId) return;
+      state.selectedRetrievalRunId = runId;
+      render();
+    }
+
+    function setBusy(busy) {
+      document.querySelectorAll("button").forEach((button) => {
+        button.disabled = busy;
+      });
+    }
+
+    function updatePosture() {
+      const score = readinessScore();
+      document.querySelector("#load-pct").textContent = `${clamp(100 - score, 0, 100)}%`;
+      document.querySelector("#mode-readout").textContent = score >= 86 ? "Active" : "Watch";
+      document.querySelector("#rail-posture").textContent = score >= 86 ? "Operational" : "Watch";
+      document.querySelector("#rail-note").textContent = score >= 86 ? "All core systems nominal" : "One or more gates need review";
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      navButtons.forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+      if (isCompactViewport()) {
+        setNavigationCollapsed(true);
+      }
+      render();
+    }
+
+    function tickClock() {
+      const now = new Date();
+      document.querySelector("#clock").textContent = now.toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      const elapsed = Math.floor((Date.now() - bootTime) / 1000);
+      const hours = String(Math.floor(elapsed / 3600)).padStart(2, "0");
+      const minutes = String(Math.floor((elapsed % 3600) / 60)).padStart(2, "0");
+      const seconds = String(elapsed % 60).padStart(2, "0");
+      document.querySelector("#uptime").textContent = `${hours}:${minutes}:${seconds}`;
+    }
+
+    navButtons.forEach((button) => {
+      button.onclick = () => setTab(button.dataset.tab);
+    });
+
+    menuButton.addEventListener("click", toggleNavigation);
+
+    document.querySelector("#mode-search").onclick = () => {
+      state.recallMode = "search";
+      document.querySelector("#mode-search").classList.add("active");
+      document.querySelector("#mode-recall").classList.remove("active");
+    };
+
+    document.querySelector("#mode-recall").onclick = () => {
+      state.recallMode = "recall";
+      document.querySelector("#mode-recall").classList.add("active");
+      document.querySelector("#mode-search").classList.remove("active");
+    };
+
+    document.querySelector("#recall-submit").onclick = runRightRailSearch;
+    document.querySelector("#recall-query").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") runRightRailSearch();
+    });
+    document.querySelector("#run-gate").onclick = runGateRefresh;
+    document.querySelector("#quick-repair").onclick = quickRepairDryRun;
+    settingsButton.onclick = toggleSettings;
+    document.querySelector("#settings-close").onclick = closeSettings;
+    settingsOverlay.onclick = (event) => {
+      if (event.target === settingsOverlay) closeSettings();
+    };
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && settingsOverlay.classList.contains("open")) closeSettings();
+    });
+    window.addEventListener("resize", applyNavigationState);
+
+    applyNavigationState();
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    if (!/^https?:$/.test(window.location.protocol)) {
+      // Opened as a raw file or in an editor preview: relative /api/* fetches
+      // cannot resolve and there is no local API behind them.
+      mainStage.innerHTML = `
+        <div class="empty" role="alert">
+          <strong>The command deck needs its local server.</strong><br><br>
+          This page was opened directly (${esc(window.location.protocol)}//), so the local API is not available.<br><br>
+          Start it with:<br>
+          <code>npm.cmd run control-panel:open</code><br><br>
+          from <code>C:\\Users\\dev\\AppData\\Local\\shared-brain-os</code>, then use the browser tab it opens (http://127.0.0.1:8765/).
+        </div>
+      `;
+      document.querySelector("#rail-posture").textContent = "Server required";
+      document.querySelector("#rail-note").textContent = "Open via control-panel:open";
+    } else {
+      loadDeck().catch((error) => {
+        mainStage.innerHTML = `<pre>${esc(error.message)}</pre>`;
+      });
+    }
+  </script>
+</body>
+</html>

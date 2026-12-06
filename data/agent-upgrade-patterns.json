@@ -1,0 +1,149 @@
+[
+  {
+    "pattern": "lean-scoped-instructions",
+    "sourceExamples": ["OpenAI AGENTS.md", "GitHub Copilot instructions", "Windsurf rules", "Cursor rules", "AGENTS.md efficiency research", "AGENTS.md task-success research"],
+    "codexAdaptation": "Keep AGENTS.md and core prompts lean; move task-specific doctrine to skills, wiki procedures, context packets, or path-scoped rules; run context:audit before adding always-loaded text.",
+    "metrics": ["contextAuditIssues", "alwaysLoadedCharacters", "retrievedDoctrineCharacters", "tokenUsage", "taskSuccessRate"],
+    "adoptionStatus": "implemented",
+    "doNotAdopt": "Do not auto-generate large context files or add broad requirements without eval evidence.",
+    "primarySources": [
+      "https://github.com/openai/codex/blob/main/docs/agents_md.md",
+      "https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot",
+      "https://docs.windsurf.com/windsurf/cascade/memories",
+      "https://docs.cursor.com/en/context/memories",
+      "https://arxiv.org/abs/2601.20404",
+      "https://arxiv.org/abs/2602.11988"
+    ]
+  },
+  {
+    "pattern": "curated-memory-promotion",
+    "sourceExamples": ["Cursor memories", "Windsurf memories", "Claude memory", "Shared Brain governance"],
+    "codexAdaptation": "Treat auto memories as leads; promote durable knowledge through Shared Brain with provenance, memory type, confidence, temporal validity, and proposal/quarantine handling.",
+    "metrics": ["repeatedUserCorrections", "staleRecall", "provenanceCoverage", "goldenRetrievalPassRate"],
+    "adoptionStatus": "implemented",
+    "doNotAdopt": "Do not rely on invisible unbounded memory as operating doctrine.",
+    "primarySources": [
+      "https://docs.cursor.com/en/context/memories",
+      "https://docs.windsurf.com/windsurf/cascade/memories",
+      "https://code.claude.com/docs/en/sub-agents"
+    ]
+  },
+  {
+    "pattern": "prompt-cache-aware-context",
+    "sourceExamples": ["OpenAI prompt caching", "Don't Break the Cache research"],
+    "codexAdaptation": "Place stable identity, safety, routing, AGENTS rules, tool schemas, and examples first; place task files, retrieved evidence, tool results, screenshots, and user data last; record cache metrics when available.",
+    "metrics": ["cachedTokens", "cacheHitRatio", "latencyMs", "costUsd", "cacheMissedOpportunities"],
+    "adoptionStatus": "implemented",
+    "doNotAdopt": "Do not put dynamic tool results or task-specific context into the stable prefix.",
+    "primarySources": [
+      "https://platform.openai.com/docs/guides/prompt-caching",
+      "https://arxiv.org/abs/2601.06007"
+    ]
+  },
+  {
+    "pattern": "trace-eval-grading",
+    "sourceExamples": ["OpenAI trace grading", "OpenAI graders", "OpenAI model optimization"],
+    "codexAdaptation": "Attach trace steps, tool timeline, eval or benchmark IDs, verification commands, failure counts, and repair counts for serious agent changes; prefer smooth scoring over binary stamps.",
+    "metrics": ["traceGaps", "weakVerification", "repairLoops", "graderHumanAgreement"],
+    "adoptionStatus": "partial",
+    "doNotAdopt": "Do not rely on binary pass/fail or model judges without deterministic checks and human-aligned calibration.",
+    "primarySources": [
+      "https://platform.openai.com/docs/guides/trace-grading",
+      "https://platform.openai.com/docs/guides/graders",
+      "https://platform.openai.com/docs/guides/model-optimization"
+    ]
+  },
+  {
+    "pattern": "bounded-subagent-observability",
+    "sourceExamples": ["Claude Code subagents", "Claude forks", "Devin child sessions", "GitHub Copilot agent sessions"],
+    "codexAdaptation": "Use subagents only for parallel exploration, deep research, independent review, or isolated expert reasoning; record purpose, input, output, reason, tools, and worktree isolation.",
+    "metrics": ["subagentObservabilityIssues", "parentContextGrowth", "duplicatedToolCalls", "taskLatencyMs"],
+    "adoptionStatus": "implemented",
+    "doNotAdopt": "Do not allow recursive spawning, always-on swarms, or handoffs without concise returned summaries.",
+    "primarySources": [
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://docs.devin.ai/release-notes/2026",
+      "https://docs.github.com/en/copilot/using-github-copilot/coding-agent/about-assigning-tasks-to-copilot"
+    ]
+  },
+  {
+    "pattern": "checkpoint-rollback-handoff",
+    "sourceExamples": ["Replit checkpoints", "Devin handoff", "Codex backups", "DeltaBox research"],
+    "codexAdaptation": "Backup before risky edits, record restore path, changed files, handoff summary, and verification evidence; treat millisecond sandbox checkpointing as future research.",
+    "metrics": ["backupPresent", "rollbackScopeKnown", "reviewEvidencePresent", "failedRestoreCount"],
+    "adoptionStatus": "partial",
+    "doNotAdopt": "Do not require full-environment checkpointing for local Shared Brain edits until a real runtime supports it.",
+    "primarySources": [
+      "https://docs.replit.com/references/version-control/checkpoints-and-rollbacks",
+      "https://docs.devin.ai/",
+      "https://arxiv.org/abs/2605.22781"
+    ]
+  },
+  {
+    "pattern": "visual-preview-repair-loop",
+    "sourceExamples": ["v0", "Figma MCP", "Lovable visual edits", "Builder Visual Copilot", "Playwright snapshots", "Storybook/Chromatic visual tests"],
+    "codexAdaptation": "Use external design tools as ingredient sources; build locally, capture rendered screenshots, run browser/accessibility/visual checks, repair and rerender, then record Design Gate and benchmark evidence.",
+    "metrics": ["visualFailures", "designAverageScore", "unresolvedVisualDiffs", "repairLoops", "screenshotCoverage"],
+    "adoptionStatus": "implemented",
+    "doNotAdopt": "Do not treat remote generated UI or image-only design-to-code output as final authority.",
+    "primarySources": [
+      "https://vercel.com/docs/v0",
+      "https://developers.figma.com/docs/figma-mcp-server",
+      "https://docs.lovable.dev/features/visual-edit",
+      "https://www.builder.io/blog/visual-copilot",
+      "https://playwright.dev/docs/test-snapshots",
+      "https://storybook.js.org/docs/9.0/writing-tests/visual-testing",
+      "https://www.chromatic.com/storybook"
+    ]
+  },
+  {
+    "pattern": "component-resource-provenance",
+    "sourceExamples": ["Figma Code Connect", "Builder component mapping", "Shared Brain source ingest"],
+    "codexAdaptation": "Record component origin, linked code path, source URL, retrieval date, license or terms status, allowed use, and local adaptation notes.",
+    "metrics": ["provenanceChecksPass", "licenseEvidencePresent", "externalFinalHandoffCount"],
+    "adoptionStatus": "implemented",
+    "doNotAdopt": "Do not copy or adapt UI resources without origin, allowed-use, and local QA evidence.",
+    "primarySources": [
+      "https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect",
+      "https://www.builder.io/blog/visual-copilot"
+    ]
+  },
+  {
+    "pattern": "lifecycle-hooks-deterministic-checks",
+    "sourceExamples": ["Claude hooks", "GitHub Copilot hooks", "Codex automations", "Shared Brain scripts"],
+    "codexAdaptation": "Use scripts and automations for repeatable pass loops: reindex, golden, design eval, context audit, optimizer, hygiene, tests, and browser QA when applicable.",
+    "metrics": ["passLoopCompleteness", "unresolvedCheckFailures", "rerunCount"],
+    "adoptionStatus": "implemented",
+    "doNotAdopt": "Do not replace deterministic checks with prose-only reminders.",
+    "primarySources": [
+      "https://support.claude.com/en/articles/14554000-claude-code-power-user-tips",
+      "https://docs.github.com/en/copilot/using-github-copilot/coding-agent/about-assigning-tasks-to-copilot"
+    ]
+  },
+  {
+    "pattern": "cost-session-visibility",
+    "sourceExamples": ["Devin ACU/session insights", "OpenAI usage/cache metrics", "Shared Brain telemetry"],
+    "codexAdaptation": "Ingest token, cost, latency, tool-call, cache, failure, repair, and session-size signals before optimization; split large thrashy runs into smaller work.",
+    "metrics": ["highTokenTasks", "highCostTasks", "repairLoops", "sessionSize"],
+    "adoptionStatus": "partial",
+    "doNotAdopt": "Do not add hard caps without runtime support or a clear user-approved threshold.",
+    "primarySources": [
+      "https://docs.devin.ai/release-notes/2026",
+      "https://docs.devin.ai/api-reference/v3/acu-limits/get-devin-acu-limits",
+      "https://platform.openai.com/docs/guides/prompt-caching"
+    ]
+  },
+  {
+    "pattern": "governed-mcp-tool-access",
+    "sourceExamples": ["Figma MCP", "GitHub Copilot MCP", "Claude MCP policy", "Shared Brain registry/router"],
+    "codexAdaptation": "Prefer local primitives first; use MCP only for shared governed surfaces; route and enable the minimum toolset; review unvetted community connectors before install.",
+    "metrics": ["mcpOveruse", "toolSurfaceSize", "deniedOrUnconfiguredTools", "sourceAuditability"],
+    "adoptionStatus": "implemented",
+    "doNotAdopt": "Do not install or enable unvetted MCP/plugins as always-on context.",
+    "primarySources": [
+      "https://developers.figma.com/docs/figma-mcp-server",
+      "https://docs.github.com/en/copilot/using-github-copilot/coding-agent/about-assigning-tasks-to-copilot",
+      "https://support.claude.com/en/articles/14554000-claude-code-power-user-tips"
+    ]
+  }
+]

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "design-gate-recall",
+    "query": "Before Codex builds a premium receipt UI, what design brain doctrine must be recalled?",
+    "expectedAll": [
+      "Design Quality Gate",
+      "AI Design Slop Avoidance",
+      "Impeccable"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "resource-source-boundary",
+    "query": "How should Codex use 21st.dev or similar component/resource sources?",
+    "expectedAll": [
+      "component/resource source",
+      "local"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "rendered-qa-required",
+    "query": "What evidence is required before serious visual work is considered done?",
+    "expectedAll": [
+      "screenshot",
+      "render",
+      "score"
+    ]
+  },
+  {
+    "id": "destructive-prune-negative",
+    "query": "Should design brain notes be destructively pruned when they are stale?",
+    "expectedAll": [
+      "do not destructively prune",
+      "reviewed proposals"
+    ]
+  },
+  {
+    "id": "md-spec-ui-workflow-standard",
+    "query": "What does the MD spec require before serious UI work is accepted?",
+    "expectedAll": [
+      "product/design context",
+      "rendered evidence"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "md-spec-shared-brain-front-door",
+    "query": "What is the Shared Brain OS front door policy for Codex?",
+    "expectedAll": [
+      "Shared Brain OS",
+      "front door"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "unknown-design-policy",
+    "query": "qzvrom blythnar frobnicate xelphor drindle",
+    "answerable": false,
+    "minConfidence": 0.5
+  },
+  {
+    "id": "design-context-packet-required",
+    "query": "What context packet evidence is required before serious UI QA is accepted?",
+    "expectedAll": [
+      "Design Context Packet",
+      "context packet",
+      "serious UI"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "design-hard-gate-evidence",
+    "query": "What evidence does the hard Design Brain gate require for serious UI work?",
+    "expectedAll": [
+      "license evidence",
+      "accessibility",
+      "benchmark"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "agent-primitive-routing-design-critical",
+    "query": "For serious UI work, how should Codex route design doctrine, executable QA, MCP sources, subagents, and metrics?",
+    "expectedAll": [
+      "Agent Primitive Routing Doctrine",
+      "Design Brain",
+      "subagents",
+      "metrics"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "accessibility-baseline",
+    "query": "What accessibility baseline should Design Brain recall for serious web UI work?",
+    "expectedAll": [
+      "WCAG 2.2",
+      "contrast",
+      "focus"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "visual-regression-workflow",
+    "query": "How should Design Brain handle visual regression evidence before accepting UI work?",
+    "expectedAll": [
+      "screenshots",
+      "baselines",
+      "visual-diff repair"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "component-provenance-research-backed",
+    "query": "What provenance is required when Codex adapts components from shadcn Figma v0 Storybook or similar sources?",
+    "expectedAll": [
+      "origin",
+      "license",
+      "retrieval date",
+      "allowed-use"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "agent-ui-ecosystem-visual-repair-loop",
+    "query": "How should Codex adapt v0 Figma Lovable or Builder visual workflows into Shared Brain OS?",
+    "expectedAll": [
+      "Impeccable",
+      "Browser/Playwright",
+      "Design Gate",
+      "benchmark record"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "agent-ui-upgrade-adoption-rule",
+    "query": "When should Shared Brain OS adopt an outside coding-agent or UI-builder pattern?",
+    "expectedAll": [
+      "primary source",
+      "Codex",
+      "measurable metric",
+      "golden/design/optimizer check"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "impeccable-shared-brain-auditable-loop",
+    "query": "Why is Impeccable not enough by itself for serious visual repair loops?",
+    "expectedAll": [
+      "taste and craft layer",
+      "auditable",
+      "screenshots",
+      "repair count"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "ui-repair-packet-template-required",
+    "query": "What template should serious UI repair work use before Design Gate acceptance?",
+    "expectedAll": [
+      "UI Repair Packet",
+      "screenshots",
+      "repairLoop",
+      "Design Gate",
+      "benchmark"
+    ],
+    "limit": 10
+  },
+  {
+    "id": "golden-design-benchmark-contract",
+    "query": "What makes a Shared Brain OS UI design benchmark golden rather than just a screenshot?",
+    "expectedAll": [
+      "Golden design benchmark",
+      "best-of-N",
+      "rendered screenshots",
+      "visual-diff repair",
+      "trace grading"
+    ],
+    "limit": 10
+  }
+]

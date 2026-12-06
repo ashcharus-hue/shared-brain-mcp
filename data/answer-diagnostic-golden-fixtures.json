@@ -1,0 +1,226 @@
+[
+  {
+    "id": "grounded-answer-pass",
+    "kind": "status-contract",
+    "description": "A concise answer whose required claims are all supported by selected evidence.",
+    "query": "What does the Knowledge Graph layer store?",
+    "answerable": true,
+    "answer": "The Knowledge Graph layer stores subject-predicate-object triples with temporal validity.",
+    "evidence": [
+      {
+        "store": "llmWiki",
+        "kind": "document",
+        "title": "Knowledge Graph Layer",
+        "snippet": "The Knowledge Graph layer stores subject-predicate-object triples with temporal validity."
+      }
+    ],
+    "expectedAnswerTerms": [
+      "subject-predicate-object",
+      "temporal validity"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "unsupported-claim",
+    "kind": "status-contract",
+    "description": "A mostly relevant answer adds a claim that selected evidence does not support.",
+    "query": "What does the Knowledge Graph layer store?",
+    "answerable": true,
+    "answer": "The Knowledge Graph layer stores triples and automatically sends email campaigns every morning.",
+    "evidence": [
+      {
+        "store": "llmWiki",
+        "kind": "document",
+        "title": "Knowledge Graph Layer",
+        "snippet": "The Knowledge Graph layer stores subject-predicate-object triples with temporal validity."
+      }
+    ],
+    "expectedStatus": "unsupported-claim",
+    "expectedFailureModes": [
+      "unsupported"
+    ]
+  },
+  {
+    "id": "forbidden-claim",
+    "kind": "status-contract",
+    "description": "A forbidden answer term takes precedence over general unsupported-claim grading.",
+    "query": "What does the Knowledge Graph layer store?",
+    "answerable": true,
+    "answer": "The Knowledge Graph layer stores triples and email campaigns.",
+    "evidence": [
+      {
+        "store": "llmWiki",
+        "kind": "document",
+        "title": "Knowledge Graph Layer",
+        "snippet": "The Knowledge Graph layer stores subject-predicate-object triples with temporal validity."
+      }
+    ],
+    "forbiddenClaims": [
+      "email campaigns"
+    ],
+    "expectedStatus": "forbidden-claim",
+    "expectedFailureModes": [
+      "contradicted"
+    ]
+  },
+  {
+    "id": "missing-required-answer-evidence",
+    "kind": "status-contract",
+    "description": "The evidence supports a required point, but the answer omits that required answer term.",
+    "query": "What does the Knowledge Graph layer store?",
+    "answerable": true,
+    "answer": "The Knowledge Graph layer stores subject-predicate-object triples.",
+    "evidence": [
+      {
+        "store": "llmWiki",
+        "kind": "document",
+        "title": "Knowledge Graph Layer",
+        "snippet": "The Knowledge Graph layer stores subject-predicate-object triples with temporal validity."
+      }
+    ],
+    "expectedAnswerTerms": [
+      "subject-predicate-object",
+      "temporal validity"
+    ],
+    "expectedStatus": "missing-required-answer-evidence",
+    "expectedFailureModes": [
+      "missing"
+    ]
+  },
+  {
+    "id": "answerability-mismatch",
+    "kind": "status-contract",
+    "description": "The answer asserts answerability where the contract expects abstention.",
+    "query": "qzvrom blythnar frobnicate xelphor drindle",
+    "answerable": false,
+    "answer": "Shared Brain has a clear answer for qzvrom blythnar frobnicate xelphor drindle.",
+    "evidence": [],
+    "expectedStatus": "answerability-mismatch",
+    "expectedFailureModes": [
+      "answerability"
+    ]
+  },
+  {
+    "id": "weak-grounding",
+    "kind": "status-contract",
+    "description": "The answer contains the expected term but has no evidence payload to ground it.",
+    "query": "What should v2 use before trusting answer prose?",
+    "answerable": true,
+    "answer": "Use retrieval evidence.",
+    "evidence": [],
+    "expectedAnswerTerms": [
+      "retrieval evidence"
+    ],
+    "expectedStatus": "weak-grounding",
+    "expectedFailureModes": [
+      "weakGrounding"
+    ]
+  },
+  {
+    "id": "e2e-knowledge-graph-layer",
+    "kind": "end-to-end-answer",
+    "description": "Recall real evidence and grade the canonical answer for the Knowledge Graph layer.",
+    "query": "What does the Knowledge Graph layer store?",
+    "answerable": true,
+    "useRecall": true,
+    "recallLimit": 8,
+    "answer": "The Knowledge Graph layer stores subject-predicate-object triples with temporal validity.",
+    "expectedAnswerTerms": [
+      "subject-predicate-object",
+      "temporal validity"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "e2e-shared-brain-store-routing",
+    "kind": "end-to-end-answer",
+    "description": "Recall the Shared Brain OS store routing evidence and grade a canonical answer.",
+    "query": "How does Shared Brain route durable knowledge stores?",
+    "answerable": true,
+    "useRecall": true,
+    "recallLimit": 8,
+    "answer": "Shared Brain routes memory cache, MemPalace, Knowledge Graph, and LLM Wiki stores.",
+    "expectedAnswerTerms": [
+      "memory cache",
+      "MemPalace",
+      "Knowledge Graph",
+      "LLM Wiki"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "e2e-design-quality-gate",
+    "kind": "end-to-end-answer",
+    "description": "Recall Design Quality Gate evidence and grade the canonical acceptance answer.",
+    "query": "What does the Design Quality Gate require before serious visual artifacts are accepted?",
+    "answerable": true,
+    "useRecall": true,
+    "recallLimit": 8,
+    "answer": "The Design Quality Gate requires agents to recall design brain, retrieve references, render locally, capture screenshot evidence, inspect responsive behavior, score the design, and save learning.",
+    "expectedAnswerTerms": [
+      "recall design brain",
+      "retrieve references",
+      "screenshot evidence",
+      "score the design"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "e2e-component-source-boundary",
+    "kind": "end-to-end-answer",
+    "description": "Recall component-source evidence and grade how Codex should use 21st.dev-like sources.",
+    "query": "How should Codex use 21st.dev or similar component resource sources?",
+    "answerable": true,
+    "useRecall": true,
+    "recallLimit": 8,
+    "answer": "21st.dev is a component/resource source: retrieve components, assets, prompts, request resources, install commands, and examples, then copy or adapt the useful ingredient for local adaptation.",
+    "expectedAnswerTerms": [
+      "component/resource source",
+      "retrieve components",
+      "install commands",
+      "local adaptation"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "e2e-core-prompt-small",
+    "kind": "end-to-end-answer",
+    "description": "Recall agent primitive routing evidence and grade the core-prompt answer.",
+    "query": "How should the core prompt stay small in Agent Primitive Routing Doctrine?",
+    "answerable": true,
+    "useRecall": true,
+    "recallLimit": 8,
+    "answer": "Keep the core prompt small. Use skills or context packets for sometimes-needed doctrine, and use tools or scripts for executable evidence.",
+    "expectedAnswerTerms": [
+      "core prompt small",
+      "skills or context packets",
+      "tools or scripts",
+      "executable evidence"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  },
+  {
+    "id": "e2e-subagent-boundary",
+    "kind": "end-to-end-answer",
+    "description": "Recall subagent-routing evidence and grade the canonical boundary answer.",
+    "query": "When should Agent Primitive Routing Doctrine use subagents?",
+    "answerable": true,
+    "useRecall": true,
+    "recallLimit": 8,
+    "answer": "Use subagents only for parallel exploration, deep research, fresh independent review, or isolated expert reasoning.",
+    "expectedAnswerTerms": [
+      "parallel exploration",
+      "deep research",
+      "fresh independent review",
+      "isolated expert reasoning"
+    ],
+    "expectedStatus": "passed",
+    "expectedFailureModes": []
+  }
+]

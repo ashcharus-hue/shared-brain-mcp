@@ -1,0 +1,65 @@
+[
+  {
+    "id": "playwright-visual-comparisons",
+    "title": "Playwright visual comparisons",
+    "url": "https://playwright.dev/docs/test-snapshots",
+    "retrievedDate": "2026-06-07",
+    "lesson": "Use stable reference screenshots and compare future renders against accepted golden files."
+  },
+  {
+    "id": "storybook-visual-tests",
+    "title": "Storybook visual tests",
+    "url": "https://storybook.js.org/docs/9/writing-tests/visual-testing",
+    "retrievedDate": "2026-06-07",
+    "lesson": "First accepted visual snapshots become baselines; future changes need review, acceptance, or repair."
+  },
+  {
+    "id": "wcag-22",
+    "title": "WCAG 2.2",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "retrievedDate": "2026-06-07",
+    "lesson": "Grade visible focus, descriptive headings and labels, contrast, and target sizing."
+  },
+  {
+    "id": "stripe-receipts",
+    "title": "Stripe receipts and paid invoices",
+    "url": "https://docs.stripe.com/receipts",
+    "retrievedDate": "2026-06-07",
+    "lesson": "Receipt UI should represent receipt numbers, latest charge/refund status, itemized line items, discounts, taxes, and download/browser access."
+  },
+  {
+    "id": "openai-trace-grading",
+    "title": "OpenAI trace grading",
+    "url": "https://developers.openai.com/api/docs/guides/trace-grading",
+    "retrievedDate": "2026-06-07",
+    "lesson": "Design benchmark quality should include structured trace scores and tool timelines."
+  },
+  {
+    "id": "openai-prompt-caching",
+    "title": "OpenAI prompt caching",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "retrievedDate": "2026-06-07",
+    "lesson": "Keep stable benchmark rubrics and schemas at the prompt prefix; put task-specific data at the end."
+  },
+  {
+    "id": "vista-ui-agent-benchmark",
+    "title": "VISTA: End-to-End Benchmark for Visual Spec-to-Web-App Coding Agents",
+    "url": "https://arxiv.org/abs/2605.26144",
+    "retrievedDate": "2026-06-07",
+    "lesson": "Add visual anchors and interactive component annotations beyond script-only tests."
+  },
+  {
+    "id": "visrefiner",
+    "title": "VisRefiner",
+    "url": "https://arxiv.org/abs/2602.05998",
+    "retrievedDate": "2026-06-07",
+    "lesson": "Use visual differences to drive code repairs and rerendered verification."
+  },
+  {
+    "id": "ui-bench",
+    "title": "UI-Bench",
+    "url": "https://arxiv.org/abs/2508.20410",
+    "retrievedDate": "2026-06-07",
+    "lesson": "Use best-of-N and pairwise/expert-style comparison for visual excellence."
+  }
+]

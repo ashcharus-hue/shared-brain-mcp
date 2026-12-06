@@ -1,0 +1,233 @@
+[
+  {
+    "id": "classify-semantic-positive",
+    "kind": "classification",
+    "content": "The Knowledge Graph is the durable store of record.",
+    "expect": { "memoryType": "semantic_fact", "ambiguous": false, "confidence": "rule" }
+  },
+  {
+    "id": "classify-procedural-positive",
+    "kind": "classification",
+    "content": "Always run the design gate before shipping UI work.",
+    "expect": { "memoryType": "procedural_instruction", "ambiguous": false, "confidence": "rule" }
+  },
+  {
+    "id": "classify-episodic-positive",
+    "kind": "classification",
+    "content": "Benchmark run recorded on 2026-06-09 after the optimizer pass.",
+    "expect": { "memoryType": "episodic_event", "ambiguous": false, "confidence": "rule" }
+  },
+  {
+    "id": "classify-current-positive",
+    "kind": "classification",
+    "content": "MemPalace currently configured and enabled on this machine.",
+    "expect": { "memoryType": "current_state", "ambiguous": false, "confidence": "rule" }
+  },
+  {
+    "id": "classify-historical-positive",
+    "kind": "classification",
+    "content": "The earlier wiki path was superseded during the migration.",
+    "expect": { "memoryType": "state_historical", "ambiguous": false, "confidence": "rule" }
+  },
+  {
+    "id": "classify-ambiguous-multi-match",
+    "kind": "classification",
+    "content": "Current workflow rule: always use the active design gate.",
+    "expect": {
+      "memoryType": null,
+      "ambiguous": true,
+      "confidence": "ambiguous",
+      "matchedTypesInclude": ["current_state", "procedural_instruction"]
+    }
+  },
+  {
+    "id": "classify-none-no-rule-match",
+    "kind": "classification",
+    "content": "Banana umbrella telescope wandering ocean.",
+    "expect": { "memoryType": null, "ambiguous": true, "confidence": "none" }
+  },
+  {
+    "id": "classify-explicit-type-override",
+    "kind": "classification",
+    "content": "Current workflow rule: always use the active design gate.",
+    "args": { "memoryType": "semantic" },
+    "expect": { "memoryType": "semantic_fact", "ambiguous": false, "confidence": "explicit" }
+  },
+  {
+    "id": "classify-supersession-forces-historical",
+    "kind": "classification",
+    "content": "The wiki entry points to a fresh location.",
+    "args": { "supersedes": "kg-fact-001" },
+    "expect": { "memoryType": "state_historical", "ambiguous": false, "confidence": "rule" }
+  },
+  {
+    "id": "governance-procedure-high-confidence",
+    "kind": "governance",
+    "content": "Procedure: before serious UI work, run the design gate and verify screenshots.",
+    "args": { "confidence": "high" },
+    "expect": {
+      "memoryType": "procedural_instruction",
+      "reviewRequired": false,
+      "requiresExplicitType": false,
+      "recommendedAction": "write_with_provenance",
+      "recommendedDestination": "Shared Brain LLM Wiki / Obsidian procedure proposal"
+    }
+  },
+  {
+    "id": "governance-ambiguous-requires-explicit-type",
+    "kind": "governance",
+    "content": "Current workflow rule: always use the active design gate.",
+    "args": { "confidence": "high" },
+    "expect": {
+      "memoryType": null,
+      "reviewRequired": true,
+      "requiresExplicitType": true,
+      "recommendedAction": "propose_or_quarantine",
+      "recommendedDestination": "Knowledge Promotion Queue"
+    }
+  },
+  {
+    "id": "governance-low-confidence-needs-review",
+    "kind": "governance",
+    "content": "The Knowledge Graph is the durable store of record.",
+    "args": { "confidence": "low" },
+    "expect": {
+      "memoryType": "semantic_fact",
+      "reviewRequired": true,
+      "requiresExplicitType": false,
+      "recommendedAction": "propose_or_quarantine",
+      "recommendedDestination": "Knowledge Graph"
+    }
+  },
+  {
+    "id": "governance-propose-only-forces-review",
+    "kind": "governance",
+    "content": "The Knowledge Graph is the durable store of record.",
+    "args": { "confidence": "high", "proposeOnly": true },
+    "expect": {
+      "memoryType": "semantic_fact",
+      "reviewRequired": true,
+      "requiresExplicitType": false,
+      "recommendedAction": "propose_or_quarantine",
+      "recommendedDestination": "Knowledge Graph"
+    }
+  },
+  {
+    "id": "governance-needs-review-phrase-trigger",
+    "kind": "governance",
+    "content": "Always run the design gate; this rule still needs review.",
+    "args": { "confidence": "high" },
+    "expect": {
+      "memoryType": "procedural_instruction",
+      "reviewRequired": true,
+      "requiresExplicitType": false,
+      "recommendedAction": "propose_or_quarantine"
+    }
+  },
+  {
+    "id": "governance-secret-routes-to-promotion-queue",
+    "kind": "governance",
+    "content": "The api key for the billing service is stored in this note.",
+    "args": { "confidence": "high" },
+    "expect": {
+      "memoryType": "semantic_fact",
+      "recommendedDestination": "Knowledge Promotion Queue"
+    }
+  },
+  {
+    "id": "destination-episodic-event",
+    "kind": "destination",
+    "memoryType": "episodic_event",
+    "expect": { "recommendedDestination": "JSONL audit/benchmark log or Obsidian activity note" }
+  },
+  {
+    "id": "destination-procedural-instruction",
+    "kind": "destination",
+    "memoryType": "procedural_instruction",
+    "expect": { "recommendedDestination": "Shared Brain LLM Wiki / Obsidian procedure proposal" }
+  },
+  {
+    "id": "destination-current-state-to-kg",
+    "kind": "destination",
+    "memoryType": "current_state",
+    "expect": { "recommendedDestination": "Knowledge Graph" }
+  },
+  {
+    "id": "destination-historical-state-to-kg",
+    "kind": "destination",
+    "memoryType": "state_historical",
+    "expect": { "recommendedDestination": "Knowledge Graph" }
+  },
+  {
+    "id": "destination-secret-overrides-type",
+    "kind": "destination",
+    "memoryType": "semantic_fact",
+    "content": "Please forget this credential and redact the password.",
+    "expect": { "recommendedDestination": "Knowledge Promotion Queue" }
+  },
+  {
+    "id": "destination-unknown-type-default",
+    "kind": "destination",
+    "memoryType": null,
+    "expect": { "recommendedDestination": "Knowledge Promotion Queue" }
+  },
+  {
+    "id": "normalize-semantic-facts-alias",
+    "kind": "normalize",
+    "value": "semantic facts",
+    "expect": { "normalized": "semantic_fact" }
+  },
+  {
+    "id": "normalize-procedural-alias",
+    "kind": "normalize",
+    "value": "Procedural",
+    "expect": { "normalized": "procedural_instruction" }
+  },
+  {
+    "id": "normalize-historical-hyphen-alias",
+    "kind": "normalize",
+    "value": "historical-state",
+    "expect": { "normalized": "state_historical" }
+  },
+  {
+    "id": "normalize-event-alias",
+    "kind": "normalize",
+    "value": "EVENT",
+    "expect": { "normalized": "episodic_event" }
+  },
+  {
+    "id": "normalize-canonical-passthrough",
+    "kind": "normalize",
+    "value": "current_state",
+    "expect": { "normalized": "current_state" }
+  },
+  {
+    "id": "normalize-unknown-returns-null",
+    "kind": "normalize",
+    "value": "nonsense-type",
+    "expect": { "normalized": null }
+  },
+  {
+    "id": "authority-order-and-rules",
+    "kind": "authority",
+    "expect": {
+      "topLayer": "knowledgeGraphCurrent",
+      "layerCount": 6,
+      "rulesInclude": [
+        "Quarantined or poisoned knowledge never wins",
+        "Current KG facts beat historical",
+        "Memory cache is a cache"
+      ]
+    }
+  },
+  {
+    "id": "conflict-policy-allow-conflict-passthrough",
+    "kind": "conflict-policy",
+    "args": {
+      "allowConflict": true,
+      "reviewStatus": "approved",
+      "triple": { "subject": "shared-brain", "predicate": "front-door", "object": "mcp" }
+    },
+    "expect": { "quarantined": false, "reviewStatus": "approved", "conflictCount": 0 }
+  }
+]

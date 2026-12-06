@@ -1,0 +1,4 @@
+interface:
+  display_name: "Automation"
+  short_description: "Run and maintain local Codex automations"
+  default_prompt: "Use this skill to inspect or maintain a local Codex automation."
