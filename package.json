@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "Neutral Shared Brain OS MCP front door for governed durable knowledge.",
+  "description": "Local-first Model Context Protocol (MCP) server for hybrid FTS5 + ONNX vector memory, temporal knowledge governance, and multi-agent session handoffs.",
   "bin": {
     "shared-brain-mcp": "./server.mjs"
   },

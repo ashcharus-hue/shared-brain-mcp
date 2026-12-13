@@ -44,7 +44,7 @@ flowchart LR
 
 ## Core capabilities
 
-1. **Six-channel hybrid retrieval (`src/hybrid-retrieval.mjs`):** Combines section-chunked SQLite `FTS5` BM25 lexical search, local `BAAI/bge-small-en-v1.5` dense ONNX embeddings, entity-triple Knowledge Graph traversal, memory cache lookup, and project/session signals. Results are merged with byte-exact chunk deduplication, channel-deduped Reciprocal Rank Fusion (RRF), cosine rescaling, and a `0.62` abstention floor calibrated across an 86-question evaluation suite.
+1. **Five-channel hybrid retrieval (`src/hybrid-retrieval.mjs`):** Combines section-chunked SQLite `FTS5` BM25 lexical search, local `BAAI/bge-small-en-v1.5` dense ONNX embeddings, entity-triple Knowledge Graph traversal, memory cache lookup, and project/session signals. Results are merged with byte-exact chunk deduplication, channel-deduped Reciprocal Rank Fusion (RRF), cosine rescaling, and a `0.62` abstention floor tuned and evaluated across an 86-question suite (10 consecutive clean runs).
 2. **Zero-cold-start local embedding daemon (`src/embedding-service.mjs`):** Runs `fastembed` behind a loopback TCP daemon with SHA-256 weight verification and a 10-minute idle reaper, avoiding 2-second Python/ONNX model cold loads on interactive MCP calls. Falls back automatically to 128-dimension sign-hashed vectors when Python or ONNX weights are absent.
 3. **Temporal memory governance (`src/knowledge-governance.mjs`):** Classifies writes into `semantic_fact`, `episodic_event`, `procedural_instruction`, `current_state`, and `state_historical`. Every mutation creates a timestamped pre-write backup, scans for accidental secrets, and supports `supersedes` revocation so outdated state never outranks current facts.
 4. **Multi-agent coordination (`src/handoff.mjs`, `src/claims.mjs`):** Normalizes worktree, cloud-sandbox, and monorepo child paths to canonical repository roots so parallel coding agents share session handoffs (`shared_brain_handoff`) and expiring per-file edit locks (`shared_brain_claim`) without colliding.
@@ -52,7 +52,7 @@ flowchart LR
 
 ## Quick start
 
-Requirements: Node.js 20+ and Python 3.10+ (optional `fastembed` package for dense ONNX vectors; lexical FTS5 and fallback vectors run with standard library SQLite alone).
+Requirements: Node.js 20+ and Python 3.10+ (SQLite FTS5 and fallback vectors run via Python's standard-library `sqlite3` module; install `fastembed` optionally for dense ONNX vectors).
 
 ```bash
 git clone https://github.com/ashcharus-hue/shared-brain-mcp.git
