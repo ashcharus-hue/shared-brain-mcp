@@ -26,7 +26,7 @@ Use when any of these appear:
 ## Read Order
 
 1. If the task has `Automation ID: <id>`, read:
-   `C:\Users\dev\.codex\automations\<id>\memory.md`
+   `<home>\.codex\automations\<id>\memory.md`
 2. If the file is missing and this is an automation run, create it.
 3. If repo history matters, inspect local project facts next:
    - `git status --short`

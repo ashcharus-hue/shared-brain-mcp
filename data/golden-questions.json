@@ -3,7 +3,7 @@
     "query": "Where is the Shared Brain LLM Wiki now?",
     "expected": [
       "Shared Brain LLM Wiki",
-      "C:/Users/dev/AppData/Local/shared-brain-os/wiki"
+      "shared-brain-os/wiki"
     ]
   },
   {
@@ -16,11 +16,11 @@
     ]
   },
   {
-    "query": "Where is Study-OS project?",
+    "query": "Where is Demo-App project?",
     "expected": [
-      "Study-OS",
-      "D:/Study-OS 2.0",
-      "NEET-PYQ"
+      "Demo-App",
+      "D:/Projects/Demo-App",
+      "Demo-App project note"
     ]
   },
   {
@@ -709,7 +709,7 @@
   {
     "query": "What is the June 7 Agent UI Ecosystem Upgrade Matrix research refresh NotebookLM corpus?",
     "expectedAll": [
-      "ccea75a5-0473-4bb5-8481-2c7c3ed3938b",
+      "00000000-0000-4000-8000-000000000000",
       "NotebookLM",
       "research refresh"
     ],

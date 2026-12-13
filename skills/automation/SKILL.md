@@ -7,8 +7,8 @@ description: Run, inspect, repair, or update local Codex automations and recurri
 
 ## Workflow
 
-1. Identify the automation id, working directory, and requested scope from the prompt or from `C:\Users\dev\.codex\automations\<automation-id>\automation.toml`.
-2. Read `C:\Users\dev\.codex\automations\<automation-id>\memory.md` if it exists. Create it only when the current run is itself an automation and no memory file exists yet.
+1. Identify the automation id, working directory, and requested scope from the prompt or from `<home>\.codex\automations\<automation-id>\automation.toml`.
+2. Read `<home>\.codex\automations\<automation-id>\memory.md` if it exists. Create it only when the current run is itself an automation and no memory file exists yet.
 3. Check the real workspace before acting: `git status --short`, relevant package scripts, and any automation-specific state files.
 4. Run the automation's verification commands exactly when they are specified. Prefer `npm.cmd` on Windows for npm workflows.
 5. If a command fails, diagnose narrowly and make the smallest safe fix within the automation's declared workspace or service boundary. Do not restart unrelated jobs or revive retired automations.

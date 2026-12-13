@@ -424,14 +424,14 @@ async function testHybridRankSaturationTieBreak() {
 function testHybridIndexRedactsRetiredTextOnly() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "shared-brain-retired-sections-"));
   const docs = path.join(root, "docs");
-  const runtime = "her" + "mes";
-  const brand = ["kai", "ku"].join("");
+  const runtime = "legacy" + "bot";
+  const brand = ["ac", "me"].join("");
   write(path.join(docs, "captures.md"), [
     "# Captures", "",
-    "## Omnisend declined - 2026-10-12", "", `${brand} has no email list, so the store connector was declined.`, "",
-    `## ${runtime}-agent-backup refreshed - 2026-10-12`, "", "Backup rerun and pushed.", "", "### Steps", "", "Rerun the nightly copy.", "",
+    "## Sample tool declined - 2026-10-12", "", `${brand} has no use for the sample tool yet, so it was declined.`, "",
+    `## ${runtime}-sync refreshed - 2026-10-12`, "", "Sync rerun and pushed.", "", "### Steps", "", "Rerun the nightly copy.", "",
     "## Old assistant folder", "", `The folder held only profiles\\${brand} then.`, "",
-    "## Laptop layout map - 2026-10-12", "", `- Company projects live under D:/${brand} Labs.`, `- Agent copy lives in Documents/${runtime}-agent-backup.`, "- Archive lives under D:/Archive.", ""
+    "## Folder map - 2026-10-12", "", `- Projects live under C:/work/${brand}.`, `- Agent copy lives in Documents/${runtime}-sync.`, "- Old files live under C:/old-files.", ""
   ].join("\n"));
   write(path.join(docs, `${runtime}-notes.md`), "# Notes\n\nA retired path keeps the whole file out.");
   const fixtureConfig = makeFixtureConfig(root);
@@ -441,7 +441,7 @@ function testHybridIndexRedactsRetiredTextOnly() {
   fixtureConfig.paths.projectRegistry = path.join(root, "missing-registry.md");
   const configPath = path.join(root, "config.json");
   write(configPath, JSON.stringify(fixtureConfig, null, 2));
-  const code = "import {buildHybridIndex, searchHybridIndexStores} from './src/hybrid-retrieval.mjs'; const build=buildHybridIndex({forceFull:true}); const search=(query)=>searchHybridIndexStores({query, stores:['llmWiki','sharedBrainDocs'], limit:5}); console.log(JSON.stringify({build, omnisend:search('Omnisend declined'), laptop:search('Laptop layout map'), backup:search('backup refreshed')}));";
+  const code = "import {buildHybridIndex, searchHybridIndexStores} from './src/hybrid-retrieval.mjs'; const build=buildHybridIndex({forceFull:true}); const search=(query)=>searchHybridIndexStores({query, stores:['llmWiki','sharedBrainDocs'], limit:5}); console.log(JSON.stringify({build, sample:search('Sample tool declined'), folders:search('Folder map'), sync:search('sync refreshed')}));";
   const result = JSON.parse(execFileSync(nodePath, ["--input-type=module", "-e", code], {
     cwd: projectRoot,
     env: { ...process.env, SHARED_BRAIN_CONFIG: configPath },
@@ -450,17 +450,17 @@ function testHybridIndexRedactsRetiredTextOnly() {
   assert.equal(result.build.ok, true);
   assert.equal(result.build.inserted, 1, "captures file indexed; retired-path file skipped whole");
   assert.equal(result.build.skipped, 1);
-  for (const key of ["omnisend", "laptop"]) {
+  for (const key of ["sample", "folders"]) {
     assert.equal(result[key].length, 1, `${key} capture must be findable`);
     assert.equal(result[key][0].path, "captures.md");
   }
-  assert.match(result.omnisend[0].snippet, new RegExp(`${brand} has no email list`), "bare brand name is current usage");
-  assert.equal(result.backup.length, 0, "retired-runtime section stays out of the index");
+  assert.match(result.sample[0].snippet, new RegExp(`${brand} has no use for the sample tool`), "bare brand name is current usage");
+  assert.equal(result.sync.length, 0, "retired-runtime section stays out of the index");
   const indexed = execFileSync(fixtureConfig.commands.python, ["-c", "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); print(c.execute('select content from documents').fetchone()[0]); c.close()", fixtureConfig.paths.hybridIndex], { encoding: "utf8" });
   assert.equal(new RegExp(`${runtime}|profiles.${brand}`, "i").test(indexed), false, "no retired text reaches indexed content");
   assert.equal(indexed.includes("nightly copy"), false, "subsections of a retired heading drop with it");
   assert.match(indexed, /Old assistant folder/, "a passing mention drops only its own line");
-  assert.match(indexed, /Archive lives under D:\/Archive/);
+  assert.match(indexed, /Old files live under C:\/old-files/);
 }
 
 // The captures note is indexed one row per "## " section, so one capture is
@@ -471,8 +471,8 @@ async function testCapturesIndexedPerSection() {
   const captures = path.join(vault, "02-Areas", "Shared Brain Captures.md");
   const sections = [
     "---\ntitle: Shared Brain Captures\n---\n\n# Shared Brain Captures\n\nTriage index.\n",
-    "## Omnisend declined - 2026-10-12\n\nNot adopted: no email list.\n",
-    "## Laptop layout map - 2026-10-12\n\nProjects live under D:/Projects.\n\n```text\n## not a heading inside a fence\n```\n",
+    "## Sample tool declined - 2026-10-12\n\nNot adopted: no use for it yet.\n",
+    "## Folder map - 2026-10-12\n\nProjects live under D:/Projects.\n\n```text\n## not a heading inside a fence\n```\n",
     "## Repeated heading\n\nFirst copy.\n",
     "## Repeated heading\n\nSecond copy.\n"
   ];
@@ -513,8 +513,8 @@ async function testCapturesIndexedPerSection() {
   const queueText = fs.readFileSync(path.join(vault, "02-Areas", "Knowledge Promotion Queue.md"), "utf8");
   assert.match(readSection(queueText, "Card delta"), /Delta evidence/, "shared_brain_read finds a heading after an unclosed fence");
   assert.equal(readSection(queueText, "Card gamma").includes("Delta evidence"), false, "the unclosed-fence card ends at the next heading");
-  const found = run("import {searchHybridIndexStores} from './src/hybrid-retrieval.mjs'; console.log(JSON.stringify(searchHybridIndexStores({query:'Omnisend declined', stores:['obsidian'], limit:5})));");
-  assert.equal(found[0].title, "Omnisend declined - 2026-10-12");
+  const found = run("import {searchHybridIndexStores} from './src/hybrid-retrieval.mjs'; console.log(JSON.stringify(searchHybridIndexStores({query:'Sample tool declined', stores:['obsidian'], limit:5})));");
+  assert.equal(found[0].title, "Sample tool declined - 2026-10-12");
   assert.equal(found[0].path, "02-Areas/Shared Brain Captures.md");
   assert.equal(found[0].snippet.includes("Projects live under"), false, "snippet comes from its own section");
 
@@ -527,12 +527,12 @@ async function testCapturesIndexedPerSection() {
 
   const { rankHybridCandidates } = await import("../src/hybrid-retrieval.mjs");
   const ranked = rankHybridCandidates([
-    { store: "obsidian", kind: "document", absolutePath: captures, title: "Omnisend declined - 2026-10-12", snippet: "Not adopted: no email list." },
-    { store: "obsidian", kind: "document", absolutePath: captures, title: "Laptop layout map - 2026-10-12", snippet: "Projects live under D:/Projects." }
+    { store: "obsidian", kind: "document", absolutePath: captures, title: "Sample tool declined - 2026-10-12", snippet: "Not adopted: no use for it yet." },
+    { store: "obsidian", kind: "document", absolutePath: captures, title: "Folder map - 2026-10-12", snippet: "Projects live under D:/Projects." }
   ], { query: "captures", limit: 5 });
   assert.equal(ranked.length, 2, "two sections of one file stay two recall results");
   const { extractMarkdownSection } = await import("../src/tool-query.mjs");
-  assert.match(extractMarkdownSection(fs.readFileSync(captures, "utf8"), found[0].title), /no email list/, "a result title is a usable read section");
+  assert.match(extractMarkdownSection(fs.readFileSync(captures, "utf8"), found[0].title), /no use for it yet/, "a result title is a usable read section");
 }
 
 // The cache had no producer; refresh pulls index sections dated within the
@@ -553,7 +553,7 @@ import sqlite3, sys, time
 c = sqlite3.connect(sys.argv[1])
 c.execute("create table documents(id text primary key, store text, path text, absolute_path text, title text, content text, mtime real, hash text)")
 rows = [
-  ("a", "obsidian", "02-Areas/Shared Brain Captures.md", "x", "Omnisend declined - " + sys.argv[3], "Decided not to adopt Omnisend. Token sk-live-abcdefghijklmnopqrstuvwxyz0123", time.time(), "h1"),
+  ("a", "obsidian", "02-Areas/Shared Brain Captures.md", "x", "Sample tool declined - " + sys.argv[3], "Decided not to adopt the sample tool. Token sk-live-abcdefghijklmnopqrstuvwxyz0123", time.time(), "h1"),
   ("b", "obsidian", "02-Areas/Shared Brain Captures.md", "x", "Old capture - 2026-01-02T03:04:05.000Z", "Ancient news.", time.time(), "h2"),
   ("c", "llmWiki", "procedures/reel-runbook.md", "x", "reel-runbook", "The binding reel workflow.", time.time(), "h3"),
   ("d", "obsidian", "index.md", "x", "Obsidian Vault Index", "catalogue lines", time.time(), "h4"),
@@ -564,19 +564,19 @@ k.execute("create table memory_entries(id text primary key, key text, namespace 
 k.commit()
 `, indexPath, cachePath, today]);
   const result = JSON.parse(execFileSync(nodePath, ["--input-type=module", "-e",
-    "import {refreshMemoryCacheFromIndex, searchMemory} from './src/memory-sync.mjs'; const r=refreshMemoryCacheFromIndex({maxAgeDays:30}); console.log(JSON.stringify({r, hits:searchMemory('Omnisend adopt', 5), wiki:searchMemory('reel workflow', 5)}));"
+    "import {refreshMemoryCacheFromIndex, searchMemory} from './src/memory-sync.mjs'; const r=refreshMemoryCacheFromIndex({maxAgeDays:30}); console.log(JSON.stringify({r, hits:searchMemory('sample tool adopt', 5), wiki:searchMemory('reel workflow', 5)}));"
   ], { cwd: projectRoot, env: { ...process.env, SHARED_BRAIN_CONFIG: configPath }, encoding: "utf8" }));
   assert.equal(result.r.ok, true);
   assert.deepEqual([result.r.candidates, result.r.stored], [2, 2], "recent capture + wiki page; old capture and index.md excluded");
   assert.equal(result.hits.length, 1);
-  assert.match(result.hits[0].key, /^index:obsidian:02-Areas\/Shared Brain Captures.md#Omnisend declined/);
+  assert.match(result.hits[0].key, /^index:obsidian:02-Areas\/Shared Brain Captures.md#Sample tool declined/);
   assert.equal(result.hits[0].snippet.includes("sk-live-abcdefghijklmnopqrstuvwxyz0123"), false, "secrets are redacted before caching");
   assert.equal(result.wiki.length, 1);
 }
 
 async function testMemPalaceAdapter() {
   const { parseMemPalaceOutput, allowedMemPalaceWings } = await import("../src/mempalace-adapter.mjs");
-  const retired = "her" + "mes";
+  const retired = "legacy" + "bot";
   const sample = [
     "============================================================",
     "  Results for: \"shared brain reindex\"", "  Wing: codex", "============================================================", "",
@@ -590,7 +590,7 @@ async function testMemPalaceAdapter() {
   assert.equal(parsed.length, 1, "a drawer mentioning the retired setup is dropped");
   assert.deepEqual([parsed[0].store, parsed[0].kind, parsed[0].path, parsed[0].score], ["mempalace", "drawer", "rollout-2026-05-12.jsonl", 0.682]);
   assert.match(parsed[0].snippet, /^what can this do\? MemPalace is a local AI memory system\.$/);
-  assert.deepEqual(allowedMemPalaceWings(["codex", `${retired}_x`, "wing_go" + "kul", "new_project_3"]), ["codex", "new_project_3"]);
+  assert.deepEqual(allowedMemPalaceWings(["codex", `${retired}_x`, "wing_old" + "agent", "new_project_3"]), ["codex", "new_project_3"]);
   const { defaultSearchStores } = await import("../src/durable-store-catalog.mjs");
   assert.equal(defaultSearchStores().includes("mempalace"), false, "MemPalace is on demand, not a default search store");
 }

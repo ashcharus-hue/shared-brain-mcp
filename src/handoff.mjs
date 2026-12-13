@@ -162,13 +162,13 @@ export function keysMatch(a, b, index) {
   const tailA = normSegment(baseA.split("/").pop());
   const tailB = normSegment(baseB.split("/").pop());
 
-  // Bare project name vs full path (e.g. "study-os" <-> "d:/workspace lab/apps/study-os",
+  // Bare project name vs full path (e.g. "demo-app" <-> "d:/workspace lab/apps/demo-app",
   // "spaced-project" <-> "d:/spaced project", "workspace-lab" <-> "d:/workspace lab").
   if (!isPathA && tailB && normA === tailB) return true;
   if (!isPathB && tailA && normB === tailA) return true;
 
   // Nested same-named app package inside the same repo
-  // (e.g. "d:/workspace lab/apps/study-os" <-> "d:/workspace lab/apps/study-os/study-os")
+  // (e.g. "d:/workspace lab/apps/demo-app" <-> "d:/workspace lab/apps/demo-app/demo-app")
   // without leaking parent monorepo handoffs into distinct child repos.
   if (isPathA && isPathB && tailA && tailA === tailB) {
     if (baseA.startsWith(`${baseB}/`) || baseB.startsWith(`${baseA}/`)) {
@@ -602,8 +602,8 @@ function claudeProjectDirMatches(dirName, project) {
       const munged = mungeClaudePath(candidate);
       if (!munged) return false;
       if (entryLower === munged) return true;
-      // Fold only explicit worktrees and same-named nested app directories (e.g. study-os/study-os),
-      // never arbitrary hyphen-suffixed siblings (study-os-v2) or child repos (apps/study-os).
+      // Fold only explicit worktrees and same-named nested app directories (e.g. demo-app/demo-app),
+      // never arbitrary hyphen-suffixed siblings (demo-app-v2) or child repos (apps/demo-app).
       if (
         entryLower.startsWith(`${munged}--claude-worktrees-`)
         || entryLower.startsWith(`${munged}--worktrees-`)

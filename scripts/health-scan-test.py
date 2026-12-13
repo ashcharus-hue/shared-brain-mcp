@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory(prefix='brain-health-fixture-') as temp:
     (obs / 'secrets.md').write_text('\n'.join([
         'Call +91 98765 43210 about the order.',
         'Seal: hmac-sha256:8d2dc2f529c3040bb19c5824387e3aa2668e0d0ef889c7f5ad8636f016709c2c',
-        'Entity project:study-os:de4cb892 and run 9062ce7b-c3be-4bb8-b188-02222d811eb9',
+        'Entity project:demo-app:de4cb892 and run 9062ce7b-c3be-4bb8-b188-02222d811eb9',
         'A field like `password=[REDACTED_SECRET]` becomes `password=[REDACTED_SECRET]` after the fix.',
         'api_key=sk_live_abc123def456ghi789',
         'Retrieval improves markedly (arxiv 2501.13956, 2601.07468).',

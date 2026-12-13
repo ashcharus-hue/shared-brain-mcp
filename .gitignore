@@ -14,3 +14,5 @@ work/
 *.db
 data/*.jsonl
 config.local.json
+data/approval-authority.key
+*.key

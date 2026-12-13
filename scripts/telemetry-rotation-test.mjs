@@ -9,7 +9,10 @@ import zlib from "node:zlib";
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "rotation-"));
 const original = JSON.parse(fs.readFileSync(new URL("../config.json", import.meta.url), "utf8"));
 fs.mkdirSync(path.join(fixture, "data"), { recursive: true });
-fs.writeFileSync(path.join(fixture, "config.json"), JSON.stringify({ ...original, paths: { ...original.paths, root: fixture } }));
+// Every relative path (backups, logs, vault) points into the temp fixture, never the repo.
+const inFixture = (v) => (typeof v === "string" && v.startsWith("./") ? path.join(fixture, v) : Array.isArray(v) ? v.map(inFixture) : v);
+const paths = Object.fromEntries(Object.entries(original.paths).map(([k, v]) => [k, inFixture(v)]));
+fs.writeFileSync(path.join(fixture, "config.json"), JSON.stringify({ ...original, paths: { ...paths, root: fixture } }));
 process.env.SHARED_BRAIN_CONFIG = path.join(fixture, "config.json");
 const { rotateAgentRunEvents, planRotation, archivedEventIds, AGENT_RUN_EVENTS } = await import("../src/telemetry-rotation.mjs");
 

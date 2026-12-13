@@ -22,7 +22,7 @@ class SharedBrainAdapter:
 
     def __init__(self, repo: str | None = None, node: str = "node"):
         self.repo = repo or os.environ.get(
-            "SHARED_BRAIN_REPO", r"C:\Users\dev\AppData\Local\shared-brain-os"
+            "SHARED_BRAIN_REPO", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         )
         self.node = node
         self.proc: subprocess.Popen | None = None

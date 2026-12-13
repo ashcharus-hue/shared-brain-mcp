@@ -59,18 +59,18 @@ try {
   const hr = 60 * min;
 
   // 1. keysMatch edge cases
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/study-os"), handoffProjectKey("study-os")), true);
-  assert.equal(keysMatch(handoffProjectKey("study-os"), handoffProjectKey("D:/Workspace Lab/apps/study-os")), true);
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/study-os"), handoffProjectKey("D:/Workspace Lab/apps/study-os/study-os")), true);
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/study-os/study-os"), handoffProjectKey("D:/Workspace Lab/apps/study-os")), true);
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/study-os/.claude/worktrees/pr-116"), handoffProjectKey("D:/Workspace Lab/apps/study-os")), true);
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab"), handoffProjectKey("D:/Workspace Lab/apps/study-os")), false, "parent monorepo must not leak into study-os");
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/study-os"), handoffProjectKey("D:/Workspace Lab")), false, "study-os must not bury D:/Workspace Lab handoffs");
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/study-os"), handoffProjectKey("D:/Workspace Lab/apps/study-os-v2")), false, "hyphen-suffixed sibling repo must not match");
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/demo-app"), handoffProjectKey("demo-app")), true);
+  assert.equal(keysMatch(handoffProjectKey("demo-app"), handoffProjectKey("D:/Workspace Lab/apps/demo-app")), true);
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/demo-app"), handoffProjectKey("D:/Workspace Lab/apps/demo-app/demo-app")), true);
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/demo-app/demo-app"), handoffProjectKey("D:/Workspace Lab/apps/demo-app")), true);
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/demo-app/.claude/worktrees/pr-116"), handoffProjectKey("D:/Workspace Lab/apps/demo-app")), true);
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab"), handoffProjectKey("D:/Workspace Lab/apps/demo-app")), false, "parent monorepo must not leak into demo-app");
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/demo-app"), handoffProjectKey("D:/Workspace Lab")), false, "demo-app must not bury D:/Workspace Lab handoffs");
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/demo-app"), handoffProjectKey("D:/Workspace Lab/apps/demo-app-v2")), false, "hyphen-suffixed sibling repo must not match");
   assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab"), handoffProjectKey("d-workspace-lab")), true);
   assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/.worktrees/mono-v42-sync"), handoffProjectKey("D:/Workspace Lab")), true);
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/clients/bistro"), handoffProjectKey("D:/Workspace Lab/apps/study-os")), false);
-  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/study-os"), handoffProjectKey("D:/Study-OS-2.0")), false);
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/clients/bistro"), handoffProjectKey("D:/Workspace Lab/apps/demo-app")), false);
+  assert.equal(keysMatch(handoffProjectKey("D:/Workspace Lab/apps/demo-app"), handoffProjectKey("D:/Demo-App-2.0")), false);
   assert.equal(keysMatch(handoffProjectKey("D:\\Spaced Project"), handoffProjectKey("spaced-project")), true);
 
   // 2. Seed Codex active session fixture
@@ -79,16 +79,16 @@ try {
     path.join(codexHome, ".codex-global-state.json"),
     JSON.stringify({
       "thread-workspace-root-hints": {
-        "codex-active-zen": "D:/Workspace Lab/apps/study-os",
-        "codex-stale-zen": "D:/Workspace Lab/apps/study-os"
+        "codex-active-demo": "D:/Workspace Lab/apps/demo-app",
+        "codex-stale-demo": "D:/Workspace Lab/apps/demo-app"
       }
     })
   );
   fs.writeFileSync(
     path.join(codexHome, "session_index.jsonl"),
     [
-      JSON.stringify({ id: "codex-active-zen", thread_name: "Codex live study-os check", updated_at: new Date(nowMs - 8 * min).toISOString() }),
-      JSON.stringify({ id: "codex-stale-zen", thread_name: "Codex older study-os run", updated_at: new Date(nowMs - 90 * min).toISOString() })
+      JSON.stringify({ id: "codex-active-demo", thread_name: "Codex live demo-app check", updated_at: new Date(nowMs - 8 * min).toISOString() }),
+      JSON.stringify({ id: "codex-stale-demo", thread_name: "Codex older demo-app run", updated_at: new Date(nowMs - 90 * min).toISOString() })
     ].join("\n") + "\n"
   );
 
@@ -105,7 +105,7 @@ try {
         content: "<USER_REQUEST>\nShip PR #116 sk-1234567890abcdefghijklmnop eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.sig AKIAIOSFODNN7EXAMPLE sbp_1234567890abcdef1234\n</USER_REQUEST>"
       }),
       JSON.stringify({ step_index: 1, content: largePadding }),
-      JSON.stringify({ step_index: 2, content: "Edited D:\\Workspace Lab\\apps\\study-os\\study-os\\app\\page.tsx" })
+      JSON.stringify({ step_index: 2, content: "Edited D:\\Workspace Lab\\apps\\demo-app\\demo-app\\app\\page.tsx" })
     ].join("\n") + "\n",
     nowMs - 5 * min
   );
@@ -117,7 +117,7 @@ try {
       step_index: 0,
       source: "SYSTEM",
       type: "SYSTEM_MESSAGE",
-      content: "[Message] sender=parent content=Verify Study-OS PR #116 build\nSecond line"
+      content: "[Message] sender=parent content=Verify Demo-App PR #116 build\nSecond line"
     }) + "\n",
     nowMs - 15 * min
   );
@@ -125,17 +125,17 @@ try {
   // Session 3: stale artifact-only with URL-encoded file:///D:/Workspace%20Lab path
   writeWithMtime(
     path.join(antigravityBrainRoot, "33333333-3333-4333-8333-333333333333", "audit.md"),
-    "# Study-OS Historical Audit\n\nChecked file:///d%3A/Workspace%20Lab/apps/study-os/README.md.\n",
+    "# Demo-App Historical Audit\n\nChecked file:///d%3A/Workspace%20Lab/apps/demo-app/README.md.\n",
     nowMs - 95 * min
   );
 
-  // Session 4: active session in sibling repo study-os-v2 (must NOT match study-os!)
+  // Session 4: active session in sibling repo demo-app-v2 (must NOT match demo-app!)
   writeWithMtime(
     path.join(antigravityBrainRoot, "44444444-4444-4444-8444-444444444444", ".system_generated", "logs", "transcript.jsonl"),
     JSON.stringify({
       step_index: 0,
       source: "USER_EXPLICIT",
-      content: "<USER_REQUEST>\nWork in D:\\Workspace Lab\\apps\\study-os-v2\\app.tsx\n</USER_REQUEST>"
+      content: "<USER_REQUEST>\nWork in D:\\Workspace Lab\\apps\\demo-app-v2\\app.tsx\n</USER_REQUEST>"
     }) + "\n",
     nowMs - 2 * min
   );
@@ -154,31 +154,31 @@ try {
   // Non-conversation helper dir should be skipped
   writeWithMtime(
     path.join(antigravityBrainRoot, "tempmediaStorage", "notes.md"),
-    "# study-os scratch\n",
+    "# demo-app scratch\n",
     nowMs - 1 * min
   );
 
   // 4. Seed multi-worktree Claude Code project sessions (with real cwd lines)
   writeWithMtime(
-    path.join(claudeProjectsRoot, "D--Workspace-Lab-apps-study-os", "claude-main-1.jsonl"),
-    JSON.stringify({ type: "user", cwd: "D:\\Workspace Lab\\apps\\study-os" }) + "\n",
+    path.join(claudeProjectsRoot, "D--Workspace-Lab-apps-demo-app", "claude-main-1.jsonl"),
+    JSON.stringify({ type: "user", cwd: "D:\\Workspace Lab\\apps\\demo-app" }) + "\n",
     nowMs - 40 * min
   );
   writeWithMtime(
-    path.join(claudeProjectsRoot, "D--Workspace-Lab-apps-study-os--claude-worktrees-easier-app", "claude-wt-active.jsonl"),
-    JSON.stringify({ type: "user", cwd: "D:\\Workspace Lab\\apps\\study-os\\.claude\\worktrees\\easier-app" }) + "\n",
+    path.join(claudeProjectsRoot, "D--Workspace-Lab-apps-demo-app--claude-worktrees-easier-app", "claude-wt-active.jsonl"),
+    JSON.stringify({ type: "user", cwd: "D:\\Workspace Lab\\apps\\demo-app\\.claude\\worktrees\\easier-app" }) + "\n",
     nowMs - 4 * min
   );
   // Subagent transcript must be ignored
   writeWithMtime(
-    path.join(claudeProjectsRoot, "D--Workspace-Lab-apps-study-os--claude-worktrees-easier-app", "agent-sub-1.jsonl"),
-    JSON.stringify({ type: "user", cwd: "D:\\Workspace Lab\\apps\\study-os\\.claude\\worktrees\\easier-app" }) + "\n",
+    path.join(claudeProjectsRoot, "D--Workspace-Lab-apps-demo-app--claude-worktrees-easier-app", "agent-sub-1.jsonl"),
+    JSON.stringify({ type: "user", cwd: "D:\\Workspace Lab\\apps\\demo-app\\.claude\\worktrees\\easier-app" }) + "\n",
     nowMs - 1 * min
   );
-  // Sibling repo study-os-v2 must NOT match study-os
+  // Sibling repo demo-app-v2 must NOT match demo-app
   writeWithMtime(
-    path.join(claudeProjectsRoot, "D--Workspace-Lab-apps-study-os-v2", "claude-v2.jsonl"),
-    JSON.stringify({ type: "user", cwd: "D:\\Workspace Lab\\apps\\study-os-v2" }) + "\n",
+    path.join(claudeProjectsRoot, "D--Workspace-Lab-apps-demo-app-v2", "claude-v2.jsonl"),
+    JSON.stringify({ type: "user", cwd: "D:\\Workspace Lab\\apps\\demo-app-v2" }) + "\n",
     nowMs - 2 * min
   );
   // Worktree + root sessions under D:/Workspace Lab
@@ -203,11 +203,11 @@ try {
   const ledgerPath = path.join(fixture, "data", "handoffs.jsonl");
   const seededHandoffs = [
     {
-      id: "handoff:stale-zen",
+      id: "handoff:stale-demo",
       savedAt: new Date(nowMs - 4 * hr).toISOString(),
-      project: "D:/Workspace Lab/apps/study-os",
-      projectKey: "d:/workspace lab/apps/study-os",
-      title: "Older study-os handoff",
+      project: "D:/Workspace Lab/apps/demo-app",
+      projectKey: "d:/workspace lab/apps/demo-app",
+      title: "Older demo-app handoff",
       agent: "Claude",
       branch: "master",
       summary: "Older work.",
@@ -218,10 +218,10 @@ try {
       source: "explicit"
     },
     {
-      id: "handoff:recent-explicit-zen",
+      id: "handoff:recent-explicit-demo",
       savedAt: new Date(nowMs - 45 * min).toISOString(),
-      project: "D:/Workspace Lab/apps/study-os",
-      projectKey: "d:/workspace lab/apps/study-os",
+      project: "D:/Workspace Lab/apps/demo-app",
+      projectKey: "d:/workspace lab/apps/demo-app",
       title: "PR #116 handoff saved",
       agent: "Claude",
       branch: "feat/restore-easier-app-candidate",
@@ -235,8 +235,8 @@ try {
     {
       id: "handoff:derived-floor",
       savedAt: new Date(nowMs - 10 * min).toISOString(),
-      project: "D:/Workspace Lab/apps/study-os",
-      projectKey: "d:/workspace lab/apps/study-os",
+      project: "D:/Workspace Lab/apps/demo-app",
+      projectKey: "d:/workspace lab/apps/demo-app",
       title: "Auto-derived session floor record",
       agent: "session-end-hook",
       branch: "master",
@@ -266,55 +266,55 @@ try {
   fs.mkdirSync(path.dirname(ledgerPath), { recursive: true });
   fs.writeFileSync(ledgerPath, seededHandoffs.map((r) => JSON.stringify(r)).join("\n") + "\n", "utf8");
 
-  // 6. Verify resumeHandoff for study-os
-  const zen = resumeHandoff({ project: "D:/Workspace Lab/apps/study-os", now: nowMs });
-  assert.equal(zen.ok, true);
-  assert.equal(zen.operation, "resume");
-  assert.equal(zen.projectKey, "d:/workspace lab/apps/study-os");
-  assert.ok(zen.handoffs.every((h) => h.projectKey === "d:/workspace lab/apps/study-os"), "D:/Workspace Lab handoff must not leak into study-os");
+  // 6. Verify resumeHandoff for demo-app
+  const demo = resumeHandoff({ project: "D:/Workspace Lab/apps/demo-app", now: nowMs });
+  assert.equal(demo.ok, true);
+  assert.equal(demo.operation, "resume");
+  assert.equal(demo.projectKey, "d:/workspace lab/apps/demo-app");
+  assert.ok(demo.handoffs.every((h) => h.projectKey === "d:/workspace lab/apps/demo-app"), "D:/Workspace Lab handoff must not leak into demo-app");
 
-  // Antigravity discovery assertions (including %20/%3A decoding, study-os-v2 exclusion, subagent flagging, secret redaction)
-  assert.equal(zen.antigravitySessions.length, 3, "should find 3 study-os sessions and exclude study-os-v2/tempmediaStorage");
-  assert.equal(zen.antigravitySessions[0].conversationId, "11111111-1111-4111-8111-111111111111");
-  assert.equal(zen.antigravitySessions[0].active, true);
-  assert.equal(zen.antigravitySessions[0].isSubagent, false);
-  assert.equal(zen.antigravitySessions[0].matchedBy, "path-mention");
-  assert.match(zen.antigravitySessions[0].title, /Ship PR #116/);
-  assert.doesNotMatch(zen.antigravitySessions[0].title, /sk-123456|eyJhbG|AKIAIOSF|sbp_1234/, "all secret classes must be redacted from title");
-  assert.equal(zen.antigravitySessions[1].conversationId, "22222222-2222-4222-8222-222222222222");
-  assert.equal(zen.antigravitySessions[1].isSubagent, true, "parent-spawned subagent must be flagged");
-  assert.equal(zen.antigravitySessions[2].conversationId, "33333333-3333-4333-8333-333333333333");
-  assert.equal(zen.antigravitySessions[2].matchedBy, "path-mention", "URL-encoded file:///d%3A/Workspace%20Lab/apps/study-os must decode and match");
-  assert.ok(!zen.antigravitySessions.some((s) => s.conversationId === "44444444-4444-4444-8444-444444444444"), "study-os-v2 must not match study-os");
+  // Antigravity discovery assertions (including %20/%3A decoding, demo-app-v2 exclusion, subagent flagging, secret redaction)
+  assert.equal(demo.antigravitySessions.length, 3, "should find 3 demo-app sessions and exclude demo-app-v2/tempmediaStorage");
+  assert.equal(demo.antigravitySessions[0].conversationId, "11111111-1111-4111-8111-111111111111");
+  assert.equal(demo.antigravitySessions[0].active, true);
+  assert.equal(demo.antigravitySessions[0].isSubagent, false);
+  assert.equal(demo.antigravitySessions[0].matchedBy, "path-mention");
+  assert.match(demo.antigravitySessions[0].title, /Ship PR #116/);
+  assert.doesNotMatch(demo.antigravitySessions[0].title, /sk-123456|eyJhbG|AKIAIOSF|sbp_1234/, "all secret classes must be redacted from title");
+  assert.equal(demo.antigravitySessions[1].conversationId, "22222222-2222-4222-8222-222222222222");
+  assert.equal(demo.antigravitySessions[1].isSubagent, true, "parent-spawned subagent must be flagged");
+  assert.equal(demo.antigravitySessions[2].conversationId, "33333333-3333-4333-8333-333333333333");
+  assert.equal(demo.antigravitySessions[2].matchedBy, "path-mention", "URL-encoded file:///d%3A/Workspace%20Lab/apps/demo-app must decode and match");
+  assert.ok(!demo.antigravitySessions.some((s) => s.conversationId === "44444444-4444-4444-8444-444444444444"), "demo-app-v2 must not match demo-app");
 
   // Multi-worktree Claude discovery + backward-compatible claudeTranscript + sibling exclusion
-  assert.equal(zen.claudeSessions.length, 2, "should discover main + worktree Claude sessions, excluding agent-* and study-os-v2");
-  assert.equal(zen.claudeSessions[0].sessionId, "claude-wt-active");
-  assert.equal(zen.claudeSessions[0].cwd, "D:/Workspace Lab/apps/study-os/.claude/worktrees/easier-app");
-  assert.equal(zen.claudeSessions[0].active, true);
-  assert.equal(zen.claudeSessions[1].sessionId, "claude-main-1");
-  assert.equal(zen.claudeSessions[1].active, false);
-  assert.deepEqual(zen.claudeTranscript, {
-    path: zen.claudeSessions[0].path,
-    modifiedAt: zen.claudeSessions[0].modifiedAt
+  assert.equal(demo.claudeSessions.length, 2, "should discover main + worktree Claude sessions, excluding agent-* and demo-app-v2");
+  assert.equal(demo.claudeSessions[0].sessionId, "claude-wt-active");
+  assert.equal(demo.claudeSessions[0].cwd, "D:/Workspace Lab/apps/demo-app/.claude/worktrees/easier-app");
+  assert.equal(demo.claudeSessions[0].active, true);
+  assert.equal(demo.claudeSessions[1].sessionId, "claude-main-1");
+  assert.equal(demo.claudeSessions[1].active, false);
+  assert.deepEqual(demo.claudeTranscript, {
+    path: demo.claudeSessions[0].path,
+    modifiedAt: demo.claudeSessions[0].modifiedAt
   });
 
   // Active sessions synthesis (subagents excluded, excludeSessionId supported)
-  const activeIds = zen.activeSessions.map((s) => s.id);
+  const activeIds = demo.activeSessions.map((s) => s.id);
   assert.ok(activeIds.includes("claude-wt-active"));
   assert.ok(activeIds.includes("11111111-1111-4111-8111-111111111111"));
   assert.ok(!activeIds.includes("22222222-2222-4222-8222-222222222222"), "Antigravity subagent must not crowd activeSessions");
-  assert.ok(activeIds.includes("codex-active-zen"));
-  assert.ok(activeIds.includes("handoff:recent-explicit-zen"));
+  assert.ok(activeIds.includes("codex-active-demo"));
+  assert.ok(activeIds.includes("handoff:recent-explicit-demo"));
   assert.ok(!activeIds.includes("33333333-3333-4333-8333-333333333333"));
   assert.ok(!activeIds.includes("handoff:derived-floor"));
 
-  const zenExcluded = resumeHandoff({
-    project: "D:/Workspace Lab/apps/study-os",
+  const demoExcluded = resumeHandoff({
+    project: "D:/Workspace Lab/apps/demo-app",
     now: nowMs,
     excludeSessionId: "11111111-1111-4111-8111-111111111111"
   });
-  assert.ok(!zenExcluded.activeSessions.some((s) => s.id === "11111111-1111-4111-8111-111111111111"), "excludeSessionId must omit caller session");
+  assert.ok(!demoExcluded.activeSessions.some((s) => s.id === "11111111-1111-4111-8111-111111111111"), "excludeSessionId must omit caller session");
 
   // 7. Parent vs child isolation for D:/Workspace Lab (worktrees fold in; child repos & D:/Workspace Lab 2 stay separate!)
   const mono = resumeHandoff({ project: "D:/Workspace Lab", now: nowMs });
@@ -323,14 +323,14 @@ try {
   const monoClaudeDirs = mono.claudeSessions.map((s) => s.projectDir);
   assert.ok(monoClaudeDirs.includes("D--Workspace-Lab"));
   assert.ok(monoClaudeDirs.includes("D--Workspace-Lab--worktrees-mono-v42-sync"));
-  assert.ok(!monoClaudeDirs.includes("D--Workspace-Lab-apps-study-os--claude-worktrees-easier-app"), "child repo study-os must stay separate from D:/Workspace Lab");
+  assert.ok(!monoClaudeDirs.includes("D--Workspace-Lab-apps-demo-app--claude-worktrees-easier-app"), "child repo demo-app must stay separate from D:/Workspace Lab");
   assert.ok(!monoClaudeDirs.includes("D--Workspace-Lab-2"), "D:/Workspace Lab 2 must not match D:/Workspace Lab");
   assert.equal(mono.antigravitySessions[0].conversationId, "55555555-5555-4555-8555-555555555555");
   assert.equal(mono.antigravitySessions[0].matchedBy, "workspace", "explicit Active Workspaces header with %20/%3A must match as workspace");
-  assert.ok(!mono.antigravitySessions.some((s) => s.conversationId === "11111111-1111-4111-8111-111111111111"), "child repo apps/study-os session must not match D:/Workspace Lab");
+  assert.ok(!mono.antigravitySessions.some((s) => s.conversationId === "11111111-1111-4111-8111-111111111111"), "child repo apps/demo-app session must not match D:/Workspace Lab");
 
   // 8. Legacy subfolder fallback & latestOnly fast path
-  const subfolder = resumeHandoff({ project: "D:/Workspace Lab/work-in-progress/lightroom-taste", now: nowMs, latestOnly: true });
+  const subfolder = resumeHandoff({ project: "D:/Workspace Lab/work-in-progress/photo-notes", now: nowMs, latestOnly: true });
   assert.equal(subfolder.latest?.id, "handoff:mono-main", "non-repo subfolder should fall back to ancestor repo handoff");
   assert.equal(subfolder.activeSessions, undefined, "latestOnly should skip session discovery scans");
   const childRepoNoHandoff = resumeHandoff({ project: "D:/Workspace Lab/apps/brand-new-app", now: nowMs, latestOnly: true });
@@ -345,14 +345,14 @@ try {
   assert.equal(ag5.project, "d:/workspace lab", "list activeSessions should populate inferred project instead of null");
 
   // 10. Verify explicit handoffs beat newer derived floor records AND handoff-hook.mjs surfaces both
-  assert.equal(zen.latest?.id, "handoff:recent-explicit-zen", "explicit handoff must not be buried by derived session-end-hook floor");
-  assert.equal(zen.latestDerivedFloor?.id, "handoff:derived-floor", "newer derived floor should still be surfaced separately");
+  assert.equal(demo.latest?.id, "handoff:recent-explicit-demo", "explicit handoff must not be buried by derived session-end-hook floor");
+  assert.equal(demo.latestDerivedFloor?.id, "handoff:derived-floor", "newer derived floor should still be surfaced separately");
   assert.equal(mono.recentChildHandoffs.length, 1, "parent monorepo resume should surface recent child-repo handoffs");
-  assert.equal(mono.recentChildHandoffs[0].id, "handoff:recent-explicit-zen");
+  assert.equal(mono.recentChildHandoffs[0].id, "handoff:recent-explicit-demo");
 
   const hookPath = fileURLToPath(new URL("./handoff-hook.mjs", import.meta.url));
   const hookOut = execFileSync(process.execPath, [hookPath, "resume"], {
-    input: JSON.stringify({ cwd: "D:/Workspace Lab/apps/study-os", session_id: "claude-current-self" }),
+    input: JSON.stringify({ cwd: "D:/Workspace Lab/apps/demo-app", session_id: "claude-current-self" }),
     env: {
       ...process.env,
       SHARED_BRAIN_CONFIG: configFile,
@@ -404,11 +404,11 @@ try {
       JSON.stringify({
         step_index: 0,
         source: "USER_EXPLICIT",
-        content: `<USER_REQUEST>\nFix Bistro order cancel\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nOther open documents:\n- D:\\Workspace Lab\\apps\\study-os\\study-os\\app\\sitemap.ts\n</ADDITIONAL_METADATA>\n<skills>\n- skill (C:\\Users\\dev\\.agents\\skills\\brain-handoff\\SKILL.md)\n</skills>`
+        content: `<USER_REQUEST>\nFix Bistro order cancel\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nOther open documents:\n- D:\\Workspace Lab\\apps\\demo-app\\demo-app\\app\\sitemap.ts\n</ADDITIONAL_METADATA>\n<skills>\n- skill (C:\\Users\\dev\\.agents\\skills\\brain-handoff\\SKILL.md)\n</skills>`
       }),
       JSON.stringify({
         step_index: 1,
-        content: `Edited ${path.join(childBistro, "staff.html")} and ran shared_brain_handoff list: {"project":"D:/Workspace Lab/apps/study-os","projectKey":"d:/workspace lab/apps/study-os"}`
+        content: `Edited ${path.join(childBistro, "staff.html")} and ran shared_brain_handoff list: {"project":"D:/Workspace Lab/apps/demo-app","projectKey":"d:/workspace lab/apps/demo-app"}`
       })
     ].join("\n") + "\n",
     nowMs - 2 * min
@@ -432,11 +432,11 @@ try {
   assert.ok(bistroResumed.claudeSessions.some((s) => s.sessionId === "claude-bistro-wt"), "clients/bistro must discover parent/.worktrees/bistro-* Claude session");
   const monoResumed = resumeHandoff({ project: monoRoot, now: Date.now() });
   assert.ok(!monoResumed.claudeSessions.some((s) => s.sessionId === "claude-bistro-wt"), "parent monorepo must not steal child/.worktrees/bistro-* Claude session");
-  const zenRecheck = resumeHandoff({ project: "D:/Workspace Lab/apps/study-os", now: nowMs });
-  assert.ok(!zenRecheck.antigravitySessions.some((s) => s.conversationId === "66666666-6666-4666-8666-666666666666"), "background open editor tab in <ADDITIONAL_METADATA> and handoff list JSON must not pollute study-os");
+  const demoRecheck = resumeHandoff({ project: "D:/Workspace Lab/apps/demo-app", now: nowMs });
+  assert.ok(!demoRecheck.antigravitySessions.some((s) => s.conversationId === "66666666-6666-4666-8666-666666666666"), "background open editor tab in <ADDITIONAL_METADATA> and handoff list JSON must not pollute demo-app");
 
   // 12. Verify saveHandoff backward compatibility
-  const saved = saveHandoff({ project: "D:/Workspace Lab/apps/study-os", agent: "Antigravity", summary: "Saved smoke check." });
+  const saved = saveHandoff({ project: "D:/Workspace Lab/apps/demo-app", agent: "Antigravity", summary: "Saved smoke check." });
   assert.equal(saved.ok, true);
   assert.equal(saved.operation, "save");
   assert.equal(saved.record.agent, "Antigravity");

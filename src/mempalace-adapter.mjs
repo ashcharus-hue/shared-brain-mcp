@@ -10,7 +10,7 @@ import { config } from "./core.mjs";
 // Wings named after the retired local setup are never searched, and a drawer
 // that mentions it is dropped, per the retired-setup redaction rule.
 // Underscore counts as a separator: wing names look like "wing_<term>".
-const RETIRED_PATTERN = new RegExp(`(?<![a-z0-9])(?:${["her" + "mes", "go" + "ong", "go" + "kul"].join("|")})(?![a-z0-9])`, "i");
+const RETIRED_PATTERN = new RegExp(`(?<![a-z0-9])(?:${["legacy" + "bot", "old" + "agent"].join("|")})(?![a-z0-9])`, "i");
 
 export function allowedMemPalaceWings(wings) {
   return (wings || []).filter((wing) => wing && !RETIRED_PATTERN.test(String(wing)));

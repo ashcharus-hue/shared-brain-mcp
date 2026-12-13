@@ -23,25 +23,25 @@ c = sqlite3.connect(sys.argv[1])
 c.execute("create table entities(id text primary key, name text, type text, properties text)")
 c.execute("create table triples(id text primary key, subject text, predicate text, object text, confidence real, source_file text, extracted_at text, valid_from text, valid_to text)")
 c.execute("insert into triples values ('system:shared-brain-os::tracks-project::project:old:1', 'system:shared-brain-os', 'tracks-project', 'project:old:1', 0.9, 's', '2026-10-01', '2026-10-01', NULL)")
-c.execute("insert into triples values ('other', 'study-os', 'has_blocker', 'x', 0.9, 's', '2026-10-01', '2026-10-01', NULL)")
+c.execute("insert into triples values ('other', 'demo-app', 'has_blocker', 'x', 0.9, 's', '2026-10-01', '2026-10-01', NULL)")
 c.commit()`, kg]);
 
 const reg = await import("../src/project-registry.mjs");
 const raw = [
   { name: "bistro", root: "D:\\Workspace Lab\\clients\\bistro", trusted: true, sources: ["codex-desktop-saved"], exists: true },
   { name: "bistro", root: "d:/workspace lab/clients/bistro/", trusted: false, pinned: true, sources: ["codex-project-order"], exists: true },
-  { name: "study-os", root: "D:/Workspace Lab/apps/study-os/.claude/worktrees/first-questions/study-os", trusted: true, sources: [], exists: true },
-  { name: "study-os", root: "D:/Workspace Lab/apps/study-os", trusted: true, sources: [], exists: true },
+  { name: "demo-app", root: "D:/Workspace Lab/apps/demo-app/.claude/worktrees/first-questions/demo-app", trusted: true, sources: [], exists: true },
+  { name: "demo-app", root: "D:/Workspace Lab/apps/demo-app", trusted: true, sources: [], exists: true },
   { name: "102d9fd7-8957-4ecf-a175-ee5200836a64", root: "C:/Users/dev/.codex/tmp/102d9fd7-8957-4ecf-a175-ee5200836a64", trusted: true, sources: [], exists: false },
   { name: "isolated", root: "C:/Users/dev/AppData/Local/Temp/isolated", trusted: true, sources: [], exists: false }
 ];
 const merged = reg.mergeDuplicateProjects(raw);
-assert.equal(merged.length, 4, "two spellings of Bistro and a Study-OS worktree each fold into one");
+assert.equal(merged.length, 4, "two spellings of Bistro and a Demo-App worktree each fold into one");
 const bistro = merged.find((p) => p.name === "bistro");
 assert.equal(bistro.pinned && bistro.trusted, true, "the merged entry keeps every flag");
-assert.equal(merged.find((p) => p.name === "study-os").root, "D:/Workspace Lab/apps/study-os", "the main checkout's path wins");
+assert.equal(merged.find((p) => p.name === "demo-app").root, "D:/Workspace Lab/apps/demo-app", "the main checkout's path wins");
 const durable = merged.filter(reg.isDurableProject).map((p) => p.name).sort();
-assert.deepEqual(durable, ["bistro", "study-os"], "nameless scratch folders are not projects");
+assert.deepEqual(durable, ["bistro", "demo-app"], "nameless scratch folders are not projects");
 assert.equal(reg.projectEntityId(raw[0]), reg.projectEntityId(raw[1]), "one id whatever the spelling");
 console.log("PASS spellings and worktrees fold into one project; scratch folders drop out");
 
@@ -61,8 +61,8 @@ assert.equal(live.length, 2);
 assert.ok(live.every((r) => /^\d{4}-\d\d-\d\d$/.test(r.valid_from)), "new facts carry the date they start");
 console.log("PASS project facts are dated; vanished projects are closed, not deleted");
 
-const again = reg.syncProjectsToKnowledgeGraph(merged.filter((p) => p.name !== "study-os"), { source: "test", confidence: "high" });
-assert.equal(again.retiredTriples, 3, "Study-OS's three facts close when it leaves the list");
+const again = reg.syncProjectsToKnowledgeGraph(merged.filter((p) => p.name !== "demo-app"), { source: "test", confidence: "high" });
+assert.equal(again.retiredTriples, 3, "Demo-App's three facts close when it leaves the list");
 reg.syncProjectsToKnowledgeGraph(merged, { source: "test", confidence: "high" });
 const back = JSON.parse(execFileSync(python, ["-c", `
 import sqlite3, sys, json

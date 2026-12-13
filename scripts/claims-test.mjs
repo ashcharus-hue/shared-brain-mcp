@@ -19,7 +19,7 @@ const t0 = Date.parse("2026-12-03T13:00:00Z");
 const min = 60 * 1000;
 
 // agy claims the handoff code; Claude, using another name for the same project, is told.
-const agy = toolClaim({ action: "claim", project: "C:/Users/dev/AppData/Local/shared-brain-os", agent: "agy",
+const agy = toolClaim({ action: "claim", project: path.join(os.homedir(), "AppData", "Local", "shared-brain-os"), agent: "agy",
   paths: ["src/handoff.mjs", "./scripts/handoff-hook.mjs"], note: "worktree routing", now: t0 });
 assert.equal(agy.ok, true);
 assert.equal(agy.claim.agent, "Antigravity");

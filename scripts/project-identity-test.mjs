@@ -29,13 +29,13 @@ const rec = (id, project, agent, savedAt, extra = {}) => ({
 write([
   rec("old-bare", "bistro", "antigravity", "2026-11-26T04:17:00.000Z"),
   rec("newest-agy", "D:/Workspace Lab/clients/bistro", "Antigravity", "2026-12-03T07:56:00.000Z"),
-  rec("zen-latest", "D:/Workspace Lab/apps/study-os", "Antigravity", "2026-12-03T06:34:00.000Z"),
+  rec("demo-latest", "D:/Workspace Lab/apps/demo-app", "Antigravity", "2026-12-03T06:34:00.000Z"),
   rec("gstack", "C:/Users/dev/.claude/skills/gstack", "Claude", "2026-09-02T04:19:00.000Z"),
 ]);
 
 for (const name of [
-  "D:\\Workspace Lab\\clients\\bistro", "bistro", "Bistro", "clients/bistro", "bistro-three-shop",
-  "example-org/bistro-three-shop", "/home/claude/bistro", "/home/claude/bistro-three-shop",
+  "D:\\Workspace Lab\\clients\\bistro", "bistro", "Bistro", "clients/bistro", "bistro-demo",
+  "example-org/bistro-demo", "/home/claude/bistro", "/home/claude/bistro-demo",
   "/sessions/abc/mnt/bistro", "C:/Users/dev/.gemini/antigravity/scratch/bistro",
 ]) {
   const r = resumeHandoff({ project: name, latestOnly: true });
@@ -44,13 +44,13 @@ for (const name of [
 }
 console.log("PASS every name for Bistro reads the newest handoff");
 
-for (const name of ["D:\\\\Workspace Lab\\\\apps\\\\study-os\\\\study-os", "/home/user/study-os", "example-org/study-os"]) {
-  assert.equal(resumeHandoff({ project: name, latestOnly: true }).latest?.id, "zen-latest", `${name} reads Study-OS`);
+for (const name of ["D:\\\\Workspace Lab\\\\apps\\\\demo-app\\\\demo-app", "/home/user/demo-app", "example-org/demo-app"]) {
+  assert.equal(resumeHandoff({ project: name, latestOnly: true }).latest?.id, "demo-latest", `${name} reads Demo-App`);
 }
-console.log("PASS doubled slashes, cloud copies and repo names read Study-OS");
+console.log("PASS doubled slashes, cloud copies and repo names read Demo-App");
 
 // Claude saving from a cloud copy is filed under the real folder, so agy finds it there.
-const saved = saveHandoff({ project: "/home/claude/bistro-three-shop", agent: "claude", summary: "v52 live" });
+const saved = saveHandoff({ project: "/home/claude/bistro-demo", agent: "claude", summary: "v52 live" });
 assert.equal(saved.record.projectKey, "d:/workspace lab/clients/bistro");
 assert.equal(saved.record.agent, "Claude");
 assert.equal(resumeHandoff({ project: "D:\\Workspace Lab\\clients\\bistro", latestOnly: true }).latest?.id, saved.record.id,
@@ -71,7 +71,7 @@ console.log("PASS agent names have one spelling");
 assert.equal(homeFor("D:/Workspace Lab/clients/bistro"), null, "a real folder is already canonical");
 assert.equal(resumeHandoff({ project: "C:/Users/dev/.claude/skills/gstack", latestOnly: true }).latest?.id, "gstack");
 assert.equal(resumeHandoff({ project: "/home/claude/some-new-thing", latestOnly: true }).latest, null, "an unknown project reads nothing");
-assert.equal(keysMatch("/home/claude/bistro", "d:/workspace lab/apps/study-os"), false, "different projects never match");
+assert.equal(keysMatch("/home/claude/bistro", "d:/workspace lab/apps/demo-app"), false, "different projects never match");
 const twins = buildProjectIndex([{ projectKey: "d:/a/site" }, { projectKey: "d:/b/site" }]);
 assert.equal(homeFor("/home/claude/site", twins), null, "a name two folders share is never guessed");
 console.log("PASS real folders unchanged; unknown and ambiguous names are not guessed");

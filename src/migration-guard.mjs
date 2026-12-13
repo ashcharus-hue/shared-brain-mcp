@@ -56,43 +56,43 @@ const BLOCKED_REFERENCES = [
     id: "profile-memory-role",
     label: "profileMemoryRole",
     pattern: /\bprofileMemoryRole\b/,
-    message: "Found the retired Hermes-era config key `profileMemoryRole`.",
+    message: "Found the retired Legacybot-era config key `profileMemoryRole`.",
     remediation: "Rename `policy.profileMemoryRole` to `policy.memoryCacheRole` and keep the value `cache-from-sources` when the cache is still source-derived."
   },
   {
     id: "profile-memory-cache-file",
     label: "profile-memory-cache.sqlite3",
     pattern: /\bprofile-memory-cache\.sqlite3\b/i,
-    message: "Found the retired Hermes-era profile memory cache filename.",
+    message: "Found the retired Legacybot-era profile memory cache filename.",
     remediation: "Use `data/memory-cache.sqlite3` in `paths.memoryDatabases`; do not point Shared Brain OS back at `profile-memory-cache.sqlite3`."
   },
   {
-    id: "hermes-tool-router-tool",
-    label: "shared_brain_hermes_tool_router",
-    pattern: /\bshared_brain_hermes_tool_router\b/,
-    message: "Found the retired Hermes-specific MCP tool name.",
-    remediation: "Remove the `shared_brain_hermes_tool_router` schema/handler/docs reference and route current work through `shared_brain_route` or the current tool surface."
+    id: "legacybot-tool-router-tool",
+    label: "shared_brain_legacybot_tool_router",
+    pattern: /\bshared_brain_legacybot_tool_router\b/,
+    message: "Found the retired Legacybot-specific MCP tool name.",
+    remediation: "Remove the `shared_brain_legacybot_tool_router` schema/handler/docs reference and route current work through `shared_brain_route` or the current tool surface."
   },
   {
-    id: "hermes-tools-route-command",
-    label: "npm run hermes:tools:route",
-    pattern: /\b(?:npm(?:\.cmd)?\s+run\s+)?hermes:tools:route\b/i,
-    message: "Found the retired Hermes tool-routing npm command.",
-    remediation: "Remove the `hermes:tools:route` package script and replace any docs that tell maintainers to run it with the current Shared Brain OS maintainer flow."
+    id: "legacybot-tools-route-command",
+    label: "npm run legacybot:tools:route",
+    pattern: /\b(?:npm(?:\.cmd)?\s+run\s+)?legacybot:tools:route\b/i,
+    message: "Found the retired Legacybot tool-routing npm command.",
+    remediation: "Remove the `legacybot:tools:route` package script and replace any docs that tell maintainers to run it with the current Shared Brain OS maintainer flow."
   },
   {
-    id: "old-hermes-wiki-path",
-    label: "C:/Users/dev/AppData/Local/hermes/shared/wiki",
-    pattern: /(?:[A-Z]:)?[/\\]Users[/\\]dev[/\\]AppData[/\\]Local[/\\]hermes[/\\]shared[/\\]wiki|AppData[/\\]Local[/\\]hermes[/\\]shared[/\\]wiki/i,
-    message: "Found the old Hermes shared wiki path.",
-    remediation: "Point `paths.llmWiki` at this repo's `wiki/` directory, for example `C:/Users/dev/AppData/Local/shared-brain-os/wiki`."
+    id: "old-legacybot-wiki-path",
+    label: "<home>/AppData/Local/legacybot/shared/wiki",
+    pattern: /AppData[/\\]Local[/\\]legacybot[/\\]shared[/\\]wiki/i,
+    message: "Found the old Legacybot shared wiki path.",
+    remediation: "Point `paths.llmWiki` at this repo's `wiki/` directory, for example `<home>/AppData/Local/shared-brain-os/wiki`."
   },
   {
-    id: "hermes-tool-router-file",
-    label: "hermes-tool-router.mjs",
-    pathPattern: /(?:^|[/\\])(?:src|scripts)[/\\]hermes-tool-router\.mjs$/i,
-    message: "Found a retired Hermes tool-router source file.",
-    remediation: "Delete the Hermes router file; PR #1 retired this routing surface in favor of the current Shared Brain OS tools."
+    id: "legacybot-tool-router-file",
+    label: "legacybot-tool-router.mjs",
+    pathPattern: /(?:^|[/\\])(?:src|scripts)[/\\]legacybot-tool-router\.mjs$/i,
+    message: "Found a retired Legacybot tool-router source file.",
+    remediation: "Delete the Legacybot router file; PR #1 retired this routing surface in favor of the current Shared Brain OS tools."
   }
 ];
 
@@ -151,11 +151,11 @@ export function runMigrationGuard(options = {}) {
 
 export function formatMigrationGuardResult(result) {
   if (result.ok) {
-    return `[migration:guard] ok: checked ${result.checkedFiles} file(s); no Hermes-era migration leftovers found.`;
+    return `[migration:guard] ok: checked ${result.checkedFiles} file(s); no Legacybot-era migration leftovers found.`;
   }
 
   const lines = [
-    `[migration:guard] Hermes-era migration leftovers detected (${result.failures.length}).`,
+    `[migration:guard] Legacybot-era migration leftovers detected (${result.failures.length}).`,
     "Fix these before shipping an upgrade so the post-PR #1 Shared Brain OS surface stays clean."
   ];
   for (const failure of result.failures) {

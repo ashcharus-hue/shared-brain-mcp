@@ -14,7 +14,8 @@ rem Output appends to tmp\daily-pass.log, which is git-ignored and is NOT the
 rem governed logs\ audit trail.
 
 setlocal
-set ROOT=C:\Users\dev\AppData\Local\shared-brain-os
+rem ROOT is the repo folder this script sits in, so it runs from any home folder.
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
 set LOG=%ROOT%\tmp\daily-pass.log
 
 cd /d "%ROOT%" || exit /b 1

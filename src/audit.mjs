@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import {
   config,
@@ -19,7 +20,7 @@ export function backupFile(target, reason = "write") {
     ["llmWiki", config.paths.llmWiki],
     ["sharedBrain", config.paths.root],
     ["mempalace", config.paths.mempalace],
-    ["home", "C:/Users/dev"]
+    ["home", os.homedir()]
   ];
   let label = "file";
   let relative = path.basename(target);

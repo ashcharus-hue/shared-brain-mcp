@@ -2,9 +2,9 @@
 //
 // Claude, Antigravity (agy) and Codex reach the same project from different
 // places: the real folder on this laptop (D:/Workspace Lab/clients/bistro), a cloud
-// copy (/home/claude/bistro-three-shop, /sessions/<id>/mnt/bistro), an agent
+// copy (/home/claude/bistro-demo, /sessions/<id>/mnt/bistro), an agent
 // scratch folder (~/.gemini/antigravity/scratch/bistro), a GitHub name
-// (example-org/bistro-three-shop) or a partial path (clients/bistro). keysMatch
+// (example-org/bistro-demo) or a partial path (clients/bistro). keysMatch
 // only paired a bare name with a full path, so two different paths for the
 // same project never matched: the reader silently got an older handoff saved
 // under a bare name, or nothing. This module maps every such name onto the
@@ -14,6 +14,7 @@
 // Real local folders are left alone: they are already canonical, and the
 // worktree and child-repo routing in handoff.mjs handles them.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { config, toPosix } from "./core.mjs";
 
@@ -62,7 +63,7 @@ function loadAliases() {
   try {
     const raw = JSON.parse(fs.readFileSync(ALIASES_FILE, "utf8"));
     for (const [home, names] of Object.entries(raw.projects || {})) {
-      const target = cleanKey(home);
+      const target = cleanKey(home.replace(/^~(?=[/\\]|$)/, toPosix(os.homedir())));
       map.set(nameOf(tailOf(target)), target);
       for (const n of Array.isArray(names) ? names : []) {
         map.set(cleanKey(n), target);
@@ -88,7 +89,7 @@ export function buildProjectIndex(records = []) {
     let k = cleanKey(key);
     if (!isLocalHome(k)) return;
     const parts = k.split("/");
-    // d:/workspace lab/apps/study-os/study-os is the same project as its parent.
+    // d:/workspace lab/apps/demo-app/demo-app is the same project as its parent.
     if (parts.length > 2 && nameOf(parts.at(-1)) === nameOf(parts.at(-2))) k = parts.slice(0, -1).join("/");
     k = k.replace(/\/(?:\.claude\/worktrees|\.worktrees)\/.*$/, "");
     const n = nameOf(tailOf(k));

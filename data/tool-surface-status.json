@@ -9,7 +9,7 @@
       "kind": "cli",
       "expected": "present",
       "ok": true,
-      "path": "C:/Users/dev/AppData/Local/Python/pythoncore-3.14-64/Scripts/nlm.exe",
+      "path": "~/AppData/Local/Python/pythoncore-3.14-64/Scripts/nlm.exe",
       "severity": "info",
       "message": "notebooklm-cli matches expected present."
     },
@@ -18,7 +18,7 @@
       "kind": "skill",
       "expected": "present",
       "ok": true,
-      "path": "C:/Users/dev/.codex/skills/impeccable",
+      "path": "~/.codex/skills/impeccable",
       "severity": "info",
       "message": "codex:impeccable skill path exists."
     },
@@ -27,7 +27,7 @@
       "kind": "skill",
       "expected": "present",
       "ok": true,
-      "path": "C:/Users/dev/.codex/skills/ui-ux-pro-max",
+      "path": "~/.codex/skills/ui-ux-pro-max",
       "severity": "info",
       "message": "codex:ui-ux-pro-max skill path exists."
     },
@@ -36,7 +36,7 @@
       "kind": "skill",
       "expected": "present",
       "ok": true,
-      "path": "C:/Users/dev/.codex/skills/gstack",
+      "path": "~/.codex/skills/gstack",
       "severity": "info",
       "message": "codex:gstack skill path exists."
     },
@@ -45,7 +45,7 @@
       "kind": "skill",
       "expected": "present",
       "ok": true,
-      "path": "C:/Users/dev/AppData/Local/shared-brain-os/wiki",
+      "path": "~/AppData/Local/shared-brain-os/wiki",
       "severity": "info",
       "message": "shared-brain:llm-wiki skill path exists."
     }

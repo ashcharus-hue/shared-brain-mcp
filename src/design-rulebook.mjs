@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { config, ensureDir, exists, nowIso, toPosix } from "./core.mjs";
 import { agentEvidenceSummary } from "./design-evidence.mjs";
@@ -347,8 +348,8 @@ export function validateToolSurface(args = {}) {
   const findings = [];
   const commands = [
     { name: "notebooklm-cli", command: "nlm.exe", expected: "present", required: false, alternatePaths: [
-      "C:/Users/dev/AppData/Local/Python/pythoncore-3.14-64/Scripts/nlm.exe",
-      "C:/Users/dev/AppData/Roaming/Python/Python314/Scripts/nlm.exe"
+      path.join(os.homedir(), "AppData/Local/Python/pythoncore-3.14-64/Scripts/nlm.exe"),
+      path.join(os.homedir(), "AppData/Roaming/Python/Python314/Scripts/nlm.exe")
     ] }
   ];
   for (const command of commands) {
@@ -367,9 +368,9 @@ export function validateToolSurface(args = {}) {
     });
   }
   const skillChecks = [
-    ["codex:impeccable", "C:/Users/dev/.codex/skills/impeccable"],
-    ["codex:ui-ux-pro-max", "C:/Users/dev/.codex/skills/ui-ux-pro-max"],
-    ["codex:gstack", "C:/Users/dev/.codex/skills/gstack"],
+    ["codex:impeccable", path.join(os.homedir(), ".codex/skills/impeccable")],
+    ["codex:ui-ux-pro-max", path.join(os.homedir(), ".codex/skills/ui-ux-pro-max")],
+    ["codex:gstack", path.join(os.homedir(), ".codex/skills/gstack")],
     ["shared-brain:llm-wiki", config.paths.llmWiki]
   ];
   for (const [name, target] of skillChecks) {

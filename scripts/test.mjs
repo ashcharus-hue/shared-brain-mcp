@@ -31,7 +31,7 @@ const paths = {
   codexArchivedSessions: path.join(testRoot, "codex", "archived_sessions"),
   codexDocumentsRoot: path.join(testRoot, "documents-codex"),
   codexMemory: path.join(testRoot, "codex", "memories"),
-  zenProject: path.join(testRoot, "projects", "Study-OS"),
+  demoProject: path.join(testRoot, "projects", "Demo-App"),
   sharedBrainProject: path.join(testRoot, "projects", "Shared Brain OS"),
   generatedWorkspace: path.join(testRoot, "documents-codex", "2026-05-18", "generated-app"),
   projectRegistry: path.join(testRoot, "obsidian", "02-Areas", "Shared Brain Project Registry.md"),
@@ -95,13 +95,13 @@ function makeFixtureConfig() {
     paths.codexSessionsRoot,
     paths.codexArchivedSessions,
     paths.codexMemory,
-    paths.zenProject,
+    paths.demoProject,
     paths.sharedBrainProject,
     paths.generatedWorkspace
   ]) {
     mkdir(dir);
   }
-  write(path.join(paths.obsidian, "index.md"), "# Fixture Vault\n\nShared Brain fixture search target.\n\nOperator's main project is Study-OS. Study-OS is the first priority.\n");
+  write(path.join(paths.obsidian, "index.md"), "# Fixture Vault\n\nShared Brain fixture search target.\n\nOperator's main project is Demo-App. Demo-App is the first priority.\n");
   write(path.join(paths.obsidian, "02-Areas", "Existing.md"), "# Existing\n\nOriginal body.\n");
   write(path.join(paths.obsidian, "02-Areas", "Sentinel.md"), "# Sentinel\n\nDo not delete this file.\n");
   write(path.join(testRoot, "AGENTS.md"), "# Fixture Global Instructions\n\nUI verification rule: done requires screenshots, browser checks, console checks, responsive checks, and interaction checks.\n");
@@ -190,7 +190,7 @@ function makeFixtureConfig() {
   write(path.join(paths.llmWiki, "entities", "21st-dev-component-source.md"), "# 21st.dev Component Source\n\n21st.dev is a component/resource source. Retrieve components, assets, prompts, request resources, install commands, and examples, then copy/adapt the useful ingredient for local adaptation in Codex.\n");
   write(path.join(paths.generatedWorkspace, "AGENTS.md"), "# Generated Codex Workspace\n");
   write(paths.codexConfig, [
-    `[projects.'${paths.zenProject}']`,
+    `[projects.'${paths.demoProject}']`,
     `trust_level = "trusted"`,
     "",
     `[projects.'${paths.sharedBrainProject}']`,
@@ -198,17 +198,17 @@ function makeFixtureConfig() {
     ""
   ].join("\n"));
   write(paths.codexGlobalState, JSON.stringify({
-    "electron-saved-workspace-roots": [paths.zenProject, paths.sharedBrainProject],
-    "project-order": [paths.zenProject, paths.sharedBrainProject],
+    "electron-saved-workspace-roots": [paths.demoProject, paths.sharedBrainProject],
+    "project-order": [paths.demoProject, paths.sharedBrainProject],
     "active-workspace-roots": [paths.sharedBrainProject],
-    "pinned-project-ids": [paths.zenProject],
+    "pinned-project-ids": [paths.demoProject],
     "thread-workspace-root-hints": {
-      "thread-zen": paths.zenProject,
+      "thread-demo": paths.demoProject,
       "thread-shared-brain": paths.sharedBrainProject
     }
   }, null, 2));
   write(paths.codexSessionIndex, [
-    JSON.stringify({ id: "thread-zen", thread_name: "Study-OS core UX flow", updated_at: "2026-05-18T04:30:00Z" }),
+    JSON.stringify({ id: "thread-demo", thread_name: "Demo-App core UX flow", updated_at: "2026-05-18T04:30:00Z" }),
     JSON.stringify({ id: "thread-shared-brain", thread_name: "Shared Brain OS adapter", updated_at: "2026-05-18T05:30:00Z" })
   ].join("\n") + "\n");
   write(paths.codexStateDb, "");
@@ -642,10 +642,10 @@ async function testMigrationGuard() {
     runMigrationGuard
   } = await import(pathToFileURL(path.join(projectRoot, "src", "migration-guard.mjs")).href);
   assert.deepEqual(blockedMigrationReferences().map((rule) => rule.id).sort(), [
-    "hermes-tool-router-file",
-    "hermes-tool-router-tool",
-    "hermes-tools-route-command",
-    "old-hermes-wiki-path",
+    "legacybot-tool-router-file",
+    "legacybot-tool-router-tool",
+    "legacybot-tools-route-command",
+    "old-legacybot-wiki-path",
     "profile-memory-cache-file",
     "profile-memory-role"
   ].sort());
@@ -674,7 +674,7 @@ async function testMigrationGuard() {
   const dirtyRoot = fs.mkdtempSync(path.join(os.tmpdir(), "shared-brain-os-migration-dirty-"));
   write(path.join(dirtyRoot, "config.json"), JSON.stringify({
     paths: {
-      llmWiki: "C:/Users/dev/AppData/Local/hermes/shared/wiki",
+      llmWiki: "C:/Users/dev/AppData/Local/legacybot/shared/wiki",
       memoryDatabases: ["C:/Users/dev/AppData/Local/shared-brain-os/data/profile-memory-cache.sqlite3"]
     },
     policy: {
@@ -683,26 +683,26 @@ async function testMigrationGuard() {
   }, null, 2));
   write(path.join(dirtyRoot, "package.json"), JSON.stringify({
     scripts: {
-      "hermes:tools:route": "node scripts/hermes-tool-router.mjs"
+      "legacybot:tools:route": "node scripts/legacybot-tool-router.mjs"
     }
   }, null, 2));
   write(path.join(dirtyRoot, "README.md"), [
     "# Dirty Shared Brain OS fixture",
     "",
-    "Old docs referenced `shared_brain_hermes_tool_router`.",
-    "Old command: `npm run hermes:tools:route`."
+    "Old docs referenced `shared_brain_legacybot_tool_router`.",
+    "Old command: `npm run legacybot:tools:route`."
   ].join("\n"));
-  write(path.join(dirtyRoot, "src", "hermes-tool-router.mjs"), "export const retired = true;\n");
+  write(path.join(dirtyRoot, "src", "legacybot-tool-router.mjs"), "export const retired = true;\n");
 
   const dirtyResult = runMigrationGuard({ root: dirtyRoot });
   assert.equal(dirtyResult.ok, false);
   for (const id of [
     "profile-memory-role",
     "profile-memory-cache-file",
-    "hermes-tool-router-tool",
-    "hermes-tools-route-command",
-    "old-hermes-wiki-path",
-    "hermes-tool-router-file"
+    "legacybot-tool-router-tool",
+    "legacybot-tools-route-command",
+    "old-legacybot-wiki-path",
+    "legacybot-tool-router-file"
   ]) {
     assert.equal(dirtyResult.failures.some((failure) => failure.id === id), true, `missing guard failure: ${id}`);
   }
@@ -724,9 +724,9 @@ async function testMigrationGuard() {
     const output = `${error.stdout || ""}${error.stderr || ""}`;
     assert.match(output, /profileMemoryRole/);
     assert.match(output, /profile-memory-cache\.sqlite3/);
-    assert.match(output, /shared_brain_hermes_tool_router/);
-    assert.match(output, /npm run hermes:tools:route/);
-    assert.match(output, /C:\/Users\/dev\/AppData\/Local\/hermes\/shared\/wiki/);
+    assert.match(output, /shared_brain_legacybot_tool_router/);
+    assert.match(output, /npm run legacybot:tools:route/);
+    assert.match(output, /C:\/Users\/dev\/AppData\/Local\/legacybot\/shared\/wiki/);
     assert.match(output, /Fix:/);
   }
   assert.equal(cliFailed, true, "dirty migration guard fixture should fail the CLI");
@@ -4116,7 +4116,7 @@ async function testFrozenCardArchiveExemption() {
     // the title rules, so it is never durably applied behind the operator's back.
     const ruleCardId = "KPQ-20990101T120000Z";
     const ruleCard = [
-      `### ${ruleCardId} - Study-OS core UX blockers`, "",
+      `### ${ruleCardId} - Demo-App core UX blockers`, "",
       "- **Status:** proposed", "- **Source:** test",
       "- **Evidence:** contested project blockers.", "- **Proposed destination:** Obsidian",
       "- **Reason:** contested.", "- **Confidence:** high", "- **Approval status:** awaiting review"
@@ -4455,7 +4455,7 @@ async function testReviewFixRegressions() {
   const ungradeable = bvb.questionCoverage([], "any evidence");
   assert.equal(ungradeable.gradeable, false);
   assert.equal(ungradeable.covered, false, "expected:[] is ungradeable, never auto-covered");
-  assert.equal(bvb.questionCoverage(["Study-OS"], "path/to/study-os.md doc").covered, true);
+  assert.equal(bvb.questionCoverage(["Demo-App"], "path/to/demo-app.md doc").covered, true);
 }
 
 async function run() {
@@ -4660,7 +4660,7 @@ print(json.dumps({"ok": True}))
 
     const mainProjectRecall = toolJson(await server.tool("shared_brain_recall", { query: "What is Operator's main project?", limit: 5 }));
     assert.equal(mainProjectRecall.answerable, true);
-    assert.equal(JSON.stringify(mainProjectRecall).includes("Study-OS"), true);
+    assert.equal(JSON.stringify(mainProjectRecall).includes("Demo-App"), true);
     assert.match(mainProjectRecall.retrieval.embedding, /local-hash-embedding-v1/);
     assert.match(mainProjectRecall.retrieval.deduplication, /byte-exact/);
     assert.equal(mainProjectRecall.results.some((result) => result.retrievalSignals?.includes("localVector")), true);
@@ -4680,7 +4680,7 @@ print(json.dumps({"ok": True}))
     const diagnosticRecall = toolJson(await server.tool("shared_brain_recall", {
       query: "What is Operator's main project?",
       limit: 1,
-      expectedAll: ["Study-OS"],
+      expectedAll: ["Demo-App"],
       recordDiagnostics: true,
       diagnosticRunId: "fixture-ad-hoc-recall"
     }));
@@ -5589,21 +5589,21 @@ print(json.dumps({"ok": True}))
     assert.equal(repair.wikiIndexEntriesAdded.length, 1, "wiki index repair must add the missing entry");
     assert.match(fs.readFileSync(path.join(paths.llmWiki, "index.md"), "utf8"), /\[\[raw\/unindexed-wiki\]\]/, "wiki index repair must write [[wikilinks]] the health scanners parse");
 
-    const codexProjects = toolJson(await server.tool("shared_brain_codex_projects", { query: "Study-OS", limit: 5 }));
+    const codexProjects = toolJson(await server.tool("shared_brain_codex_projects", { query: "Demo-App", limit: 5 }));
     assert.equal(codexProjects.projects.some((project) => (
-      project.name === "Study-OS"
+      project.name === "Demo-App"
       && project.trusted
       && project.pinned
-      && project.recentSessions.some((session) => session.threadName === "Study-OS core UX flow")
+      && project.recentSessions.some((session) => session.threadName === "Demo-App core UX flow")
     )), true);
 
     const codexSessions = toolJson(await server.tool("shared_brain_codex_sessions", { query: "shared brain", limit: 5 }));
     assert.equal(codexSessions.sessions.some((session) => session.threadName === "Shared Brain OS adapter"), true);
-    const workspaceSessions = toolJson(await server.tool("shared_brain_codex_sessions", { workspace: paths.zenProject, limit: 5 }));
-    assert.deepEqual(workspaceSessions.sessions.map((session) => session.threadName), ["Study-OS core UX flow"]);
+    const workspaceSessions = toolJson(await server.tool("shared_brain_codex_sessions", { workspace: paths.demoProject, limit: 5 }));
+    assert.deepEqual(workspaceSessions.sessions.map((session) => session.threadName), ["Demo-App core UX flow"]);
 
-    const codexSearch = toolJson(await server.tool("shared_brain_search", { query: "Study-OS", stores: ["codex"], limit: 5 }));
-    assert.equal(codexSearch.results.some((result) => result.kind === "project" && result.name === "Study-OS"), true);
+    const codexSearch = toolJson(await server.tool("shared_brain_search", { query: "Demo-App", stores: ["codex"], limit: 5 }));
+    assert.equal(codexSearch.results.some((result) => result.kind === "project" && result.name === "Demo-App"), true);
 
     const projectSync = toolJson(await server.tool("shared_brain_sync_projects", {
       source: "fixture test",
@@ -5619,11 +5619,11 @@ print(json.dumps({"ok": True}))
     const registry = fs.readFileSync(paths.projectRegistry, "utf8");
     assert.match(registry, /Manual project note to preserve/);
     assert.match(registry, /Generated Project Registry/);
-    assert.match(registry, /Study-OS/);
+    assert.match(registry, /Demo-App/);
     assert.match(registry, /Shared Brain OS/);
     assert.match(registry, /generated-app/);
     assert.match(registry, /Source:\*\* fixture test/);
-    const kgProjectSearch = toolJson(await server.tool("shared_brain_search", { query: "Study-OS", stores: ["knowledgeGraph"], limit: 5 }));
+    const kgProjectSearch = toolJson(await server.tool("shared_brain_search", { query: "Demo-App", stores: ["knowledgeGraph"], limit: 5 }));
     assert.equal(kgProjectSearch.results.some((result) => result.kind === "entity" && result.type === "project"), true);
     toolJson(await server.tool("shared_brain_reindex"));
     const sharedBrainRecall = toolJson(await server.tool("shared_brain_recall", { query: "Where is the Shared Brain OS project?", limit: 5 }));
@@ -5795,17 +5795,17 @@ print(json.dumps({"ok": True}))
       agent: "test"
     }));
     assert.equal(monoPositioningProposal.ok, true);
-    const zenProjectProposal = toolJson(await server.tool("shared_brain_propose", {
-      title: "Study-OS core UX blockers",
-      content: "Study-OS should keep the exam planner and PYQ review blockers visible until they are fixed.",
+    const demoProjectProposal = toolJson(await server.tool("shared_brain_propose", {
+      title: "Demo-App core UX blockers",
+      content: "Demo-App should keep the planner and review blockers visible until they are fixed.",
       source: "fixture test",
       proposedDestination: "Obsidian",
       reason: "Verify Codex queue maintenance applies durable project blockers.",
       confidence: "high",
-      nextAction: "Apply the blocker summary to the Study-OS project note.",
+      nextAction: "Apply the blocker summary to the Demo-App project note.",
       agent: "test"
     }));
-    assert.equal(zenProjectProposal.ok, true);
+    assert.equal(demoProjectProposal.ok, true);
     const noPromotionProposal = toolJson(await server.tool("shared_brain_propose", {
       title: "Grammar Scout watchlist bucket",
       content: "One session is not enough evidence for a durable project note.",
@@ -5983,9 +5983,9 @@ print(json.dumps({"ok": True}))
     assert.equal(forget.operation, "forget/request-delete");
     assert.match(fs.readFileSync(paths.promotionQueue, "utf8"), /forget\/request-delete/);
 
-    const prep = toolJson(await server.tool("shared_brain_prep", { query: "Study-OS blocker", limit: 5 }));
+    const prep = toolJson(await server.tool("shared_brain_prep", { query: "Demo-App blocker", limit: 5 }));
     assert.equal(prep.ok, true);
-    assert.match(prep.brief, /Task prep for: Study-OS blocker/);
+    assert.match(prep.brief, /Task prep for: Demo-App blocker/);
 
     const kgWrite = toolJson(await server.tool("shared_brain_write", {
       destination: "Knowledge Graph",
@@ -6429,15 +6429,15 @@ finally:
     {
       const saved = toolJson(await server.tool("shared_brain_handoff", {
         action: "save",
-        project: paths.zenProject,
+        project: paths.demoProject,
         summary: "Wired the sentinel exporter; tests green.",
         decisions: ["Keep exporter synchronous"],
         remaining: ["Document the exporter flag"],
         agent: "claude"
       }));
       assert.ok(saved.ok, "handoff save should succeed");
-      assert.ok(saved.record.projectKey.endsWith("study-os"), "handoff save should normalize the project key");
-      const resumed = toolJson(await server.tool("shared_brain_handoff", { project: "Study-OS" }));
+      assert.ok(saved.record.projectKey.endsWith("demo-app"), "handoff save should normalize the project key");
+      const resumed = toolJson(await server.tool("shared_brain_handoff", { project: "Demo-App" }));
       assert.equal(resumed.operation, "resume", "bare project payload should default to resume");
       assert.ok(resumed.latest, "resume should find the saved handoff by bare project name");
       assert.equal(resumed.latest.summary, "Wired the sentinel exporter; tests green.");

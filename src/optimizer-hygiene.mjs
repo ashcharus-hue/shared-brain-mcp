@@ -14,9 +14,9 @@ const DEFAULT_DISPOSITIONS = [
     reason: "Initial quiet PPTX pass lacked interaction/state evidence; later quiet PPTX QA passed."
   },
   {
-    id: "20260604-2015584-eggops-ledger-finish-app-preflight",
+    id: "20260604-2015584-sample-ledger-finish-app-preflight",
     status: "historical-superseded",
-    successorId: "20260604-2033569-eggops-ledger-finished-app-qa",
+    successorId: "20260604-2033569-sample-ledger-finished-app-qa",
     reason: "Preflight exposed missing source/provenance on local files; later finished-app QA passed with explicit provenance."
   },
   {
@@ -74,9 +74,9 @@ const DEFAULT_DISPOSITIONS = [
     reason: "Initial gate failed; later rerun passed."
   },
   {
-    id: "20260710-1136276-study-os-soft-clay-full-app-reskin",
+    id: "20260710-1136276-demo-app-soft-clay-full-app-reskin",
     status: "historical-superseded",
-    successorId: "20260710-1137515-study-os-soft-clay-full-app-reskin",
+    successorId: "20260710-1137515-demo-app-soft-clay-full-app-reskin",
     reason: "Initial gate failed; later rerun passed."
   },
   {

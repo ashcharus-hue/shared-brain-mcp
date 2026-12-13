@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import os from "node:os";
 import path from "node:path";
 import { config, ensureDir, exists, nowIso, slug, toPosix } from "./core.mjs";
 import { appendJsonl, readLatestJsonl } from "./evidence-ledger.mjs";
@@ -25,10 +26,10 @@ const PROVIDER_SEEDS = [
 ];
 
 const LOCAL_TOOL_SEEDS = [
-  ["codex-cli", "Codex CLI", "codex", { role: "executor-verifier", command: "codex", alternatePaths: ["C:/Users/dev/AppData/Roaming/npm/codex.cmd"] }],
+  ["codex-cli", "Codex CLI", "codex", { role: "executor-verifier", command: "codex", alternatePaths: [path.join(os.homedir(), "AppData/Roaming/npm/codex.cmd")] }],
   ["notebooklm-cli", "NotebookLM CLI", "nlm.exe", { role: "research", command: "nlm.exe", alternatePaths: [
-    "C:/Users/dev/AppData/Local/Python/pythoncore-3.14-64/Scripts/nlm.exe",
-    "C:/Users/dev/AppData/Roaming/Python/Python314/Scripts/nlm.exe"
+    path.join(os.homedir(), "AppData/Local/Python/pythoncore-3.14-64/Scripts/nlm.exe"),
+    path.join(os.homedir(), "AppData/Roaming/Python/Python314/Scripts/nlm.exe")
   ] }],
   ["playwright", "Playwright", "npx", { role: "rendered-ui-verification", command: "npx" }],
   ["figma-mcp", "Figma MCP", null, { role: "design-system-source", optionalConnector: true }],

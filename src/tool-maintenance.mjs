@@ -777,41 +777,41 @@ function decidePromotionQueueAction(proposal, frozenIds = null, deferCounts = nu
       autoClose: true
     };
   }
-  if (title.includes("study-os core ux blockers")) {
+  if (title.includes("demo-app core ux blockers")) {
     return {
       action: "apply-obsidian",
       status: "applied",
       destination: "Obsidian",
-      path: "01-Projects/Study-OS NEET-PYQ.md",
-      title: "Study-OS core UX blockers",
+      path: "01-Projects/Demo-App.md",
+      title: "Demo-App core UX blockers",
       content: proposal.evidence,
-      nextAction: "Applied by Codex maintainer to the Study-OS project note.",
+      nextAction: "Applied by Codex maintainer to the Demo-App project note.",
       reason: "High-confidence user-facing project blockers belong in the durable project note.",
       autoApply: true
     };
   }
-  if (title.includes("study-os security and portability checks")) {
+  if (title.includes("demo-app security and portability checks")) {
     return {
       action: "apply-obsidian",
       status: "applied",
       destination: "Obsidian",
-      path: "01-Projects/Study-OS NEET-PYQ.md",
-      title: "Study-OS security and portability checks",
+      path: "01-Projects/Demo-App.md",
+      title: "Demo-App security and portability checks",
       content: proposal.evidence,
-      nextAction: "Applied by Codex maintainer to the Study-OS project note.",
+      nextAction: "Applied by Codex maintainer to the Demo-App project note.",
       reason: "Security and portability checks are durable project context; creating a skill is unnecessary until the pattern recurs.",
       autoApply: true
     };
   }
-  if (title.includes("study-os generated artifact weight")) {
+  if (title.includes("demo-app generated artifact weight")) {
     return {
       action: "apply-obsidian",
       status: "applied",
       destination: "Obsidian",
-      path: "01-Projects/Study-OS NEET-PYQ.md",
-      title: "Study-OS generated artifact weight",
+      path: "01-Projects/Demo-App.md",
+      title: "Demo-App generated artifact weight",
       content: proposal.evidence,
-      nextAction: "Applied by Codex maintainer to the Study-OS project note.",
+      nextAction: "Applied by Codex maintainer to the Demo-App project note.",
       reason: "Generated artifact weight is durable repo risk and belongs in the project note.",
       autoApply: true
     };

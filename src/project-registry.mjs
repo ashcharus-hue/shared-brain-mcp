@@ -39,11 +39,11 @@ function isRetiredRuntimeProject(project) {
     project.root,
     ...(project.recentSessions || []).map((session) => session.threadName || "")
   ].join("\n");
-  const runtimeTerms = ["her" + "mes", "go" + "ong", "go" + "kul"];
+  const runtimeTerms = ["legacy" + "bot", "old" + "agent"];
   const runtimePattern = new RegExp(`\\b(?:${runtimeTerms.join("|")})\\b|${runtimeTerms[0]}_`, "i");
   // The bare brand word is current company usage; only the old assistant-profile
   // label is retired. Mirrors the hybrid index filter (KPQ-20261012T065856Z).
-  const retiredName = ["kai", "ku"].join("");
+  const retiredName = ["ac", "me"].join("");
   const retiredNamePattern = new RegExp(`\\b${["pro", "file"].join("")}s?[\\\\/\\s_:-]+${retiredName}\\b(?![\\s_-]+labs\\b|\\.labs\\b)`, "i");
   return runtimePattern.test(haystack) || retiredNamePattern.test(haystack);
 }

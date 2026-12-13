@@ -8,7 +8,7 @@ description: Compare current repo, automation, telemetry, or maintenance state a
 ## Workflow
 
 1. Find the last-run anchor before reading broad context:
-   - automation memory: `C:\Users\dev\.codex\automations\<automation-id>\memory.md`
+   - automation memory: `<home>\.codex\automations\<automation-id>\memory.md`
    - repo state: `git status --short`, recent commits, and generated state files
    - Shared Brain OS: latest records in `data\dream-runs.jsonl`, `data\agent-run-events.jsonl`, `data\skill-gap-reviews.jsonl`, and queue status
 2. Extract concrete comparison keys: run id, timestamp, command, record count, project count, queue count, failing phase, proposal id, or changed file path.
@@ -27,7 +27,7 @@ description: Compare current repo, automation, telemetry, or maintenance state a
 git status --short
 Get-Content -LiteralPath data\dream-runs.jsonl -Tail 3
 Get-Content -LiteralPath data\skill-gap-reviews.jsonl -Tail 3
-rg "\*\*Status:\*\* (proposed|approved|applied)" "C:\Users\dev\Documents\Obsidian Vault\02-Areas\Knowledge Promotion Queue.md"
+rg "\*\*Status:\*\* (proposed|approved|applied)" "<home>\Documents\Obsidian Vault\02-Areas\Knowledge Promotion Queue.md"
 ```
 
 ## Reporting

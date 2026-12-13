@@ -1,9 +1,10 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { config, exists, toPosix } from "./core.mjs";
 
 function fallbackCodexHome() {
-  return config.paths.codexHome || path.dirname(config.paths.codexConfig || "C:/Users/dev/.codex/config.toml");
+  return config.paths.codexHome || path.dirname(config.paths.codexConfig || path.join(os.homedir(), ".codex", "config.toml"));
 }
 
 export function codexPaths() {
@@ -16,7 +17,7 @@ export function codexPaths() {
     codexStateDb: config.paths.codexStateDb || path.join(codexHome, "state_5.sqlite"),
     codexSessionsRoot: config.paths.codexSessionsRoot || path.join(codexHome, "sessions"),
     codexArchivedSessions: config.paths.codexArchivedSessions || path.join(codexHome, "archived_sessions"),
-    codexDocumentsRoot: config.paths.codexDocumentsRoot || "C:/Users/dev/Documents/Codex"
+    codexDocumentsRoot: config.paths.codexDocumentsRoot || path.join(os.homedir(), "Documents", "Codex")
   };
 }
 

@@ -109,7 +109,7 @@ function buildVariants() {
   const baseReceipt = {
     receiptNumber: "HSR-2026-001",
     status: "Paid",
-    amount: "Rs 3,500",
+    amount: "Rs 1,200",
     method: "UPI",
     merchant: "Northside Study Room",
     invoice: "HSR-1127",
@@ -123,18 +123,18 @@ function buildVariants() {
     paymentFor: "Monthly Study Room Membership",
     billingPeriod: "June 2026",
     issuedBy: "Northside Study Room Administration",
-    signature: "Ja. Shivam",
+    signature: "A. Sample",
     note: "This is a sample receipt generated for design review purposes only.",
     lineItems: [
-      ["Study Room Membership", "Rs 3,000"],
-      ["Locker Access", "Rs 300"],
-      ["Wi-Fi & Utilities", "Rs 200"],
-      ["Total Paid", "Rs 3,500"]
+      ["Study Room Membership", "Rs 1,000"],
+      ["Locker Access", "Rs 100"],
+      ["Wi-Fi & Utilities", "Rs 100"],
+      ["Total Paid", "Rs 1,200"]
     ],
     tableRows: [
-      ["Study Room Membership", "1", "Rs 3,000", "Rs 3,000"],
-      ["Locker Access", "1", "Rs 300", "Rs 300"],
-      ["Wi-Fi & Utilities", "1", "Rs 200", "Rs 200"]
+      ["Study Room Membership", "1", "Rs 1,000", "Rs 1,000"],
+      ["Locker Access", "1", "Rs 100", "Rs 100"],
+      ["Wi-Fi & Utilities", "1", "Rs 100", "Rs 100"]
     ]
   };
   return [
@@ -435,7 +435,7 @@ function renderEditorialReceiptHtml(variant) {
       </section>
 
       <section class="total-card" aria-label="Payment total">
-        <div><span>Subtotal</span><strong>Rs 3,500</strong></div>
+        <div><span>Subtotal</span><strong>Rs 1,200</strong></div>
         <div><span>Discount</span><strong>Rs 0</strong></div>
         <div class="total-line"><span>Total Paid</span><strong>${escapeHtml(receipt.amount)}</strong></div>
       </section>

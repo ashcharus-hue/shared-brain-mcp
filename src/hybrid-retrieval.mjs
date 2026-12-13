@@ -82,10 +82,10 @@ function indexPayload() {
     extensions: Array.from(TEXT_FILE_EXTENSIONS),
     maxBytes: 768 * 1024,
     retiredFilter: {
-      runtimeTerms: ["her" + "mes", "go" + "ong", "go" + "kul"],
+      runtimeTerms: ["legacy" + "bot", "old" + "agent"],
       // The bare brand word is the company's current short name; only its old
       // assistant-profile label is retired (KPQ-20261012T065856Z).
-      brandTerm: ["kai", "ku"].join(""),
+      brandTerm: ["ac", "me"].join(""),
       identityTerm: retiredIdentity,
       phraseTerms: [
         `${retiredIdentity}-memory`,
